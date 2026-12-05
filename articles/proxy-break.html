@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reported Sabotage Network and the Recruitment of Ordinary Civilians | LISA</title>
+
+<meta name="description" content="Ukraine's investigation into a Russian-linked sabotage network exposes a form of covert warfare that brings the threat closer to individual servicemen, their homes and their everyday lives.">
+
+<link rel="canonical" href="https://www.lisaorg.ca/articles/reported-sabotage-network">
+<link rel="icon" type="image/png" href="/Favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --bg: #05080d;
+    --bg-secondary: #080d14;
+    --panel: #0b1119;
+    --panel-light: #0e151f;
+
+    --border: rgba(255,255,255,0.08);
+    --border-bright: rgba(255,255,255,0.14);
+
+    --text: #e7edf5;
+    --text-soft: #c5ced9;
+    --muted: #8793a4;
+    --muted-light: #aeb8c7;
+
+    --accent: #3c8cff;
+    --accent-soft: rgba(60,140,255,0.10);
+    --accent-border: rgba(60,140,255,0.28);
+
+    --positive: #62c792;
+    --negative: #d87979;
+
+    --max-width: 1200px;
+    --article-width: 860px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 115px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.20;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    top: -300px;
+    right: -300px;
+    background: radial-gradient(circle, rgba(38,107,210,0.11), transparent 68%);
+    pointer-events: none;
+    z-index: -3;
+}
+
+::selection {
+    background: var(--accent);
+    color: white;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5,8,13,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav {
+    width: min(var(--max-width), calc(100% - 48px));
+    height: 72px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mark {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--accent);
+    display: grid;
+    place-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--accent);
+    position: relative;
+}
+
+.logo-mark::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(60,140,255,0.28);
+}
+
+.logo-text {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+}
+
+.logo-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 7px;
+    color: var(--muted);
+    letter-spacing: 0.10em;
+    margin-top: -2px;
+}
+
+.back-link {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    transition: 0.25s ease;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+/* ARTICLE WRAPPER */
+
+.article-shell {
+    width: min(var(--article-width), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 90px 0 120px;
+}
+
+/* ARTICLE HEADER */
+
+.article-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.article-title {
+    font-size: clamp(43px, 6vw, 70px);
+    line-height: 1.02;
+    letter-spacing: -0.06em;
+    font-weight: 800;
+    color: var(--text);
+    max-width: 850px;
+}
+
+.article-subtitle {
+    margin-top: 25px;
+    max-width: 760px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--muted-light);
+}
+
+/* META */
+
+.article-meta {
+    display: block;
+    margin-top: 31px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.article-meta .author {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.meta-divider {
+    color: #46515f;
+}
+
+/* ARTICLE BODY */
+
+.article-body {
+    padding-top: 45px;
+}
+
+.article-section {
+    margin-bottom: 65px;
+    scroll-margin-top: 125px;
+}
+
+/* SECTION HEADINGS */
+
+.article-section h2 {
+    font-size: 23px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 22px;
+}
+
+.article-section h3 {
+    font-size: 21px;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 35px;
+    margin-bottom: 18px;
+}
+
+.article-section p {
+    font-size: 16px;
+    line-height: 1.88;
+    color: var(--text-soft);
+    margin-bottom: 25px;
+}
+
+.article-section p:last-child {
+    margin-bottom: 0;
+}
+
+.article-section a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: 0.2s ease;
+}
+
+.article-section a:hover {
+    color: white;
+}
+
+.article-section strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* KEY TAKEAWAY */
+
+.article-quote {
+    margin: 55px 0 42px;
+    padding: 26px 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    position: relative;
+}
+
+.article-quote::before {
+    content: "KEY TAKEAWAY";
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    padding: 0 8px;
+    background: var(--bg);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.13em;
+    color: var(--accent);
+}
+
+.article-quote p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.article-quote p + p {
+    margin-top: 16px;
+}
+
+/* ARTICLE FOOTER */
+
+.article-footer {
+    margin-top: 65px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.article-footer p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* SITE FOOTER */
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+}
+
+.site-footer-inner {
+    width: min(var(--max-width), calc(100% - 48px));
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    color: #536071;
+}
+
+.site-footer-inner strong {
+    color: var(--muted-light);
+    font-weight: 500;
+}
+
+/* READING PROGRESS */
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 2000;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .nav {
+        width: calc(100% - 30px);
+        height: 65px;
+    }
+
+    .back-link {
+        font-size: 8px;
+    }
+
+    .article-shell {
+        width: calc(100% - 34px);
+        padding: 60px 0 80px;
+    }
+
+    .article-title {
+        font-size: 43px;
+        line-height: 1.04;
+    }
+
+    .article-subtitle {
+        font-size: 15px;
+    }
+
+    .article-meta {
+        font-size: 8px;
+        white-space: normal;
+        line-height: 1.8;
+    }
+
+    .article-header {
+        padding-bottom: 16px;
+    }
+
+    .article-body {
+        padding-top: 35px;
+    }
+
+    .article-section {
+        margin-bottom: 55px;
+    }
+
+    .article-section h2 {
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .article-section h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 30px;
+        margin-bottom: 16px;
+    }
+
+    .article-section p {
+        font-size: 16px;
+        line-height: 1.82;
+    }
+
+    .article-quote {
+        margin: 35px 0;
+        padding: 24px 22px;
+    }
+
+    .article-quote p {
+        font-size: 19px;
+    }
+
+    .site-footer-inner {
+        width: calc(100% - 34px);
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HEADER -->
+
+<header class="site-header">
+    <div class="nav">
+
+        <a href="https://www.lisaorg.ca/" class="logo">
+            <div class="logo-mark">L</div>
+            <div>
+                <div class="logo-text">LISA</div>
+                <div class="logo-sub">LATITUDE INSTITUTE FOR SECURITY ANALYSIS</div>
+            </div>
+        </a>
+
+        <a href="https://www.lisaorg.ca/" class="back-link">
+            ← BACK TO LISA
+        </a>
+
+    </div>
+</header>
+
+<!-- ARTICLE -->
+
+<main class="article-shell">
+
+<header class="article-header">
+
+    <div class="eyebrow">
+        LISA / SECURITY ANALYSIS
+    </div>
+
+    <h1 class="article-title">
+        Reported Sabotage Network and the Recruitment of Ordinary Civilians
+    </h1>
+
+    <p class="article-subtitle">
+        Ukraine's investigation into a Russian-linked sabotage network exposes a form of covert warfare that brings the threat closer to individual servicemen, their homes and their everyday lives.
+    </p>
+
+    <div class="article-meta">
+        <strong class="author">Austin Burgess</strong>
+        <span class="meta-divider">·</span>
+        Chief Analyst – Ukraine, LISA
+        <span class="meta-divider">·</span>
+        Dec. 5, 2026
+        <span class="meta-divider">·</span>
+        5 MIN READ
+    </div>
+
+</header>
+
+<!-- ARTICLE BODY -->
+
+<article class="article-body">
+
+<section class="article-section" id="network">
+
+    <h2>A Network Uncovered</h2>
+
+    <p>
+        On December 4, Ukraine's Security Service (SBU) and National Police announced the first phase of <a href="https://www.ssu.gov.ua/en/novyny/sbu-natspolitsiia-ta-pravookhorontsi-polshchi-vykryly-ahenturnodyversiinu-merezhu-spetssluzhb-rf-yaka-diiala-v-ukraini-ta-yevrosoiuzi?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">Operation Proxy Break</a>, a joint investigation with Polish law enforcement targeting an alleged Russian intelligence-directed sabotage network.
+    </p>
+
+    <p>
+        Identified as Pidpillia/Sich (Underground/Sich), the network is <a href="https://hromadske.ua/en/kryminal/275495-ukraine-and-poland-uncover-russian-spy-network-linked-to-killings-and-sabotage?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">accused</a> of targeting Ukrainian servicemen through poisoned parcels disguised as volunteer aid or promotional material. Investigators are examining 23 murder and attempted-murder cases, in which 13 servicemen reportedly died and ten survived. Authorities identified 42 suspected network members in Ukraine and conducted 40 simultaneous searches.
+    </p>
+
+    <p>
+        Ukrainian investigators <a href="https://en.interfax.com.ua/news/general/1247180-amp.html?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">allege</a> that Russian intelligence representatives coordinated the network, using recruited intermediaries to carry out attacks while concealing those directing them.
+    </p>
+
+</section>
+
+<section class="article-section" id="recruitment">
+
+    <h2>Turning Recruitment Into a Weapon</h2>
+
+    <p>
+        <a href="https://zt.npu.gov.ua/news/ubyvstva-i-terakty-v-ukraini-dyversii-u-ievropi-natspolitsiia-vykryla-mizhnarodnu-merezhu-fsb-szr-i-hru?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">According to investigators</a>, one method involved sending parcels containing tablets laced with narcotics. Recipients were reportedly persuaded to take the tablets on camera for a promised payment of 1,000 hryvnias, under the pretence of an advertising campaign.
+    </p>
+
+    <p>
+        Another alleged method involved fake dating profiles, through which recruited women were instructed to administer methadone to servicemen during meetings.
+    </p>
+
+    <p>
+        Telegram <a href="https://www.ssu.gov.ua/en/novyny/sbu-natspolitsiia-ta-pravookhorontsi-polshchi-vykryly-ahenturnodyversiinu-merezhu-spetssluzhb-rf-yaka-diiala-v-ukraini-ta-yevrosoiuzi?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">reportedly</a> played a role in recruiting individuals seeking quick money. The investigation also links the network to preparations for attacks against military personnel, infrastructure and intelligence gathering.
+    </p>
+
+</section>
+
+<section class="article-section" id="assessment">
+
+    <h2>Assessment: The Value of Disposable Proxies</h2>
+
+    <p>
+        Rather than relying only on trained intelligence officers, the network reportedly turned to ordinary civilians, including teenagers, who were motivated by relatively modest sums of money. That approach creates a useful distance between the people organising the attacks and those actually carrying them out, which helps shield the alleged sponsors from exposure. The recruitment model may in fact be the most significant aspect of the investigation.
+    </p>
+
+    <p>
+        It also creates a different kind of security problem. Servicemen can be targeted through personal relationships, online contacts, and everyday civilian channels that sit far from the battlefield.
+    </p>
+
+    <p>
+        An <a href="https://zt.npu.gov.ua/news/maksym-tsutskiridze-politseiski-zhytomyrshchyny-zatrymaly-17-richnu-divchynu-iaka-za-danymy-slidstva-dopomahala-fsb-otruiuvaty-ukrainskykh-viiskovykh?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">investigation</a> in Zhytomyr region in October shows what this can look like in practice. Police detained a 17-year-old girl suspected of distributing drugs on instructions from an alleged FSB handler. Two servicemen died in connection with the cases under investigation, and officers said they managed to prevent four further killings.
+    </p>
+
+    <p>
+        If these cases hold up, they illustrate how recruitment-based sabotage can exploit vulnerabilities that conventional military force protection is not really designed to handle.
+    </p>
+
+    <p>
+        Polish law enforcement’s involvement points to the reported international reach of the investigation. Ukrainian authorities claim the network’s activities stretched into EU countries, where recruitment, intelligence gathering and sabotage were also being pursued.
+    </p>
+
+    <p>
+        For European security services the problem goes beyond spotting foreign intelligence officers. It means recognising the local intermediaries and recruitment networks that can make these operations possible.
+    </p>
+
+</section>
+
+<section class="article-section" id="unclear">
+
+    <h2>What Remains Unclear</h2>
+
+    <p>
+        A November <a href="https://www.pravda.com.ua/news/2026/11/10/8062117/?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">report</a> citing Ukrainian police figures referred to 23 servicemen killed by poisoning.
+    </p>
+
+    <p>
+        That conflicts with the December <a href="https://mezha.net/eng/news/e3f2c61d_police_probe_poisoning_cases/?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">announcement</a> of 13 deaths across 23 murder and attempted-murder cases. The two sets of figures shouldn’t be combined, and investigators have not yet sufficiently explained the discrepancy.
+    </p>
+
+    <p>
+        Russian intelligence attribution remains an allegation by Ukrainian authorities. The full supporting evidence has not been made public, and the investigation’s findings have not been tested in court. <a href="https://en.interfax.com.ua/news/general/1247180-amp.html?utm_source=lisaorg.ca" target="_blank" rel="noopener noreferrer">Reporting</a> also indicated that only one individual had formally received notification of suspicion at the time of the announcement.
+    </p>
+
+    <p>
+        The battlefield is not the only place where Ukrainian servicemen are being targeted. If the investigators’ findings hold up, Operation Proxy Break shows a model of covert action that uses financial incentives, online recruitment and civilian intermediaries to bring violence directly to individual military personnel. Beyond the reported deaths, the case highlights a growing security challenge: protecting servicemen not only from threats on the battlefield but also from networks able to exploit the civilian environment around them.
+    </p>
+
+</section>
+
+<!-- KEY TAKEAWAY -->
+
+<section class="article-quote" aria-label="Key Takeaway">
+
+    <p>
+        The battlefield isn’t the only place where Ukrainian servicemen are being targeted.
+    </p>
+
+    <p>
+        If investigators' findings are substantiated, Operation Proxy Break shows a model of covert action that uses financial incentives, online recruitment and civilian intermediaries to bring violence directly to individual military personnel and highlights a growing security challenge: protecting servicemen not only from threats on the battlefield, but also from networks capable of exploiting the civilian environment around them.
+    </p>
+
+</section>
+
+<!-- ARTICLE FOOTER -->
+
+<footer class="article-footer">
+
+    <div class="footer-label">
+        LISA / ANALYTICAL NOTE
+    </div>
+
+    <p>
+        This article reflects information and assessments available at the time of publication. Developments in an active investigation can change rapidly, and subsequent reporting may alter or supersede individual assessments.
+    </p>
+
+</footer>
+
+</article>
+
+</main>
+
+<!-- SITE FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="site-footer-inner">
+
+        <span>
+            <strong>LISA</strong> — Latitude Institute for Security Analysis
+        </span>
+
+        <span>
+            INDEPENDENT · EVIDENCE-BASED · CANADIAN
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* READING PROGRESS */
+
+const progressBar = document.getElementById("progressBar");
+
+function updateProgress() {
+
+    const scrollTop = window.scrollY;
+
+    const documentHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = documentHeight > 0
+        ? (scrollTop / documentHeight) * 100
+        : 0;
+
+    progressBar.style.width = progress + "%";
+
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
