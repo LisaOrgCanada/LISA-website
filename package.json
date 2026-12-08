@@ -1,0 +1,16 @@
+{
+  "name": "lisa-website",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "private": true,
+  "type": "module",
+  "description": "Latitude Institute for Security Analysis (LISA) website \u2014 lisaorg.ca"
+}

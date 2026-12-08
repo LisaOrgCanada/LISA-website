@@ -1,0 +1,24 @@
+/*
+  Shared core styles for lisaorg.ca.
+
+  These are the only rules that were verified identical (after whitespace
+  normalisation) across all ten pages of the original hand-written site:
+  the universal reset and the base anchor rule. Every page's own copy of
+  the stylesheet had otherwise diverged — different :root variables,
+  line-heights, header/footer treatments — so each page keeps its complete
+  original stylesheet in its own <style is:global> block. These shared
+  rules are therefore intentionally duplicated foundations, declared here
+  so genuinely common styling has one home going forward; the per-page
+  copies carry identical declarations, so nothing renders differently.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
