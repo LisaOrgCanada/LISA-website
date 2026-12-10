@@ -397,6 +397,58 @@ READ ANALYSIS →
 </section>
 
 <!-- =========================================================
+     DAILY UPDATES
+========================================================= -->
+
+<section class="daily-section">
+
+<div class="container">
+
+<div class="daily-header fade-up">
+
+<div>
+
+<div class="eyebrow">
+Ukraine War / Daily Updates
+</div>
+
+<h2 class="daily-heading">
+Daily updates.
+</h2>
+
+</div>
+
+<p class="daily-note">
+Short-form daily reporting drawn from LISA's Ukraine war
+OSINT log. The featured research and monthly analyses
+above remain the primary record.
+</p>
+
+</div>
+
+<div class="daily-list">
+
+<a
+href="/articles/ukraine-dec-9-2026"
+class="daily-row fade-up">
+
+<span class="daily-date">09 DEC 2026</span>
+
+<span class="daily-row-title">Ukraine War: December 9, 2026 Update</span>
+
+<span class="daily-row-meta">8 MIN READ</span>
+
+<span class="daily-arrow">→</span>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
      ARTICLE ARCHIVE
 ========================================================= -->
 
@@ -1998,6 +2050,102 @@ footer {
 
     .footer-bottom {
         gap: 15px;
+    }
+}
+
+
+/* DAILY UPDATES */
+
+.daily-section {
+    padding: 0 0 90px;
+}
+
+.daily-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.daily-heading {
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 14px;
+}
+
+.daily-note {
+    max-width: 420px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.daily-list {
+    border-top: 1px solid var(--border);
+}
+
+.daily-row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 17px 6px;
+    border-bottom: 1px solid var(--border);
+    transition: 0.2s ease;
+}
+
+.daily-row:hover {
+    background: var(--panel);
+}
+
+.daily-date {
+    flex-shrink: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.daily-row-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.daily-row-meta {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.daily-arrow {
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 15px;
+}
+
+@media (max-width: 700px) {
+    .daily-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .daily-row {
+        flex-wrap: wrap;
+        gap: 6px 14px;
+    }
+
+    .daily-row-meta {
+        margin-left: 0;
     }
 }
 

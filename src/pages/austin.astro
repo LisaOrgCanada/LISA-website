@@ -266,6 +266,21 @@ const description = "Austin Burgess is the Founder of the Latitude Institute for
           </a>
 
         </div>
+
+        <div class="daily-heading fade-up">
+          <h3>Daily Updates</h3>
+          <p>Short-form daily reporting from the Ukraine war OSINT log, published alongside the monthly analyses above.</p>
+        </div>
+
+        <div class="daily-list">
+          <a href="/articles/ukraine-dec-9-2026" class="daily-row fade-up">
+            <span class="daily-date">Dec 9, 2026</span>
+            <span class="daily-row-title">Ukraine War: December 9, 2026 Update</span>
+            <span class="daily-row-meta">8 Min Read</span>
+            <span class="daily-arrow">→</span>
+          </a>
+        </div>
+
       </div>
     </section>
 
@@ -1261,4 +1276,86 @@ const description = "Austin Burgess is the Founder of the Latitude Institute for
         transform: none;
       }
     }
-  </style>
+  
+    /* DAILY UPDATES */
+
+    .daily-heading {
+      margin-top: 55px;
+      margin-bottom: 6px;
+    }
+
+    .daily-heading h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .daily-heading p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .daily-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .daily-row {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--border);
+      transition: 0.2s ease;
+    }
+
+    .daily-row:hover {
+      background: var(--panel);
+    }
+
+    .daily-date {
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .daily-row-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .daily-row-meta {
+      margin-left: auto;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .daily-arrow {
+      flex-shrink: 0;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .daily-row {
+        flex-wrap: wrap;
+        gap: 6px 14px;
+      }
+
+      .daily-row-meta {
+        margin-left: 0;
+      }
+    }
+
+</style>

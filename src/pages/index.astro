@@ -227,6 +227,25 @@ INTERVIEWS / NOW ACCEPTING →
 </article>
 
 </div>
+
+<!-- DAILY UPDATES -->
+
+<div class="daily-updates fade-up">
+
+<div class="daily-updates-header">
+<span class="daily-updates-label">Daily Updates</span>
+<span class="daily-updates-note">Short-form reporting from LISA's Ukraine war OSINT log. The monthly analyses and featured projects above remain the primary record.</span>
+</div>
+
+<a href="/articles/ukraine-dec-9-2026" class="daily-row">
+<span class="daily-date">DEC 9, 2026</span>
+<span class="daily-row-title">Ukraine War: December 9, 2026 Update</span>
+<span class="daily-summary">Jet-drone wave, Chernihiv strikes, Taganrog toll, ZNPP blackout, record UN civilian figures.</span>
+<span class="daily-arrow">→</span>
+</a>
+
+</div>
+
 </div>
 </section>
 
@@ -2097,4 +2116,91 @@ footer { padding: 45px 0; }
         gap: 15px 22px;
     }
 }
+
+/* DAILY UPDATES */
+
+.daily-updates {
+    margin-top: 55px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+.daily-updates-header {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.daily-updates-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.daily-updates-note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.daily-row {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding: 15px 4px;
+    border-bottom: 1px solid var(--border);
+    transition: 0.2s ease;
+}
+
+.daily-row:hover {
+    background: var(--panel);
+}
+
+.daily-date {
+    flex-shrink: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.daily-row-title {
+    flex-shrink: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.daily-summary {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.daily-arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .daily-row {
+        flex-wrap: wrap;
+        gap: 6px 14px;
+    }
+
+    .daily-summary {
+        white-space: normal;
+        flex-basis: 100%;
+    }
+}
+
 </style>
