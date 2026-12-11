@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const title = "LISA — Latitude Institute for Security Analysis";
+const title = "LISA | Latitude Institute for Security Analysis";
 const description = "LISA is an independent Canadian security analysis organization focused on conflict, defence, geopolitics, national security and open-source intelligence.";
 ---
 <BaseLayout title={title} description={description}>
@@ -39,6 +39,7 @@ Research <span class="nav-dropdown-arrow">▾</span>
 </button>
 <div class="nav-dropdown-menu">
 <a href="ukraine.html">Ukraine</a>
+<a href="/osint-log">OSINT Log</a>
 </div>
 </div>
 
@@ -62,6 +63,7 @@ Research <span class="nav-dropdown-arrow">▾</span>
 
 <div class="mobile-research-menu" id="mobileResearchMenu">
 <a href="ukraine.html">Ukraine</a>
+<a href="/osint-log">OSINT Log</a>
 </div>
 
 <a href="#projects">Projects</a>
@@ -74,16 +76,62 @@ Research <span class="nav-dropdown-arrow">▾</span>
 
 <main>
 
-<!-- DAILY UPDATES -->
+<!-- HERO -->
+
+<section class="hero">
+<div class="container">
+<div class="hero-grid">
+
+<div class="fade-up">
+<div class="eyebrow">Independent Military Research &amp; Commentary · Canada</div>
+
+<h1 class="hero-title">
+Understanding Conflict.<br>
+<span>Analyzing Security.</span>
+</h1>
+
+<p class="hero-description">
+LISA tracks the Russo-Ukrainian War day by day and publishes
+evidence-based research and commentary on conflict, defence,
+and geopolitics, built on open-source intelligence, verified
+against primary sources, and written to be checked.
+</p>
+
+<div class="hero-actions">
+<a href="/articles/ukraine-dec-10-2026" class="button button-primary">Read the Latest Daily Brief</a>
+<a href="#projects" class="button button-secondary">Browse Research</a>
+</div>
+
+<div class="log-strip">
+<span class="ls-label">UKRAINE WAR OSINT LOG</span>
+<span><b id="osintCount">730</b> events tracked</span>
+<span class="ls-dot">·</span>
+<span>updated twice daily</span>
+<span class="ls-dot">·</span>
+<span>last update <span id="osintUpdated">Dec 11, 2026 at 07:30 CST</span></span>
+<a href="/osint-log">View the log →</a>
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- DAILY BRIEFS -->
 
 <section class="section daily-home">
 <div class="container">
 
+<div class="fade-up">
+<h2 class="section-title">The War, Reported Daily.</h2>
+</div>
+
 <div class="daily-updates fade-up">
 
 <div class="daily-updates-header">
-<span class="daily-updates-label">Daily Updates</span>
-<span class="daily-updates-note">Short-form reporting from LISA's Ukraine war OSINT log. The monthly analyses and featured projects below remain the primary record.</span>
+<span class="daily-updates-label">01 / Daily Briefs</span>
+<span class="daily-updates-note">Short-form reporting drawn from LISA's Ukraine war OSINT log. The monthly analyses below remain the primary record.</span>
 </div>
 
 <a href="/articles/ukraine-dec-10-2026" class="daily-row">
@@ -111,8 +159,8 @@ Research <span class="nav-dropdown-arrow">▾</span>
 <div class="container">
 
 <div class="fade-up">
-<div class="eyebrow">01 / Featured Projects</div>
-<h2 class="section-title">Research beyond the headlines.</h2>
+<div class="eyebrow">02 / Featured Research</div>
+<h2 class="section-title">Research Beyond the Headlines.</h2>
 <p class="section-description">
 Selected projects examining the strategic,
 technological and geopolitical dimensions
@@ -126,8 +174,7 @@ of modern security.
 
 <article class="project fade-up">
 <div class="project-meta">
-<span>PROJECT / 001</span>
-<span>UKRAINE / SECURITY</span>
+<span>DEC 5, 2026</span>
 </div>
 
 <div>
@@ -149,8 +196,7 @@ VIEW PROJECT →
 
 <article class="project fade-up">
 <div class="project-meta">
-<span>PROJECT / 002</span>
-<span>UKRAINE / OSINT</span>
+<span>DEC 4, 2026</span>
 </div>
 
 <div>
@@ -171,8 +217,7 @@ VIEW PROJECT →
 
 <article class="project fade-up">
 <div class="project-meta">
-<span>PROJECT / 003</span>
-<span>UKRAINE</span>
+<span>SEP 27, 2026</span>
 </div>
 
 <div>
@@ -194,8 +239,7 @@ VIEW PROJECT →
 
 <article class="project fade-up">
 <div class="project-meta">
-<span>PROJECT / 004</span>
-<span>OSINT</span>
+<span>NOV 14, 2026</span>
 </div>
 
 <div>
@@ -218,8 +262,7 @@ VIEW PROJECT →
 
 <article class="project fade-up">
 <div class="project-meta">
-<span>PROJECT / 005</span>
-<span>UKRAINE / TECHNOLOGY</span>
+<span>NOV 13, 2026</span>
 </div>
 
 <div>
@@ -238,8 +281,7 @@ VIEW ARTICLE →
 
 <article class="project fade-up">
 <div class="project-meta">
-<span>PROJECT / 006</span>
-<span>FIELD RESEARCH</span>
+<span>ONGOING</span>
 </div>
 
 <div>
@@ -262,204 +304,48 @@ INTERVIEWS / NOW ACCEPTING →
 </div>
 </section>
 
-<!-- HERO: NOW BELOW FEATURED PROJECTS -->
-
-<section class="hero">
-<div class="container">
-<div class="hero-grid">
-
-<div class="fade-up">
-<div class="eyebrow">Latitude Institute for Security Analysis</div>
-
-<h1 class="hero-title">
-Understanding Conflict.<br>
-<span>Analyzing Security.</span>
-</h1>
-
-<p class="hero-description">
-Independent Canadian analysis of war, defence,
-geopolitics and national security.
-</p>
-
-<div class="hero-actions">
-<a href="#mission" class="button button-primary">Explore LISA</a>
-<a href="#research" class="button button-secondary">Research Areas</a>
-</div>
-</div>
-
-<div class="hero-visual fade-up">
-<div class="hero-circle">
-
-<div class="hero-crosshair"></div>
-<div class="hero-crosshair vertical"></div>
-<div class="hero-center"></div>
-<div class="hero-scan"></div>
-
-<div class="hero-coordinate coordinate-top">52.9399° N</div>
-<div class="hero-coordinate coordinate-bottom">106.4509° W</div>
-<div class="hero-coordinate coordinate-left">CANADA</div>
-<div class="hero-coordinate coordinate-right">LISA</div>
-
-</div>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- TICKER -->
-
-<div class="ticker">
-<div class="ticker-inner">
-
-<div class="ticker-item"><span>01</span>CONFLICT ANALYSIS</div>
-<div class="ticker-item"><span>02</span>DEFENCE & SECURITY</div>
-<div class="ticker-item"><span>03</span>GEOPOLITICS</div>
-<div class="ticker-item"><span>04</span>OSINT</div>
-<div class="ticker-item"><span>05</span>CANADIAN NATIONAL SECURITY</div>
-<div class="ticker-item"><span>06</span>STRATEGIC ANALYSIS</div>
-
-<div class="ticker-item"><span>01</span>CONFLICT ANALYSIS</div>
-<div class="ticker-item"><span>02</span>DEFENCE & SECURITY</div>
-<div class="ticker-item"><span>03</span>GEOPOLITICS</div>
-<div class="ticker-item"><span>04</span>OSINT</div>
-<div class="ticker-item"><span>05</span>CANADIAN NATIONAL SECURITY</div>
-<div class="ticker-item"><span>06</span>STRATEGIC ANALYSIS</div>
-
-</div>
-</div>
-
-<!-- MISSION -->
+<!-- RESEARCH AND COMMENTARY -->
 
 <section class="section" id="mission">
 <div class="container">
-<div class="mission-grid">
 
 <div class="fade-up">
-<div class="eyebrow">02 / Mission</div>
-
-<div class="mission-statement">
-LISA exists to make
-<strong>complex security issues</strong>
-understandable, accessible and useful.
+<div class="eyebrow">03 / What LISA Does</div>
+<h2 class="section-title">Research and Commentary, Kept Separate.</h2>
 </div>
 
-<p class="mission-text">
-We examine modern conflict, military strategy,
-defence policy, emerging technologies,
-intelligence and geopolitical developments
-through an independent Canadian lens.
-</p>
-</div>
+<div class="split-grid">
 
-<div class="principles fade-up">
-
-<div class="principle">
-<div class="principle-number">01</div>
-<div>
-<h4>Independent</h4>
-<p>Analysis developed independently from governments,
-political parties and institutional interests.</p>
+<article class="split-card fade-up">
+<div class="project-meta">
+<span>RESEARCH</span>
+<span>OSINT</span>
 </div>
-</div>
-
-<div class="principle">
-<div class="principle-number">02</div>
-<div>
-<h4>Evidence-Based</h4>
-<p>Claims are grounded in observable evidence,
-credible sources and transparent methodology.</p>
-</div>
-</div>
-
-<div class="principle">
-<div class="principle-number">03</div>
-<div>
-<h4>Canadian Perspective</h4>
-<p>Global security developments are examined through
-the interests and responsibilities of Canada.</p>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-</section>
-
-<!-- RESEARCH -->
-
-<section class="section" id="research">
-<div class="container">
-
-<div class="fade-up">
-<div class="eyebrow">03 / Research</div>
-<h2 class="section-title">Areas of analysis.</h2>
-<p class="section-description">
-LISA examines the security environment across
-multiple interconnected domains.
-</p>
-</div>
-
-<div class="research-grid">
-
-<div class="research-card fade-up">
-<div class="research-number">01</div>
-<h3>Conflict & Warfare</h3>
+<h3>Tracked, Traced, Verified</h3>
 <p>
-Military operations, force development,
-battlefield adaptation, strategy and the
-evolution of modern warfare.
+Every event in the OSINT log is traced to its original Ukrainian,
+Russian, or Western source and classified: Confirmed, Corroborated,
+Single-source, Contested, or Unverified. Reposts are not
+corroboration. Official claims are not facts.
 </p>
-</div>
+</article>
 
-<div class="research-card fade-up">
-<div class="research-number">02</div>
-<h3>Defence & Military Affairs</h3>
+<article class="split-card fade-up">
+<div class="project-meta">
+<span>COMMENTARY</span>
+<span>ANALYSIS</span>
+</div>
+<h3>Assessment, Labelled as Such</h3>
 <p>
-Canadian defence policy, military capabilities,
-procurement, readiness and force structure.
+Daily briefs and monthly analyses argue a position from the
+evidence: what the strikes mean, whose claims the mapping
+supports, and what to watch next. Interpretation is flagged,
+never smuggled in as reporting.
 </p>
-</div>
-
-<div class="research-card fade-up">
-<div class="research-number">03</div>
-<h3>Geopolitics</h3>
-<p>
-Strategic competition, alliances, international
-power dynamics and geopolitical risk.
-</p>
-</div>
-
-<div class="research-card fade-up">
-<div class="research-number">04</div>
-<h3>National Security</h3>
-<p>
-Threats and challenges affecting Canada's
-security, sovereignty and strategic interests.
-</p>
-</div>
-
-<div class="research-card fade-up">
-<div class="research-number">05</div>
-<h3>Emerging Technology</h3>
-<p>
-Drones, electronic warfare, artificial intelligence,
-precision weapons and technological change
-on the battlefield.
-</p>
-</div>
-
-<div class="research-card fade-up">
-<div class="research-number">06</div>
-<h3>Intelligence & OSINT</h3>
-<p>
-Open-source intelligence, geolocation,
-satellite imagery, data analysis and
-information verification.
-</p>
-</div>
+</article>
 
 </div>
+
 </div>
 </section>
 
@@ -472,7 +358,7 @@ information verification.
 <div class="fade-up">
 <div class="eyebrow">04 / Methodology</div>
 
-<h2 class="section-title">Analysis built on evidence.</h2>
+<h2 class="section-title">Analysis Built on Evidence.</h2>
 
 <p class="section-description">
 LISA applies an open-source research methodology
@@ -585,7 +471,7 @@ uncertainty.</p>
 
 <div class="fade-up">
 <div class="eyebrow">05 / Researchers</div>
-<h2 class="section-title">The people behind the analysis.</h2>
+<h2 class="section-title">The People Behind the Analysis.</h2>
 <p class="section-description">
 LISA's research is conducted by a small team of
 researchers focused on understanding conflict,
@@ -916,6 +802,13 @@ window.addEventListener("scroll", () => {
 });
 
 </script>
+
+<script is:inline>
+fetch('/osint-log-meta.json').then(r=>r.json()).then(m=>{
+  const c=document.getElementById('osintCount'); if(c&&m.count) c.textContent=m.count;
+  const u=document.getElementById('osintUpdated'); if(u&&m.updated_label) u.textContent=m.updated_label;
+}).catch(()=>{});
+</script>
 </BaseLayout>
 
 <style is:global>
@@ -980,7 +873,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .section {
-    padding: 120px 0;
+    padding: 64px 0;
     position: relative;
     scroll-margin-top: 96px;
 }
@@ -1245,7 +1138,7 @@ nav {
 /* HERO */
 
 .hero {
-    min-height: 100vh;
+    padding: 88px 0 64px;
     display: flex;
     align-items: center;
     position: relative;
@@ -2226,5 +2119,20 @@ footer { padding: 45px 0; }
         flex-basis: 100%;
     }
 }
+
+
+/* OSINT log strip */
+.log-strip{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:44px;padding:14px 20px;border:1px solid var(--border);background:var(--panel);font-size:13px;color:var(--muted-light);max-width:780px}
+.log-strip .ls-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.log-strip b{color:var(--text);font-weight:600}
+.log-strip .ls-dot{color:var(--border-bright)}
+.log-strip a{color:var(--accent);font-weight:600;margin-left:auto}
+
+/* Research & commentary split */
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.split-card{background:var(--panel);border:1px solid var(--border);padding:32px}
+.split-card h3{font-size:24px;letter-spacing:-.01em;margin:18px 0 14px}
+.split-card p{color:var(--muted-light);font-size:15px}
+@media(max-width:900px){.split-grid{grid-template-columns:1fr}.log-strip a{margin-left:0}}
 
 </style>
