@@ -7,6 +7,26 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const cleanPath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+const pageUrl = new URL(cleanPath, 'https://lisaorg.ca').href;
+const isArticle = Astro.url.pathname.startsWith('/articles/');
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Latitude Institute for Security Analysis',
+  alternateName: 'LISA',
+  url: 'https://lisaorg.ca/',
+  logo: 'https://lisaorg.ca/Favicon.png',
+};
+const articleSchema = isArticle ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title.replace(/ \| LISA$/, ''),
+  description,
+  url: pageUrl,
+  author: { '@type': 'Person', name: 'Austin Burgess', url: 'https://lisaorg.ca/austin' },
+  publisher: { '@type': 'Organization', name: 'Latitude Institute for Security Analysis', logo: { '@type': 'ImageObject', url: 'https://lisaorg.ca/Favicon.png' } },
+} : null;
 ---
 
 <!doctype html>
@@ -16,6 +36,19 @@ const { title, description } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 {description && <meta name="description" content={description}>}
+<meta name="theme-color" content="#05080d">
+<meta property="og:site_name" content="LISA">
+<meta property="og:type" content={isArticle ? 'article' : 'website'}>
+<meta property="og:title" content={title}>
+{description && <meta property="og:description" content={description}>}
+<meta property="og:url" content={pageUrl}>
+<meta property="og:image" content="https://lisaorg.ca/Favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content={title}>
+{description && <meta name="twitter:description" content={description}>}
+<meta name="twitter:image" content="https://lisaorg.ca/Favicon.png">
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+{articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
 <slot name="head" />
 </head>
 <body>
