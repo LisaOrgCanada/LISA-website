@@ -10,5 +10,5 @@ export default defineConfig({
     // so every existing .html URL is preserved exactly.
     format: 'file',
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/about') })],
 });
