@@ -70,6 +70,9 @@ Daily Briefs.
 <select id="catFilter" aria-label="Filter by category">
 <option value="">All categories</option>
 </select>
+<select id="srcFilter" aria-label="Filter by primary source">
+<option value="">All primary sources</option>
+</select>
 <select id="sortSel" aria-label="Sort order">
 <option value="new">Newest first</option>
 <option value="old">Oldest first</option>
@@ -141,7 +144,8 @@ function filtered(){
   const q=document.getElementById('q').value.toLowerCase();
   const v=document.getElementById('verFilter').value;
   const c=document.getElementById('catFilter').value;
-  let list=events.filter(e=>(!v||e[19]===v)&&(!c||e[24]===c)&&(!q||e.join(' ').toLowerCase().includes(q)));
+  const src=document.getElementById('srcFilter').value;
+  let list=events.filter(e=>(!v||e[19]===v)&&(!c||e[24]===c)&&(!src||e[15]===src)&&(!q||e.join(' ').toLowerCase().includes(q)));
   if(document.getElementById('sortSel').value==='old') list=list.slice().reverse();
   return list;
 }
@@ -182,6 +186,9 @@ fetch('/osint-log.csv').then(r=>r.text()).then(t=>{
   const cats=[...new Set(events.map(e=>e[24]).filter(Boolean))].sort();
   const sel=document.getElementById('catFilter');
   cats.forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o);});
+  const srcs=[...new Set(events.map(e=>e[15]).filter(Boolean))].sort();
+  const ssel=document.getElementById('srcFilter');
+  srcs.forEach(c=>{const o=document.createElement('option');o.textContent=c;ssel.appendChild(o);});
   render();
 }).catch(()=>{ showing.textContent='The log could not be loaded. The CSV download above contains the full log.'; });
 fetch('/osint-log-meta.json').then(r=>r.json()).then(m=>{
@@ -194,7 +201,7 @@ fetch('/osint-log-meta.json').then(r=>r.json()).then(m=>{
     document.getElementById('statContested').textContent=v.Contested||0;
   }
 }).catch(()=>{});
-['q','verFilter','catFilter','sortSel'].forEach(id=>{
+['q','verFilter','catFilter','srcFilter','sortSel'].forEach(id=>{
   document.getElementById(id).addEventListener('input',()=>{page=0;render();});
   document.getElementById(id).addEventListener('change',()=>{page=0;render();});
 });
