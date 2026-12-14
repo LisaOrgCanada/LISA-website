@@ -70,8 +70,8 @@ Daily Briefs.
 <select id="catFilter" aria-label="Filter by category">
 <option value="">All categories</option>
 </select>
-<select id="srcFilter" aria-label="Filter by primary source">
-<option value="">All primary sources</option>
+<select id="srcFilter" aria-label="Filter by source">
+<option value="">All sources</option>
 </select>
 <select id="sortSel" aria-label="Sort order">
 <option value="new">Newest first</option>
@@ -140,12 +140,31 @@ let events=[];let page=0;const PER=50;
 const tbody=document.getElementById('rows');
 const showing=document.getElementById('showing');
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+const ALIASES={
+ 'russian mod':'Russian MoD','russian ministry of defence':'Russian MoD','russian mod telegram':'Russian MoD',
+ 'dnevnikdesantnika':'Dnevnik Desantnika','dnevnik desantnika':'Dnevnik Desantnika',
+ 'wargonzo':'WarGonzo','isw':'ISW','institute for the study of war':'ISW',
+ 'ukrainian general staff':'Ukrainian General Staff','general staff of ukraine':'Ukrainian General Staff',
+ 'general staff of the armed forces of ukraine':'Ukrainian General Staff',
+ 'general staff and ministry of defence of ukraine':'Ukrainian General Staff',
+ 'operativno zsu':'Operativno ZSU','operativnozsu':'Operativno ZSU',
+ 'ukrainian air force':'Ukrainian Air Force','dva majors':'Dva Majors','rybar':'Rybar'
+};
+function cleanSource(raw){
+  let s=(raw||'').trim();
+  const via=s.match(/,?\s+via\s+(.+)$/i);
+  if(via) s=via[1].trim();
+  s=s.replace(/\s+summary$/i,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/,.*$/,'').trim();
+  s=s.split(/\s+and\s+/i)[0].split(/\s*\/\s*/)[0].trim();
+  s=s.replace(/\s+telegram$/i,'').trim();
+  return ALIASES[s.toLowerCase()]||s;
+}
 function filtered(){
   const q=document.getElementById('q').value.toLowerCase();
   const v=document.getElementById('verFilter').value;
   const c=document.getElementById('catFilter').value;
   const src=document.getElementById('srcFilter').value;
-  let list=events.filter(e=>(!v||e[19]===v)&&(!c||e[24]===c)&&(!src||e[15]===src)&&(!q||e.join(' ').toLowerCase().includes(q)));
+  let list=events.filter(e=>(!v||e[19]===v)&&(!c||e[24]===c)&&(!src||cleanSource(e[15])===src)&&(!q||e.join(' ').toLowerCase().includes(q)));
   if(document.getElementById('sortSel').value==='old') list=list.slice().reverse();
   return list;
 }
@@ -156,6 +175,7 @@ function detail(e){
   if(e[13]) parts.push('<b>Damage / losses:</b> '+esc(e[13]));
   if(e[20]) parts.push('<b>Verification evidence:</b> '+esc(e[20]));
   if(e[21]&&e[21]!=='None identified') parts.push('<b>Conflicting claims:</b> '+esc(e[21]));
+  if(e[15]) parts.push('<b>Original source:</b> '+esc(e[15]));
   if(e[17]) parts.push('<b>Additional sources:</b> '+esc(e[17]));
   return parts.join('<br>');
 }
@@ -165,12 +185,12 @@ function render(){
   if(page>=pages) page=pages-1;
   const shown=list.slice(page*PER,page*PER+PER);
   tbody.innerHTML=shown.map((e,i)=>'<tr class="ev" data-i="'+i+'">'+
-    '<td class="nowrap">'+esc(e[2])+'</td>'+
+    '<td class="datecell">'+esc(e[2])+'</td>'+
     '<td>'+esc(e[4])+'</td>'+
     '<td class="nowrap">'+esc(e[24])+'</td>'+
     '<td class="desc">'+esc(e[14])+'<div class="detail" hidden>'+detail(e)+'</div></td>'+
     '<td><span class="ver ver-'+esc(e[19]).toLowerCase()+'">'+esc(e[19])+'</span></td>'+
-    '<td>'+(e[16]?'<a href="'+esc(e[16])+'" target="_blank" rel="noopener noreferrer">'+esc(e[15]||'Source')+'</a>':esc(e[15]))+'</td>'+
+    '<td>'+(e[16]?'<a href="'+esc(e[16])+'" target="_blank" rel="noopener noreferrer">'+esc(cleanSource(e[15])||'Source')+'</a>':esc(cleanSource(e[15])))+'</td>'+
     '</tr>').join('');
   showing.textContent=list.length+' matching events. Click any row for casualties, damage, and verification detail.';
   document.getElementById('pageInfo').textContent='Page '+(page+1)+' of '+pages;
@@ -186,7 +206,7 @@ fetch('/osint-log.csv').then(r=>r.text()).then(t=>{
   const cats=[...new Set(events.map(e=>e[24]).filter(Boolean))].sort();
   const sel=document.getElementById('catFilter');
   cats.forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o);});
-  const srcs=[...new Set(events.map(e=>e[15]).filter(Boolean))].sort();
+  const srcs=[...new Set(events.map(e=>cleanSource(e[15])).filter(Boolean))].sort();
   const ssel=document.getElementById('srcFilter');
   srcs.forEach(c=>{const o=document.createElement('option');o.textContent=c;ssel.appendChild(o);});
   render();
@@ -261,6 +281,7 @@ td a{color:var(--accent)}
 .pager button:disabled{opacity:.35;cursor:default}
 .pager span{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;color:var(--muted)}
 tbody tr.ev{cursor:pointer}
+.datecell{max-width:120px;white-space:normal;word-wrap:break-word;line-height:1.5}
 .detail{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--muted-light);font-size:13px;line-height:1.7}
 .detail b{color:var(--text)}
 .note{color:var(--muted);font-size:13px;margin-top:22px;max-width:820px}
