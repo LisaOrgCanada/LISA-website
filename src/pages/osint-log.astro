@@ -117,7 +117,7 @@ that claimed them. Unknown casualties are recorded as unknown, never as zero.
 <div class="container">
 <div class="foot">
 <span><b>LISA</b> · Latitude Institute for Security Analysis</span>
-<span class="mono">INDEPENDENT · EVIDENCE-BASED · CANADIAN</span>
+<span class="mono">INDEPENDENT · EVIDENCE-BASED · CANADIAN · <a href="/privacy">Privacy</a></span>
 </div>
 </div>
 </footer>
@@ -140,23 +140,20 @@ let events=[];let page=0;const PER=50;
 const tbody=document.getElementById('rows');
 const showing=document.getElementById('showing');
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-const ALIASES={
- 'russian mod':'Russian MoD','russian ministry of defence':'Russian MoD','russian mod telegram':'Russian MoD',
- 'dnevnikdesantnika':'Dnevnik Desantnika','dnevnik desantnika':'Dnevnik Desantnika',
- 'wargonzo':'WarGonzo','isw':'ISW','institute for the study of war':'ISW',
- 'ukrainian general staff':'Ukrainian General Staff','general staff of ukraine':'Ukrainian General Staff',
- 'general staff of the armed forces of ukraine':'Ukrainian General Staff',
- 'general staff and ministry of defence of ukraine':'Ukrainian General Staff',
- 'operativno zsu':'Operativno ZSU','operativnozsu':'Operativno ZSU',
- 'ukrainian air force':'Ukrainian Air Force','dva majors':'Dva Majors','rybar':'Rybar'
-};
+const ALIASES={'russian mod':'Russian MoD','russian ministry of defence':'Russian MoD','russian mod telegram':'Russian MoD','russian mod channel':'Russian MoD','dnevnikdesantnika':'Dnevnik Desantnika','dnevnik desantnika':'Dnevnik Desantnika','wargonzo':'WarGonzo','isw':'ISW','institute for the study of war':'ISW','ukrainian general staff':'Ukrainian General Staff','general staff of ukraine':'Ukrainian General Staff','general staff of the armed forces of ukraine':'Ukrainian General Staff','general staff and ministry of defence of ukraine':'Ukrainian General Staff','operativno zsu':'Operativno ZSU','operativnozsu':'Operativno ZSU','ukrainian air force':'Ukrainian Air Force','dva majors':'Dva Majors','dva majora':'Dva Majors','rybar':'Rybar','noelreports':'NOEL Reports','grv zapad':'GrV Zapad','gruppirovka voisk zapad':'GrV Zapad','zapad grouping':'GrV Zapad','sashakots':'Sasha Kots','epoddubny':'Poddubny','sladkov_plus':'Sladkov','milinfolive':'Milinfolive','voenacher':'Voenacher','rvvoenkor':'RVvoenkor','deepstateua':'DeepStateUA','kpszsu':'Ukrainian Air Force','h.ua':'h.ua','censor':'Censor.NET','censor.net':'Censor.NET','dd geopolitics':'DDGeopolitics','deepstate':'DeepStateUA','dsns ukraine':'DSNS','alexander poddubny':'Poddubny'};
 function cleanSource(raw){
   let s=(raw||'').trim();
   const via=s.match(/,?\s+via\s+(.+)$/i);
   if(via) s=via[1].trim();
-  s=s.replace(/\s+summary$/i,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/,.*$/,'').trim();
+  s=s.split(/\s+(?:relaying|citing|mirror of|quoting|relay of)\s+/i)[0];
+  s=s.replace(/\s*\([^)]*\)\s*$/,'').replace(/,.*$/,'').trim();
   s=s.split(/\s+and\s+/i)[0].split(/\s*\/\s*/)[0].trim();
-  s=s.replace(/\s+telegram$/i,'').trim();
+  let prev; do{prev=s; s=s.replace(/\s+(?:relay|relays|roundup|summary|summaries|channel|correspondents?|statement|assessment|report|reporting)$/i,'').trim();}while(s!==prev);
+  s=s.replace(/\s*\([^)]*\)\s*$/,'').replace(/,.*$/,'').trim();
+    s=s.replace(/\s+telegram$/i,'').trim();
+  if(/^isw\b/i.test(s)) return 'ISW';
+  if(/^reuters\b/i.test(s)) return 'Reuters';
+  if(/^(relay|relays|media relays|search relay|monitoring channels?|secondary relays.*|ukrainian media|regional .* relay)$/i.test(s)) return 'Unattributed relay';
   return ALIASES[s.toLowerCase()]||s;
 }
 function filtered(){

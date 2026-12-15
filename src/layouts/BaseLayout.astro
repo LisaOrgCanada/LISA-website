@@ -49,9 +49,27 @@ const articleSchema = isArticle ? {
 <meta name="twitter:image" content="https://lisaorg.ca/Favicon.png">
 <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+<script is:inline>
+(function(){try{var t=localStorage.getItem('lisa-theme');if(!t)t='dark';document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
 <slot name="head" />
 </head>
 <body>
 <slot />
+<script is:inline>
+(function(){
+  var nav=document.querySelector('header nav')||document.querySelector('header');
+  if(!nav)return;
+  var b=document.createElement('button');b.id='theme-toggle';b.type='button';
+  function label(){b.textContent=document.documentElement.dataset.theme==='light'?'DARK':'LIGHT';}
+  label();nav.appendChild(b);
+  b.addEventListener('click',function(){
+    var t=document.documentElement.dataset.theme==='light'?'dark':'light';
+    document.documentElement.dataset.theme=t;
+    try{localStorage.setItem('lisa-theme',t);}catch(e){}
+    label();
+  });
+})();
+</script>
 </body>
 </html>
