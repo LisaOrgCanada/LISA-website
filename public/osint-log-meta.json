@@ -1,11 +1,11 @@
 {
-  "count": 998,
-  "updated_label": "Dec 15, 2026 at 07:30 CST",
+  "count": 1031,
+  "updated_label": "Dec 15, 2026 at 20:00 CST",
   "verification": {
-    "Confirmed": 2,
-    "Corroborated": 241,
-    "Single-source": 684,
+    "Confirmed": 3,
+    "Corroborated": 250,
+    "Single-source": 705,
     "Contested": 29,
-    "Unverified": 42
+    "Unverified": 44
   }
 }
