@@ -43,15 +43,17 @@ const description = "LISA's Ukraine war OSINT event log: individual incidents tr
 <p class="lede">
 Individual incidents from the Russo-Ukrainian War, each traced to its
 original Ukrainian, Russian, or Western source and classified by
-verification status: Confirmed, Corroborated, Single-source, Contested,
-or Unverified. Reposts are not corroboration, and official claims are
+verification status: Confirmed, Single-source, Contested, or Unverified.
+Confirmed covers independently verified events, events supported by
+more than one independent source, and reporting from trusted analytical
+sources such as ISW. Reposts are not corroboration, and official claims are
 not treated as facts. The log is updated twice daily and feeds LISA's
 Daily Briefs.
 </p>
 
 <div class="stats">
 <div class="stat"><div class="stat-num" id="statCount">1217</div><div class="stat-label">Events Tracked</div></div>
-<div class="stat"><div class="stat-num" id="statCorr">297</div><div class="stat-label">Confirmed or Corroborated</div></div>
+<div class="stat"><div class="stat-num" id="statCorr">297</div><div class="stat-label">Confirmed</div></div>
 <div class="stat"><div class="stat-num" id="statSingle">884</div><div class="stat-label">Single-Source or Unverified</div></div>
 <div class="stat"><div class="stat-num" id="statContested">36</div><div class="stat-label">Contested</div></div>
 <div class="stat"><div class="stat-num small" id="statUpdated">Dec 18, 2026 at 07:30 CST</div><div class="stat-label">Last Update</div></div>
@@ -62,7 +64,6 @@ Daily Briefs.
 <select id="verFilter" aria-label="Filter by verification status">
 <option value="">All verification statuses</option>
 <option>Confirmed</option>
-<option>Corroborated</option>
 <option>Single-source</option>
 <option>Contested</option>
 <option>Unverified</option>
@@ -213,7 +214,7 @@ fetch('/osint-log-meta.json').then(r=>r.json()).then(m=>{
   if(m.updated_label) document.getElementById('statUpdated').textContent=m.updated_label;
   if(m.verification){
     const v=m.verification;
-    document.getElementById('statCorr').textContent=(v.Confirmed||0)+(v.Corroborated||0);
+    document.getElementById('statCorr').textContent=(v.Confirmed||0);
     document.getElementById('statSingle').textContent=(v['Single-source']||0)+(v.Unverified||0);
     document.getElementById('statContested').textContent=v.Contested||0;
   }
