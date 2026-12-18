@@ -363,7 +363,7 @@ const description = "LISA's December 11, 2026 Ukraine war update: a Russian dron
 
 /* READING PROGRESS */
 
-const progressBar = document.getElementById("zaporizhzhia-bus"),document.getElementById("kyiv-car-bombing"),document.getElementById("holiday-ceasefires"),document.getElementById("mass-strike"),document.getElementById("ust-luga"),document.getElementById("battlefield-claims"),document.getElementById("klyn-swarm");
+const progressBar = document.getElementById("progressBar");
 
 function updateProgress() {
 
@@ -390,13 +390,13 @@ updateProgress();
 const categoryLinks = document.querySelectorAll(".category-link");
 
 const categoryTargets = [
-    document.getElementById("putin-demands"),
-    document.getElementById("ballistic-strikes"),
-    document.getElementById("infrastructure"),
-    document.getElementById("iskander-plant"),
-    document.getElementById("kaliningrad"),
-    document.getElementById("gerasimov-claims"),
-    document.getElementById("western-support")
+    document.getElementById("zaporizhzhia-bus"),
+    document.getElementById("kyiv-car-bombing"),
+    document.getElementById("holiday-ceasefires"),
+    document.getElementById("mass-strike"),
+    document.getElementById("ust-luga"),
+    document.getElementById("battlefield-claims"),
+    document.getElementById("klyn-swarm")
 ];
 
 function updateActiveCategory() {
