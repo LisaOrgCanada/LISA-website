@@ -27,6 +27,15 @@ const articleSchema = isArticle ? {
   author: { '@type': 'Person', name: 'Austin Burgess', url: 'https://lisaorg.ca/austin' },
   publisher: { '@type': 'Organization', name: 'Latitude Institute for Security Analysis', logo: { '@type': 'ImageObject', url: 'https://lisaorg.ca/Favicon.png' } },
 } : null;
+const datasetSchema = Astro.url.pathname.startsWith('/osint-log') ? {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'LISA Ukraine War OSINT Event Log',
+  description: 'Twice-daily open-source event log of the Russo-Ukrainian War with verification classifications.',
+  url: 'https://lisaorg.ca/osint-log',
+  creator: { '@type': 'Organization', name: 'Latitude Institute for Security Analysis', url: 'https://lisaorg.ca/' },
+  distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://lisaorg.ca/osint-log.csv' },
+} : null;
 ---
 
 <!doctype html>
@@ -49,6 +58,7 @@ const articleSchema = isArticle ? {
 <meta name="twitter:image" content="https://lisaorg.ca/Favicon.png">
 <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+{datasetSchema && <script type="application/ld+json" set:html={JSON.stringify(datasetSchema)} />}
 <script is:inline>
 (function(){try{var t=localStorage.getItem('lisa-theme');if(!t)t='dark';document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
