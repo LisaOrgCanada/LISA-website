@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = "Page Not Found | LISA";
+const description = "The page you requested could not be found on the Latitude Institute for Security Analysis website.";
+---
+<BaseLayout title={title} description={description}>
+<Fragment slot="head">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style is:global>
+  :root {
+    --bg: #05080d;
+    --text: #e8edf4;
+    --muted: #93a1b5;
+    --accent: #4d94ff;
+    --border: rgba(232,237,244,0.14);
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .not-found {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    width: 100%;
+  }
+  .not-found .code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .not-found h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .not-found p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .not-found a.home-link {
+    display: inline-block;
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .not-found a.home-link:hover { border-color: var(--accent); color: var(--accent); }
+  .not-found-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+  }
+</style>
+</Fragment>
+<header class="not-found-header"><a href="/">LISA — LATITUDE INSTITUTE FOR SECURITY ANALYSIS</a></header>
+<main class="not-found">
+  <div class="code">404</div>
+  <h1>Page Not Found</h1>
+  <p>The page you requested does not exist or may have moved.</p>
+  <a class="home-link" href="/">Return to the Homepage</a>
+</main>
+</BaseLayout>
