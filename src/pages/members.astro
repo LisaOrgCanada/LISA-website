@@ -155,14 +155,100 @@ link.</p>
 ))}
 
 <h2 class="meth-h">Live Air Raid Alerts</h2>
-<p class="meth-p">Regions under air raid alert right now, refreshed by the
-map itself. Data from <a href="https://alerts.in.ua/en" target="_blank" rel="noopener noreferrer">alerts.in.ua</a>,
-alerts announced by the regional military administrations, via
-<a href="https://myukraineis.org/data/air-raid-alerts/" target="_blank" rel="noopener noreferrer">MyUkraineis.org</a>.</p>
+<p class="meth-p">Interactive map, refreshed every 45 seconds. Hover or tap a
+region for its alert status, level, and how long it has been in force.
+Data from the official Ukraine Alarm system via the public
+<a href="https://siren.pp.ua" target="_blank" rel="noopener noreferrer">siren.pp.ua</a>
+wrapper, cross-checked against
+<a href="https://alerts.in.ua/en" target="_blank" rel="noopener noreferrer">alerts.in.ua</a>.
+Red is missile or mass-strike level, yellow is drone level. Luhansk and
+Crimea carry standing nominal alerts for occupied territory and are shown
+separately, not counted as live threats.</p>
+<div class="alert-map-box" id="alertMapBox">
+<div class="alert-map-head">
+<div><span class="alert-count" id="alertCount">Loading</span><span class="alert-count-lab">Oblasts Under Live Alert</span></div>
+<div class="alert-fresh" id="alertFresh">Checking feed</div>
+</div>
+<div class="alert-stale" id="alertStale" hidden></div>
+<div class="alert-map-grid">
+<svg id="alertSvg" viewBox="0 0 900 520" role="img" aria-label="Interactive tile map of Ukraine air raid alerts by oblast"></svg>
+<div class="alert-side">
+<div class="alert-detail" id="alertDetail">Select a region on the map.</div>
+<h3>Regions Under Alert</h3>
+<ul class="alert-list" id="alertList"><li>Loading live data</li></ul>
+</div>
+</div>
+<div class="alert-fallback" id="alertFallback" hidden>
+<p class="meth-p">Live feed unavailable right now. Showing the backup map.</p>
 <iframe src="https://myukraineis.org/embed/air-raid-alerts/" title="Air Raid Alerts In Ukraine, Live Map By MyUkraineis.org" width="100%" height="560" style="border:0;max-width:720px;width:100%" loading="lazy"></iframe>
+</div>
+</div>
 <p class="meth-p">For information only, and it can lag. It is not a
 substitute for the official Air Alert app, local sirens, or local
 authority warnings.</p>
+<script is:inline>
+(function(){
+var TILES={'11':[0,2,'Zakarpattia'],'8':[1,0,'Volyn'],'27':[1,1,'Lviv'],'13':[1,2,'Ivano-Frankivsk'],'5':[2,0,'Rivne'],'21':[2,1,'Ternopil'],'26':[2,2,'Chernivtsi'],'10':[3,0,'Zhytomyr'],'3':[3,1,'Khmelnytskyi'],'4':[3,2,'Vinnytsia'],'14':[4,0,'Kyiv Oblast'],'31':[4,1,'Kyiv City'],'24':[4,2,'Cherkasy'],'18':[4,4,'Odesa'],'25':[5,0,'Chernihiv'],'19':[5,1,'Poltava'],'15':[5,2,'Kirovohrad'],'17':[5,3,'Mykolaiv'],'20':[6,0,'Sumy'],'22':[7,1,'Kharkiv'],'9':[6,2,'Dnipropetrovsk'],'23':[6,3,'Kherson'],'9999':[6,4,'Crimea'],'16':[8,1,'Luhansk'],'28':[7,2,'Donetsk'],'12':[7,3,'Zaporizhzhia']};
+var SHORT={'11':'Zakar.','13':'Ivano-F.','3':'Khmel.','14':'Kyiv Obl.','31':'Kyiv City','9':'Dnipro','9999':'Crimea'};
+var svg=document.getElementById('alertSvg'),list=document.getElementById('alertList'),detail=document.getElementById('alertDetail'),count=document.getElementById('alertCount'),fresh=document.getElementById('alertFresh'),stale=document.getElementById('alertStale'),fallback=document.getElementById('alertFallback');
+var byId={},lastOk=0,selected=null;
+function kyiv(iso){return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(iso))+' Kyiv';}
+function dur(iso){if(!iso)return'';var m=Math.max(0,Math.round((Date.now()-Date.parse(iso))/60000));if(m<60)return m+' min';var h=Math.floor(m/60);return h+' h '+(m%60)+' min';}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function show(r){
+ if(!r){detail.textContent='Select a region on the map.';return;}
+ selected=r.id;
+ var head=r.nominal&&r.level!=='none'?'Standing nominal alert (occupied territory)':r.level==='none'?'No live alert':(r.level==='red'?'Red alert, missile or mass-strike level':'Yellow alert, drone level');
+ var html='<b>'+esc(r.name)+'</b><br>'+esc(head);
+ if(r.level!=='none'&&!r.nominal)html+='<br>Since '+esc(kyiv(r.since))+' ('+esc(dur(r.since))+')';
+ if(r.areas&&r.areas.length)html+='<br><span>Areas: '+r.areas.map(function(a){return esc(a.name.replace(/ district$| community$/,''))+' ('+esc(a.level)+', '+esc(dur(a.since))+')';}).join('; ')+'</span>';
+ detail.innerHTML=html;
+ Array.prototype.forEach.call(svg.querySelectorAll('.tile'),function(t){t.classList.toggle('sel',t.getAttribute('data-id')===r.id);});
+}
+function render(d){
+ byId={};d.regions.forEach(function(r){byId[r.id]=r;});
+ count.textContent=d.activeOblastCount;
+ var fills={red:'#c0392b',yellow:'#d9a441',none:'#16202e'};
+ var out='';
+ Object.keys(TILES).forEach(function(id){
+  var t=TILES[id],r=byId[id]||{name:t[2],level:'none',areas:[]};
+  var fill=r.nominal&&r.level!=='none'?'#4a3a3a':fills[r.level]||fills.none;
+  var x=t[0]*98+8,y=t[1]*98+8;
+  out+='<g class="tile" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'"><rect x="'+x+'" y="'+y+'" width="90" height="90" rx="6" fill="'+fill+'"/><text x="'+(x+45)+'" y="'+(y+50)+'" text-anchor="middle">'+esc(SHORT[id]||t[2])+'</text></g>';
+ });
+ svg.innerHTML=out;
+ Array.prototype.forEach.call(svg.querySelectorAll('.tile'),function(t){
+  var r=byId[t.getAttribute('data-id')];
+  t.addEventListener('mouseenter',function(){show(r);});
+  t.addEventListener('click',function(){show(r);});
+  t.addEventListener('focus',function(){show(r);});
+ });
+ var active=d.regions.filter(function(r){return r.level!=='none'&&!r.nominal;}).sort(function(a,b){return (a.level===b.level?0:a.level==='red'?-1:1)||a.name.localeCompare(b.name);});
+ list.innerHTML=active.length?active.map(function(r){return '<li><button type="button" data-id="'+r.id+'"><span class="dot '+r.level+'"></span>'+esc(r.name)+' <small>'+esc(r.level)+', '+esc(dur(r.since))+'</small></button></li>';}).join(''):'<li>No oblasts under live alert.</li>';
+ Array.prototype.forEach.call(list.querySelectorAll('button'),function(b){b.addEventListener('click',function(){show(byId[b.getAttribute('data-id')]);});});
+ if(selected&&byId[selected])show(byId[selected]);
+ lastOk=Date.now();
+ fresh.innerHTML='Last checked '+esc(kyiv(d.fetchedAt))+'<br>Feed latest update '+esc(d.feedLatestUpdate?kyiv(d.feedLatestUpdate):'unknown')+'<br>Refreshes every 45 seconds';
+ stale.hidden=true;fallback.hidden=true;svg.style.display='';
+}
+function tickStale(){
+ if(!lastOk)return;
+ var age=Math.round((Date.now()-lastOk)/1000);
+ if(age>180){stale.hidden=false;stale.textContent='Stale data warning: last successful feed check was '+age+' seconds ago. Treat the map as out of date and check alerts.in.ua directly.';}
+}
+function load(){
+ fetch('/api/alerts',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
+  if(!d.ok)throw new Error(d.error||'feed error');
+  render(d);
+ }).catch(function(e){
+  stale.hidden=false;
+  stale.textContent='Live feed fetch failed ('+e.message+'). '+(lastOk?'Showing last good data from '+Math.round((Date.now()-lastOk)/1000)+' seconds ago.':'Showing backup map below.');
+  if(!lastOk){fallback.hidden=false;}
+ });
+}
+load();setInterval(load,45000);setInterval(tickStale,10000);
+})();
+</script>
 
 <h2 class="meth-h">The Log At A Glance</h2>
 <p class="meth-p">Live figures from the current master log, {data.sweep.label}
@@ -460,4 +546,28 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 @media(max-width:760px){.chart-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:130px 1fr 40px}}
 
 .event-detail{background:var(--panel);border:1px solid var(--border);padding:16px 20px;margin:10px 0}.event-detail summary{cursor:pointer;color:var(--text)}.event-detail summary .row-sub{display:block;color:var(--muted);font-size:13px;margin-top:6px}.event-body{margin-top:14px;color:var(--muted-light)}.event-body a{color:var(--accent)}
+
+.alert-map-box{background:var(--panel);border:1px solid var(--border);padding:22px;margin:16px 0;max-width:1080px}
+.alert-map-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}
+.alert-count{font-size:38px;font-weight:800;color:#e0655a;margin-right:10px}
+.alert-count-lab{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.alert-fresh{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted-light);text-align:right;line-height:1.7}
+.alert-stale{border:1px solid #d9a441;background:rgba(217,164,65,.12);color:#f0cd8a;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.alert-map-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+#alertSvg{width:100%;height:auto;background:var(--bg);border:1px solid var(--border)}
+#alertSvg .tile{cursor:pointer;outline:none}
+#alertSvg .tile rect{stroke:rgba(255,255,255,.16);stroke-width:1}
+#alertSvg .tile:hover rect,#alertSvg .tile:focus rect,#alertSvg .tile.sel rect{stroke:var(--accent);stroke-width:3}
+#alertSvg text{fill:#e7edf5;font-size:13px;font-weight:650;pointer-events:none}
+.alert-side h3{font-size:16px;margin:16px 0 8px}
+.alert-detail{border:1px solid var(--border-bright);background:var(--bg);padding:14px;color:var(--muted-light);font-size:14px;min-height:92px}
+.alert-detail b{color:var(--text);font-size:17px}
+.alert-detail span{color:var(--muted);font-size:13px}
+.alert-list{list-style:none}
+.alert-list li{border-bottom:1px solid var(--border)}
+.alert-list button{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:9px 2px;cursor:pointer;font:inherit;font-size:14px}
+.alert-list small{color:var(--muted)}
+.alert-list .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.alert-list .dot.red{background:#c0392b}.alert-list .dot.yellow{background:#d9a441}
+@media(max-width:860px){.alert-map-grid{grid-template-columns:1fr}.alert-fresh{text-align:left}}
 </style>
