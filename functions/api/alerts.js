@@ -69,7 +69,7 @@ async function getText(url) {
 function parseRussian(md, structured) {
   const regions = {};
   for (const [id, name] of Object.entries(RU)) {
-    regions[id] = { id, name, country: 'Russia', level: 'none', type: 'none', launchActivity: false, since: null, launchSince: null, areas: [], coverage: 0 };
+    regions[id] = { id, name, country: 'Russia', level: 'none', type: 'none', launchActivity: false, since: null, launchSince: null, areas: [], coverage: 0, threat: 'none' };
   }
   const local = md.match(/\((?:Europe\/Kyiv, )?(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([+-]\d{2}:\d{2})\)/);
   const reportDate = local ? { y:+local[1], mo:+local[2]-1, d:+local[3], offset: local[7] } : null;
@@ -97,6 +97,7 @@ function parseRussian(md, structured) {
     const r = regions[id];
     const lvl = head[2].match(/Alert level: (red|yellow)/) || head[2].match(/\[(red|yellow) \(/);
     r.level = lvl ? lvl[1] : 'red';
+    r.threat = r.level === 'red' ? 'missile' : 'uav';
     r.type = 'alert';
     r.coverage = 1; // oblast-level alert in the report: whole region
     r.since = sinceISO(head[2]);
@@ -109,7 +110,7 @@ function parseRussian(md, structured) {
         regions[id].launchActivity = true;
         // One tracked launch area, not a whole-region alert: partial
         // coverage so the fill renders proportionately lighter.
-        if (regions[id].type !== 'alert') regions[id].coverage = 0.15;
+        if (regions[id].type !== 'alert') { regions[id].coverage = 0.15; regions[id].threat = 'uav'; }
         if (regions[id].type === 'none') regions[id].type = 'launch';
       }
     }
@@ -164,12 +165,12 @@ export async function onRequestGet() {
     }
     parent['564'] = '12'; parent['926'] = '17'; parent['1293'] = '22';
     const byState = {};
-    for (const id of stateIds) byState[id] = { id, name: NAMES[id], level: 'none', areas: [], since: null, latestUpdate: null, nominal: NOMINAL.has(id), totalDistricts: districtCount[id] || 0, coverage: 0 };
+    for (const id of stateIds) byState[id] = { id, name: NAMES[id], level: 'none', areas: [], since: null, latestUpdate: null, nominal: NOMINAL.has(id), totalDistricts: districtCount[id] || 0, coverage: 0, threat: 'none', threats: [] };
     let feedLatest = null, longStanding = 0;
     const weekAgo = Date.now() - 7 * 86400000;
     for (const entry of alerts) {
       for (const a of entry.activeAlerts || []) {
-        if (a.type !== 'AIR') continue;
+        if (a.type !== 'AIR' && a.type !== 'ARTILLERY') continue; // URBAN_FIGHTS not in legend
         const lvl = (a.activeAlertLevels || [])[0] || {};
         const created = Date.parse(lvl.createdAt || a.lastUpdate || entry.lastUpdate);
         const updated = Date.parse(a.lastUpdate || entry.lastUpdate);
@@ -179,9 +180,16 @@ export async function onRequestGet() {
         if (!NOMINAL.has(sid) && created < weekAgo) { longStanding++; continue; }
         const st = byState[sid];
         const level = (lvl.alertLevel || 'Red').toLowerCase();
-        if (level === 'red' || st.level === 'none') st.level = level;
+        // Threat type drives colour, per alerts.in.ua legend: missile
+        // threat red, threat of UAV use yellow, artillery orange.
+        const threat = a.type === 'ARTILLERY' ? 'artillery' : level === 'red' ? 'missile' : 'uav';
+        if (!st.threats.includes(threat)) st.threats.push(threat);
+        const prio = { missile: 3, artillery: 2, uav: 1, none: 0 };
+        if (prio[threat] > prio[st.threat]) st.threat = threat;
+        if (a.type === 'AIR' && (level === 'red' || st.level === 'none')) st.level = level;
+        if (st.level === 'none' && a.type === 'ARTILLERY') st.level = 'artillery';
         const areaName = entry.regionEngName || entry.regionName;
-        if (areaName && !st.areas.some(x => x.name === areaName)) st.areas.push({ name: areaName, level, since: isNaN(created) ? null : new Date(created).toISOString() });
+        if (areaName && !st.areas.some(x => x.name === areaName && x.threat === threat)) st.areas.push({ name: areaName, level, threat, since: isNaN(created) ? null : new Date(created).toISOString() });
         if (!isNaN(created) && (!st.since || created < Date.parse(st.since))) st.since = new Date(created).toISOString();
         if (!isNaN(updated) && (!st.latestUpdate || updated > Date.parse(st.latestUpdate))) st.latestUpdate = new Date(updated).toISOString();
       }

@@ -162,11 +162,12 @@ Data from the official Ukraine Alarm system via the public
 <a href="https://siren.pp.ua" target="_blank" rel="noopener noreferrer">siren.pp.ua</a>
 wrapper, cross-checked against
 <a href="https://alerts.in.ua/en" target="_blank" rel="noopener noreferrer">alerts.in.ua</a>.
-Red is missile or mass-strike level, yellow is drone level. Luhansk and
+Colours follow the alerts.in.ua legend exactly: red is missile threat,
+yellow is threat of UAV use, orange is artillery shelling threat. Luhansk and
 Crimea carry standing nominal alerts for occupied territory and are shown
 separately, not counted as live threats. Russian federal subjects carry
-alerts.in.ua data too, in the same red and yellow as Ukraine: solid
-where an air raid alert is in force there, and yellow with a hatch where
+alerts.in.ua data too, in the same threat colours as Ukraine: solid
+where a threat is in force there, and yellow with a hatch where
 the Ukrainian Air Force is tracking cross-border launch-site activity,
 which is not an alert on that region. Fill intensity is proportionate
 to the share of the region affected, so a partial alert renders lighter
@@ -188,8 +189,9 @@ generalized for display.</p>
 <g class="region" data-id={r.id} tabindex="0" role="button" aria-label={r.name}><path d={r.d} fill="#16202e"></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.name}</text></g>
 ))}</svg>
 <div class="alert-legend" aria-label="Map legend">
-<span><i class="legend-red"></i>Red alert</span>
-<span><i class="legend-yellow"></i>Yellow alert</span>
+<span><i class="legend-red"></i>Missile threat</span>
+<span><i class="legend-yellow"></i>Threat of UAV use</span>
+<span><i class="legend-orange"></i>Artillery shelling threat</span>
 <span><i class="legend-none"></i>No live alert</span>
 <span><i class="legend-launch"></i>Yellow hatch: launch-site activity (Russia)</span><span>Fill intensity = share of region affected</span><span><i class="legend-context"></i>Russia, no alert</span>
 </div>
@@ -220,12 +222,13 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){retur
 function show(r){
  if(!r){detail.textContent='Select a region on the map.';return;}
  selected=r.id;
- var head=r.nominal&&r.level!=='none'?'Standing nominal alert (occupied territory)':r.type==='launch'?'Cross-border launch-site activity tracked by the Ukrainian Air Force. Not an air raid alert on this region.':r.level==='none'?'No live alert':(r.level==='red'?'Red alert, missile or mass-strike level':'Yellow alert, drone level');
+ var THREAT={missile:'Missile threat',uav:'Threat of UAV use',artillery:'Artillery shelling threat'};
+ var head=r.nominal&&r.level!=='none'?'Standing nominal alert (occupied territory)':r.type==='launch'?'Threat of UAV use: cross-border launch-site activity tracked by the Ukrainian Air Force. Not an air raid alert on this region.':r.level==='none'?'No live alert':(THREAT[r.threat]||THREAT[r.level==='red'?'missile':'uav'])+((r.threats&&r.threats.length>1)?' (also: '+r.threats.filter(function(t){return t!==r.threat;}).map(function(t){return THREAT[t];}).join(', ')+')':'');
  var html='<b>'+esc(r.name)+(r.country?', '+esc(r.country):'')+'</b><br>'+esc(head);
  if(r.level!=='none'&&!r.nominal)html+='<br>Since '+esc(kyiv(r.since))+' ('+esc(dur(r.since))+')';
  if(r.coverage&&r.coverage<1)html+='<br><span>Fill intensity is proportionate: about '+Math.round(r.coverage*100)+'% of the region affected.</span>';
  if(r.launchActivity)html+='<br>Launch-site activity'+(r.launchSince?' since '+esc(kyiv(r.launchSince))+' ('+esc(dur(r.launchSince))+')':'')+'. Source: alerts.in.ua.';
- if(r.areas&&r.areas.length)html+='<br><span>Areas: '+r.areas.map(function(a){return esc(a.name.replace(/ district$| community$/,''))+' ('+esc(a.level)+', '+esc(dur(a.since))+')';}).join('; ')+'</span>';
+ if(r.areas&&r.areas.length)html+='<br><span>Areas: '+r.areas.map(function(a){return esc(a.name.replace(/ district$| community$/,''))+' ('+esc(THREAT[a.threat]||a.level)+', '+esc(dur(a.since))+')';}).join('; ')+'</span>';
  detail.innerHTML=html;
  Array.prototype.forEach.call(svg.querySelectorAll('.region,.context-region'),function(t){t.classList.toggle('sel',t.getAttribute('data-id')===r.id);});
 }
@@ -235,13 +238,13 @@ function render(d){
  (ru.regions||[]).forEach(function(r){byId[r.id]=r;});
  count.textContent=d.activeOblastCount;
  subcount.textContent=ru.available?(ru.alertCount+' Russian regions under alert · '+ru.launchCount+' with launch-site activity'):'Russian feed unavailable right now';
- var fills={red:'#c0392b',yellow:'#d9a441',none:'#16202e'};
+ var fills={missile:'#c0392b',uav:'#d9a441',artillery:'#e67e22',red:'#c0392b',yellow:'#d9a441',none:'#16202e'};
  function propOpacity(r){var c=(r&&typeof r.coverage==='number')?r.coverage:1;if(c<=0)return 1;return (0.45+0.55*Math.sqrt(Math.min(1,c))).toFixed(2);}
  Array.prototype.forEach.call(svg.querySelectorAll('.region'),function(t){
   var r=byId[t.getAttribute('data-id')]||{name:t.getAttribute('aria-label'),level:'none',areas:[]};
-  var fill=r.nominal&&r.level!=='none'?'#4a3a3a':fills[r.level]||fills.none;
+  var fill=r.nominal&&r.level!=='none'?'#4a3a3a':fills[r.threat]||fills[r.level]||fills.none;
   var pth=t.querySelector('path');pth.setAttribute('fill',fill);pth.setAttribute('fill-opacity',r.level==='none'||r.nominal?1:propOpacity(r));
-  t.setAttribute('aria-label',r.name+': '+(r.level==='none'?'no live alert':r.level+' alert'));
+  t.setAttribute('aria-label',r.name+': '+(r.level==='none'?'no live alert':({missile:'missile threat',uav:'threat of UAV use',artillery:'artillery shelling threat'}[r.threat]||r.level+' alert')));
   if(!t.dataset.bound){t.dataset.bound='1';
    var pick=function(){show(byId[t.getAttribute('data-id')]);};
    t.addEventListener('mouseenter',pick);t.addEventListener('click',pick);t.addEventListener('focus',pick);
@@ -250,7 +253,7 @@ function render(d){
  Array.prototype.forEach.call(svg.querySelectorAll('.context-region'),function(t){
   var r=byId[t.getAttribute('data-id')];
   var paths=t.querySelectorAll('path');
-  if(r&&r.type==='alert'){paths[0].style.fill=r.level==='red'?'#c0392b':'#d9a441';paths[0].style.fillOpacity=propOpacity(r);}
+  if(r&&r.type==='alert'){paths[0].style.fill=fills[r.threat]||(r.level==='red'?'#c0392b':'#d9a441');paths[0].style.fillOpacity=propOpacity(r);}
   else if(r&&r.launchActivity){paths[0].style.fill='#d9a441';paths[0].style.fillOpacity=propOpacity(r);}
   else{paths[0].style.fill='';paths[0].style.fillOpacity='';}
   if(paths[1]){if(r&&r.launchActivity){paths[1].removeAttribute('hidden');}else{paths[1].setAttribute('hidden','');}}
@@ -671,7 +674,7 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}
 .alert-legend span{display:inline-flex;align-items:center;gap:6px}
 .alert-legend i{width:12px;height:12px;display:inline-block;border:1px solid rgba(255,255,255,.35)}
-.alert-legend .legend-red{background:#c0392b}.alert-legend .legend-yellow{background:#d9a441}.alert-legend .legend-none{background:#16202e}.alert-legend .legend-context{background:#242b36}.alert-legend .legend-launch{background:repeating-linear-gradient(45deg,rgba(217,164,65,.55) 0 4px,rgba(120,82,10,.8) 4px 6px)}
+.alert-legend .legend-red{background:#c0392b}.alert-legend .legend-yellow{background:#d9a441}.alert-legend .legend-orange{background:#e67e22}.alert-legend .legend-none{background:#16202e}.alert-legend .legend-context{background:#242b36}.alert-legend .legend-launch{background:repeating-linear-gradient(45deg,rgba(217,164,65,.55) 0 4px,rgba(120,82,10,.8) 4px 6px)}
 #alertSvg{width:100%;height:auto;background:var(--bg);border:1px solid var(--border)}
 #alertSvg .region,#alertSvg .context-region{cursor:pointer;outline:none}
 #alertSvg .region path{stroke:rgba(255,255,255,.45);stroke-width:1.1;transition:fill .4s}
@@ -690,6 +693,6 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-list button{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:9px 2px;cursor:pointer;font:inherit;font-size:14px}
 .alert-list small{color:var(--muted)}
 .alert-list .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-.alert-list .dot.red{background:#c0392b}.alert-list .dot.yellow{background:#d9a441}.alert-list .dot.launch{background:repeating-linear-gradient(45deg,#d9a441 0 3px,#78520a 3px 5px)}
+.alert-list .dot.red,.alert-list .dot.missile{background:#c0392b}.alert-list .dot.yellow,.alert-list .dot.uav{background:#d9a441}.alert-list .dot.artillery{background:#e67e22}.alert-list .dot.launch{background:repeating-linear-gradient(45deg,#d9a441 0 3px,#78520a 3px 5px)}
 @media(max-width:860px){.alert-map-grid{grid-template-columns:1fr}.alert-fresh{text-align:left}}
 </style>
