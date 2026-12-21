@@ -154,6 +154,16 @@ link.</p>
 <details class="event-detail"><summary><span class="score-pill">{e.significance_score}</span> <b>{e.title}</b><span class="row-sub">{e.grade}</span></summary><div class="event-body"><p>{e.description}</p><ul class="terms"><li><b>Event ID:</b> {e.id}</li><li><b>Verification Grade:</b> {e.grade}</li><li><b>Significance Score:</b> {e.significance_score} of 10. {e.significance_note}</li><li><b>Event Date:</b> {e.event_date}</li><li><b>Reported Date:</b> {e.reported_date}</li><li><b>Date Pulled:</b> {e.date_pulled}</li><li><b>Location:</b> {e.location}</li><li><b>Country:</b> {e.country}</li><li><b>Category:</b> {e.category} / {e.subcategory}</li><li><b>Target:</b> {e.target}</li><li><b>Perpetrator As Attributed:</b> {e.perpetrator}</li><li><b>Weapon Or Equipment:</b> {e.weapon}</li><li><b>Casualties Killed:</b> {e.casualties_killed}</li><li><b>Casualties Injured:</b> {e.casualties_injured}</li><li><b>Military Vs Civilian:</b> {e.military_vs_civilian}</li><li><b>Damage And Losses:</b> {e.damage}</li><li><b>Verification Evidence:</b> {e.verification_evidence}</li><li><b>Conflicting Claims:</b> {e.conflicting_claims}</li><li><b>Confidence:</b> {e.confidence}</li><li><b>Significance Note:</b> {e.significance_note}</li><li><b>Additional Sources:</b> {e.additional_source_segments.map((seg) => seg.url ? <a href={seg.url} target="_blank" rel="noopener noreferrer">{seg.text}</a> : seg.text)}</li><li><b>Notes:</b> {e.notes}</li><li><b>Original Source:</b> {e.original_source.url ? <a href={e.original_source.url} target="_blank" rel="noopener noreferrer">{e.original_source.name}</a> : e.original_source.name}</li></ul></div></details>
 ))}
 
+<h2 class="meth-h">Live Air Raid Alerts</h2>
+<p class="meth-p">Regions under air raid alert right now, refreshed by the
+map itself. Data from <a href="https://alerts.in.ua/en" target="_blank" rel="noopener noreferrer">alerts.in.ua</a>,
+alerts announced by the regional military administrations, via
+<a href="https://myukraineis.org/data/air-raid-alerts/" target="_blank" rel="noopener noreferrer">MyUkraineis.org</a>.</p>
+<iframe src="https://myukraineis.org/embed/air-raid-alerts/" title="Air Raid Alerts In Ukraine, Live Map By MyUkraineis.org" width="100%" height="560" style="border:0;max-width:720px;width:100%" loading="lazy"></iframe>
+<p class="meth-p">For information only, and it can lag. It is not a
+substitute for the official Air Alert app, local sirens, or local
+authority warnings.</p>
+
 <h2 class="meth-h">The Log At A Glance</h2>
 <p class="meth-p">Live figures from the current master log, {data.sweep.label}
 sweep. This panel refreshes with every sweep.
