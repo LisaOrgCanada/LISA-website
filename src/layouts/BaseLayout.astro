@@ -33,6 +33,7 @@ const datasetSchema = Astro.url.pathname.startsWith('/osint-log') ? {
   name: 'LISA Ukraine War OSINT Event Log',
   description: 'Twice-daily open-source event log of the Russo-Ukrainian War with verification classifications.',
   url: 'https://lisaorg.ca/osint-log',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
   creator: { '@type': 'Organization', name: 'Latitude Institute for Security Analysis', url: 'https://lisaorg.ca/' },
   distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://lisaorg.ca/osint-log.csv' },
 } : null;
