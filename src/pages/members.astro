@@ -164,7 +164,11 @@ wrapper, cross-checked against
 <a href="https://alerts.in.ua/en" target="_blank" rel="noopener noreferrer">alerts.in.ua</a>.
 Red is missile or mass-strike level, yellow is drone level. Luhansk and
 Crimea carry standing nominal alerts for occupied territory and are shown
-separately, not counted as live threats. Oblast boundaries simplified from <a href="https://github.com/romansverdan/Ukraine-Map" target="_blank" rel="noopener noreferrer">Ukraine-Map open data</a>, generalized for display.</p>
+separately, not counted as live threats. Neighbouring Russian federal
+subjects are shown in grey for geographic context only: this page has no
+Russian alert data and does not show a Russian alert status for them.
+Boundaries simplified from Natural Earth 1:10m Admin-1 public-domain data,
+generalized for display.</p>
 <div class="alert-map-box" id="alertMapBox">
 <div class="alert-map-head">
 <div><span class="alert-count" id="alertCount">Loading</span><span class="alert-count-lab">Oblasts Under Live Alert</span></div>
@@ -172,9 +176,19 @@ separately, not counted as live threats. Oblast boundaries simplified from <a hr
 </div>
 <div class="alert-stale" id="alertStale" hidden></div>
 <div class="alert-map-grid">
-<svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine air raid alerts by oblast">{oblastMap.regions.map((r) => (
+<div class="alert-map-wrap">
+<svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine air raid alerts by oblast, with neighbouring Russian regions shown as grey geographic context">{oblastMap.contextRegions.map((r) => (
+<g class="context-region" data-name={r.name} tabindex="0" role="button" aria-label={`${r.name}, Russia. Geographic context only, no alert data shown.`}><path d={r.d}></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.labelText}</text></g>
+))}{oblastMap.regions.map((r) => (
 <g class="region" data-id={r.id} tabindex="0" role="button" aria-label={r.name}><path d={r.d} fill="#16202e"></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.name}</text></g>
 ))}</svg>
+<div class="alert-legend" aria-label="Map legend">
+<span><i class="legend-red"></i>Red alert</span>
+<span><i class="legend-yellow"></i>Yellow alert</span>
+<span><i class="legend-none"></i>No live alert</span>
+<span><i class="legend-context"></i>Russia, context only, no data</span>
+</div>
+</div>
 <div class="alert-side">
 <div class="alert-detail" id="alertDetail">Select a region on the map.</div>
 <h3>Regions Under Alert</h3>
@@ -204,7 +218,7 @@ function show(r){
  if(r.level!=='none'&&!r.nominal)html+='<br>Since '+esc(kyiv(r.since))+' ('+esc(dur(r.since))+')';
  if(r.areas&&r.areas.length)html+='<br><span>Areas: '+r.areas.map(function(a){return esc(a.name.replace(/ district$| community$/,''))+' ('+esc(a.level)+', '+esc(dur(a.since))+')';}).join('; ')+'</span>';
  detail.innerHTML=html;
- Array.prototype.forEach.call(svg.querySelectorAll('.region'),function(t){t.classList.toggle('sel',t.getAttribute('data-id')===r.id);});
+ Array.prototype.forEach.call(svg.querySelectorAll('.region,.context-region'),function(t){t.classList.toggle('sel',t.getAttribute('data-id')===r.id);});
 }
 function render(d){
  byId={};d.regions.forEach(function(r){byId[r.id]=r;});
@@ -243,6 +257,14 @@ function load(){
   if(!lastOk){fallback.hidden=false;}
  });
 }
+Array.prototype.forEach.call(svg.querySelectorAll('.context-region'),function(t){
+ var pick=function(){
+  selected=null;
+  Array.prototype.forEach.call(svg.querySelectorAll('.region,.context-region'),function(x){x.classList.toggle('sel',x===t);});
+  detail.innerHTML='<b>'+esc(t.getAttribute('data-name'))+', Russia</b><br>Geographic context only.<br><span>No Russian alert data is shown on this map, so no alert status should be inferred from the grey fill.</span>';
+ };
+ t.addEventListener('mouseenter',pick);t.addEventListener('click',pick);t.addEventListener('focus',pick);
+});
 load();setInterval(load,45000);setInterval(tickStale,10000);
 })();
 </script>
@@ -551,11 +573,19 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-fresh{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted-light);text-align:right;line-height:1.7}
 .alert-stale{border:1px solid #d9a441;background:rgba(217,164,65,.12);color:#f0cd8a;padding:12px 14px;margin-bottom:14px;font-size:14px}
 .alert-map-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.alert-map-wrap{min-width:0}
+.alert-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}
+.alert-legend span{display:inline-flex;align-items:center;gap:6px}
+.alert-legend i{width:12px;height:12px;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.alert-legend .legend-red{background:#c0392b}.alert-legend .legend-yellow{background:#d9a441}.alert-legend .legend-none{background:#16202e}.alert-legend .legend-context{background:#242b36}
 #alertSvg{width:100%;height:auto;background:var(--bg);border:1px solid var(--border)}
-#alertSvg .region{cursor:pointer;outline:none}
-#alertSvg .region path{stroke:rgba(255,255,255,.35);stroke-width:1;transition:fill .4s}
+#alertSvg .region,#alertSvg .context-region{cursor:pointer;outline:none}
+#alertSvg .region path{stroke:rgba(255,255,255,.45);stroke-width:1.1;transition:fill .4s}
+#alertSvg .context-region path{fill:#242b36;stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:3 2}
 #alertSvg .region:hover path,#alertSvg .region:focus path,#alertSvg .region.sel path{stroke:var(--accent);stroke-width:2.5}
-#alertSvg text{fill:#e7edf5;font-size:11px;font-weight:650;pointer-events:none;text-shadow:0 1px 2px #000}
+#alertSvg .context-region:hover path,#alertSvg .context-region:focus path,#alertSvg .context-region.sel path{stroke:#9aa7b8;stroke-width:2.2}
+#alertSvg text{fill:#e7edf5;font-size:12px;font-weight:650;pointer-events:none;text-shadow:0 1px 2px #000}
+#alertSvg .context-region text{fill:#9aa7b8;font-size:11px;font-weight:600}
 .alert-side h3{font-size:16px;margin:16px 0 8px}
 .alert-detail{border:1px solid var(--border-bright);background:var(--bg);padding:14px;color:var(--muted-light);font-size:14px;min-height:92px}
 .alert-detail b{color:var(--text);font-size:17px}
