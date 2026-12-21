@@ -165,10 +165,12 @@ wrapper, cross-checked against
 Red is missile or mass-strike level, yellow is drone level. Luhansk and
 Crimea carry standing nominal alerts for occupied territory and are shown
 separately, not counted as live threats. Russian federal subjects carry
-alerts.in.ua data too: red or yellow where an air raid alert is in force
-there, and a purple hatch where the Ukrainian Air Force is tracking
-cross-border launch-site activity, which is not an alert on that region.
-Grey Russian regions have neither.
+alerts.in.ua data too, in the same red and yellow as Ukraine: solid
+where an air raid alert is in force there, and yellow with a hatch where
+the Ukrainian Air Force is tracking cross-border launch-site activity,
+which is not an alert on that region. Fill intensity is proportionate
+to the share of the region affected, so a partial alert renders lighter
+than a whole-region one. Grey Russian regions have neither.
 Boundaries simplified from Natural Earth 1:10m Admin-1 public-domain data,
 generalized for display.</p>
 <div class="alert-map-box" id="alertMapBox">
@@ -180,7 +182,7 @@ generalized for display.</p>
 <div class="alert-map-grid">
 <div class="alert-map-wrap">
 <div class="map-zoom" role="group" aria-label="Map zoom controls"><button type="button" id="mapZoomIn" aria-label="Zoom in">+</button><button type="button" id="mapZoomOut" aria-label="Zoom out">−</button><button type="button" id="mapZoomReset" aria-label="Reset map view">Reset</button></div>
-<svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine and neighbouring Russian region air raid alerts by oblast"><defs><pattern id="launchHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="rgba(155,89,182,.18)"></rect><line x1="0" y1="0" x2="0" y2="9" stroke="#b07cc6" stroke-width="3"></line></pattern></defs>{oblastMap.contextRegions.map((r) => (
+<svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine and neighbouring Russian region air raid alerts by oblast"><defs><pattern id="launchHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="rgba(217,164,65,.10)"></rect><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(120,82,10,.55)" stroke-width="2"></line></pattern></defs>{oblastMap.contextRegions.map((r) => (
 <g class="context-region" data-id={r.id} data-name={r.name} tabindex="0" role="button" aria-label={`${r.name}, Russia`}><path d={r.d}></path><path class="launch-overlay" d={r.d} fill="url(#launchHatch)" hidden></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.labelText}</text></g>
 ))}{oblastMap.regions.map((r) => (
 <g class="region" data-id={r.id} tabindex="0" role="button" aria-label={r.name}><path d={r.d} fill="#16202e"></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.name}</text></g>
@@ -189,7 +191,7 @@ generalized for display.</p>
 <span><i class="legend-red"></i>Red alert</span>
 <span><i class="legend-yellow"></i>Yellow alert</span>
 <span><i class="legend-none"></i>No live alert</span>
-<span><i class="legend-launch"></i>Launch-site activity (Russia)</span><span><i class="legend-context"></i>Russia, no alert</span>
+<span><i class="legend-launch"></i>Yellow hatch: launch-site activity (Russia)</span><span>Fill intensity = share of region affected</span><span><i class="legend-context"></i>Russia, no alert</span>
 </div>
 </div>
 <div class="alert-side">
@@ -221,6 +223,7 @@ function show(r){
  var head=r.nominal&&r.level!=='none'?'Standing nominal alert (occupied territory)':r.type==='launch'?'Cross-border launch-site activity tracked by the Ukrainian Air Force. Not an air raid alert on this region.':r.level==='none'?'No live alert':(r.level==='red'?'Red alert, missile or mass-strike level':'Yellow alert, drone level');
  var html='<b>'+esc(r.name)+(r.country?', '+esc(r.country):'')+'</b><br>'+esc(head);
  if(r.level!=='none'&&!r.nominal)html+='<br>Since '+esc(kyiv(r.since))+' ('+esc(dur(r.since))+')';
+ if(r.coverage&&r.coverage<1)html+='<br><span>Fill intensity is proportionate: about '+Math.round(r.coverage*100)+'% of the region affected.</span>';
  if(r.launchActivity)html+='<br>Launch-site activity'+(r.launchSince?' since '+esc(kyiv(r.launchSince))+' ('+esc(dur(r.launchSince))+')':'')+'. Source: alerts.in.ua.';
  if(r.areas&&r.areas.length)html+='<br><span>Areas: '+r.areas.map(function(a){return esc(a.name.replace(/ district$| community$/,''))+' ('+esc(a.level)+', '+esc(dur(a.since))+')';}).join('; ')+'</span>';
  detail.innerHTML=html;
@@ -233,10 +236,11 @@ function render(d){
  count.textContent=d.activeOblastCount;
  subcount.textContent=ru.available?(ru.alertCount+' Russian regions under alert · '+ru.launchCount+' with launch-site activity'):'Russian feed unavailable right now';
  var fills={red:'#c0392b',yellow:'#d9a441',none:'#16202e'};
+ function propOpacity(r){var c=(r&&typeof r.coverage==='number')?r.coverage:1;if(c<=0)return 1;return (0.45+0.55*Math.sqrt(Math.min(1,c))).toFixed(2);}
  Array.prototype.forEach.call(svg.querySelectorAll('.region'),function(t){
   var r=byId[t.getAttribute('data-id')]||{name:t.getAttribute('aria-label'),level:'none',areas:[]};
   var fill=r.nominal&&r.level!=='none'?'#4a3a3a':fills[r.level]||fills.none;
-  t.querySelector('path').setAttribute('fill',fill);
+  var pth=t.querySelector('path');pth.setAttribute('fill',fill);pth.setAttribute('fill-opacity',r.level==='none'||r.nominal?1:propOpacity(r));
   t.setAttribute('aria-label',r.name+': '+(r.level==='none'?'no live alert':r.level+' alert'));
   if(!t.dataset.bound){t.dataset.bound='1';
    var pick=function(){show(byId[t.getAttribute('data-id')]);};
@@ -246,8 +250,9 @@ function render(d){
  Array.prototype.forEach.call(svg.querySelectorAll('.context-region'),function(t){
   var r=byId[t.getAttribute('data-id')];
   var paths=t.querySelectorAll('path');
-  if(r&&r.type==='alert'){paths[0].style.fill=r.level==='red'?'#c0392b':'#d9a441';}
-  else{paths[0].style.fill='';}
+  if(r&&r.type==='alert'){paths[0].style.fill=r.level==='red'?'#c0392b':'#d9a441';paths[0].style.fillOpacity=propOpacity(r);}
+  else if(r&&r.launchActivity){paths[0].style.fill='#d9a441';paths[0].style.fillOpacity=propOpacity(r);}
+  else{paths[0].style.fill='';paths[0].style.fillOpacity='';}
   if(paths[1]){if(r&&r.launchActivity){paths[1].removeAttribute('hidden');}else{paths[1].setAttribute('hidden','');}}
   t.setAttribute('aria-label',(r?r.name:t.getAttribute('data-name'))+', Russia: '+(!ru.available?'alert data unavailable':r&&r.type==='alert'?r.level+' alert':r&&r.launchActivity?'launch-site activity tracked':'no live alert'));
   if(!t.dataset.bound){t.dataset.bound='1';
@@ -653,7 +658,7 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-map-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}
 .alert-count{font-size:38px;font-weight:800;color:#e0655a;margin-right:10px}
 .alert-count-lab{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.alert-subcount{font-family:"JetBrains Mono",monospace;font-size:12px;color:#b07cc6;margin-top:4px}
+.alert-subcount{font-family:"JetBrains Mono",monospace;font-size:12px;color:#d9a441;margin-top:4px}
 .alert-fresh{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted-light);text-align:right;line-height:1.7}
 .alert-stale{border:1px solid #d9a441;background:rgba(217,164,65,.12);color:#f0cd8a;padding:12px 14px;margin-bottom:14px;font-size:14px}
 .alert-map-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
@@ -666,12 +671,12 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}
 .alert-legend span{display:inline-flex;align-items:center;gap:6px}
 .alert-legend i{width:12px;height:12px;display:inline-block;border:1px solid rgba(255,255,255,.35)}
-.alert-legend .legend-red{background:#c0392b}.alert-legend .legend-yellow{background:#d9a441}.alert-legend .legend-none{background:#16202e}.alert-legend .legend-context{background:#242b36}.alert-legend .legend-launch{background:repeating-linear-gradient(45deg,rgba(155,89,182,.25) 0 3px,#b07cc6 3px 5px)}
+.alert-legend .legend-red{background:#c0392b}.alert-legend .legend-yellow{background:#d9a441}.alert-legend .legend-none{background:#16202e}.alert-legend .legend-context{background:#242b36}.alert-legend .legend-launch{background:repeating-linear-gradient(45deg,rgba(217,164,65,.55) 0 4px,rgba(120,82,10,.8) 4px 6px)}
 #alertSvg{width:100%;height:auto;background:var(--bg);border:1px solid var(--border)}
 #alertSvg .region,#alertSvg .context-region{cursor:pointer;outline:none}
 #alertSvg .region path{stroke:rgba(255,255,255,.45);stroke-width:1.1;transition:fill .4s}
 #alertSvg .context-region path{fill:#242b36;stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:3 2;transition:fill .4s}
-#alertSvg .context-region .launch-overlay{stroke:#b07cc6;stroke-width:1.6;pointer-events:none}
+#alertSvg .context-region .launch-overlay{stroke:rgba(217,164,65,.8);stroke-width:1.6;pointer-events:none}
 #alertSvg .region:hover path,#alertSvg .region:focus path,#alertSvg .region.sel path{stroke:var(--accent);stroke-width:2.5}
 #alertSvg .context-region:hover path,#alertSvg .context-region:focus path,#alertSvg .context-region.sel path{stroke:#9aa7b8;stroke-width:2.2}
 #alertSvg text{fill:#e7edf5;font-size:12px;font-weight:650;pointer-events:none;text-shadow:0 1px 2px #000}
@@ -685,6 +690,6 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-list button{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:9px 2px;cursor:pointer;font:inherit;font-size:14px}
 .alert-list small{color:var(--muted)}
 .alert-list .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-.alert-list .dot.red{background:#c0392b}.alert-list .dot.yellow{background:#d9a441}.alert-list .dot.launch{background:#9b59b6}
+.alert-list .dot.red{background:#c0392b}.alert-list .dot.yellow{background:#d9a441}.alert-list .dot.launch{background:repeating-linear-gradient(45deg,#d9a441 0 3px,#78520a 3px 5px)}
 @media(max-width:860px){.alert-map-grid{grid-template-columns:1fr}.alert-fresh{text-align:left}}
 </style>

@@ -69,7 +69,7 @@ async function getText(url) {
 function parseRussian(md, structured) {
   const regions = {};
   for (const [id, name] of Object.entries(RU)) {
-    regions[id] = { id, name, country: 'Russia', level: 'none', type: 'none', launchActivity: false, since: null, launchSince: null, areas: [] };
+    regions[id] = { id, name, country: 'Russia', level: 'none', type: 'none', launchActivity: false, since: null, launchSince: null, areas: [], coverage: 0 };
   }
   const local = md.match(/\((?:Europe\/Kyiv, )?(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([+-]\d{2}:\d{2})\)/);
   const reportDate = local ? { y:+local[1], mo:+local[2]-1, d:+local[3], offset: local[7] } : null;
@@ -98,6 +98,7 @@ function parseRussian(md, structured) {
     const lvl = head[2].match(/Alert level: (red|yellow)/) || head[2].match(/\[(red|yellow) \(/);
     r.level = lvl ? lvl[1] : 'red';
     r.type = 'alert';
+    r.coverage = 1; // oblast-level alert in the report: whole region
     r.since = sinceISO(head[2]);
   }
   const launchLine = sec3.split('\n').find(l => l.startsWith('**Cross-border launch-site activity'));
@@ -106,6 +107,9 @@ function parseRussian(md, structured) {
       if (/[А-Яа-я]/.test(alias)) continue;
       if (launchLine.includes(alias + ' (') || launchLine.includes(alias + ' oblast (')) {
         regions[id].launchActivity = true;
+        // One tracked launch area, not a whole-region alert: partial
+        // coverage so the fill renders proportionately lighter.
+        if (regions[id].type !== 'alert') regions[id].coverage = 0.15;
         if (regions[id].type === 'none') regions[id].type = 'launch';
       }
     }
@@ -152,15 +156,15 @@ export async function onRequestGet() {
       getJSON('https://siren.pp.ua/api/v3/alerts'),
       getRussian().catch(e => ({ available: false, error: String(e && e.message || e), alertCount: 0, launchCount: 0, regions: [] }))
     ]);
-    const parent = {}; const stateIds = [];
+    const parent = {}; const stateIds = []; const districtCount = {};
     for (const s of regionCache.states || []) {
-      if (NAMES[s.regionId] && !['564','926','1293'].includes(s.regionId)) stateIds.push(s.regionId);
+      if (NAMES[s.regionId] && !['564','926','1293'].includes(s.regionId)) { stateIds.push(s.regionId); districtCount[s.regionId] = (s.regionChildIds || []).length; }
       const walk = (node) => { parent[node.regionId] = s.regionId; (node.regionChildIds || []).forEach(walk); };
       walk(s);
     }
     parent['564'] = '12'; parent['926'] = '17'; parent['1293'] = '22';
     const byState = {};
-    for (const id of stateIds) byState[id] = { id, name: NAMES[id], level: 'none', areas: [], since: null, latestUpdate: null, nominal: NOMINAL.has(id) };
+    for (const id of stateIds) byState[id] = { id, name: NAMES[id], level: 'none', areas: [], since: null, latestUpdate: null, nominal: NOMINAL.has(id), totalDistricts: districtCount[id] || 0, coverage: 0 };
     let feedLatest = null, longStanding = 0;
     const weekAgo = Date.now() - 7 * 86400000;
     for (const entry of alerts) {
@@ -181,6 +185,11 @@ export async function onRequestGet() {
         if (!isNaN(created) && (!st.since || created < Date.parse(st.since))) st.since = new Date(created).toISOString();
         if (!isNaN(updated) && (!st.latestUpdate || updated > Date.parse(st.latestUpdate))) st.latestUpdate = new Date(updated).toISOString();
       }
+    }
+    for (const st of Object.values(byState)) {
+      // Proportion of the oblast affected, for proportionate fill
+      // intensity: distinct alert areas over district count, capped.
+      st.coverage = st.level === 'none' ? 0 : st.totalDistricts ? Math.min(1, st.areas.length / st.totalDistricts) : 1;
     }
     const regions = Object.values(byState);
     const active = regions.filter(r => r.level !== 'none' && !r.nominal);
