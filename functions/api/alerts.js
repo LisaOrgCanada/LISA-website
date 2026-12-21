@@ -1,8 +1,11 @@
 // Same-origin proxy + normalizer for live air raid alert data.
-// Upstream JSON feeds send no CORS header, so the browser cannot fetch
-// them directly. Data: siren.pp.ua public wrapper of the official
-// Ukraine Alarm system (api.ukrainealarm.com), keyless. Cross-checked
-// against alerts.in.ua. No API key is used or needed.
+// Upstream feeds send no CORS header, so the browser cannot fetch them
+// directly. Ukrainian data: siren.pp.ua public wrapper of the official
+// Ukraine Alarm system (api.ukrainealarm.com), keyless. Russian-region
+// alerts and cross-border launch-site activity: alerts.in.ua public
+// Markdown situation report (alerts.in.ua/llm), parsed server-side,
+// with start times for launch-site records from its structured feed.
+// No API key is used or needed.
 const NAMES = {
   '3':'Khmelnytskyi','4':'Vinnytsia','5':'Rivne','8':'Volyn','9':'Dnipropetrovsk',
   '10':'Zhytomyr','11':'Zakarpattia','12':'Zaporizhzhia','13':'Ivano-Frankivsk',
@@ -20,6 +23,124 @@ async function getJSON(url) {
   return r.json();
 }
 
+
+const RU = {
+  'ru-ru-smo':'Smolensk','ru-ru-klu':'Kaluga','ru-ru-bry':'Bryansk','ru-ru-orl':'Oryol',
+  'ru-ru-tul':'Tula','ru-ru-krs':'Kursk','ru-ru-bel':'Belgorod','ru-ru-vor':'Voronezh',
+  'ru-ru-lip':'Lipetsk','ru-ru-tam':'Tambov','ru-ru-rya':'Ryazan','ru-ru-pnz':'Penza',
+  'ru-ru-sar':'Saratov','ru-ru-ros':'Rostov','ru-ru-vgg':'Volgograd','ru-ru-ast':'Astrakhan',
+  'ru-ru-kl':'Kalmykia','ru-ru-kda':'Krasnodar','ru-ru-ad':'Adygea','ru-ru-sta':'Stavropol',
+  'ru-ru-kc':'Karachay-Cherkessia','ru-ru-kb':'Kabardino-Balkaria','ru-ru-se':'North Ossetia',
+  'ru-ru-in':'Ingushetia','ru-ru-ce':'Chechnya','ru-ru-da':'Dagestan'
+};
+// alerts.in.ua transliterates Ukrainian names; map those spellings to map ids.
+const RU_ALIASES = {
+  'Smolenska':'ru-ru-smo','Kaluzka':'ru-ru-klu','Bryanska':'ru-ru-bry','Orlovska':'ru-ru-orl',
+  'Tulska':'ru-ru-tul','Kurska':'ru-ru-krs','Bielhorodska':'ru-ru-bel','Voronezska':'ru-ru-vor','Voronezka':'ru-ru-vor',
+  'Lipetska':'ru-ru-lip','Tambovska':'ru-ru-tam','Riazanska':'ru-ru-rya','Penzenska':'ru-ru-pnz',
+  'Saratovska':'ru-ru-sar','Rostovska':'ru-ru-ros','Volhohradska':'ru-ru-vgg','Astrakhanska':'ru-ru-ast',
+  'Respublika Kalmykiia':'ru-ru-kl','Kalmykiia':'ru-ru-kl','Krasnodarskyi krai':'ru-ru-kda',
+  'Respublika Adyheia':'ru-ru-ad','Stavropolskyi krai':'ru-ru-sta',
+  'Karachaievo-Cherkeska Respublika':'ru-ru-kc','Kabardyno-Balkarska Respublika':'ru-ru-kb',
+  'Respublika Pivnichna Osetiia':'ru-ru-se','Pivnichna Osetiia':'ru-ru-se',
+  'Respublika Inhushetiia':'ru-ru-in','Inhushetiia':'ru-ru-in','Chechenska Respublika':'ru-ru-ce',
+  'Respublika Dahestan':'ru-ru-da','Dahestan':'ru-ru-da',
+  // Cyrillic names used by the structured feed
+  'Смоленська':'ru-ru-smo','Калузька':'ru-ru-klu','Брянська':'ru-ru-bry','Орловська':'ru-ru-orl',
+  'Тульська':'ru-ru-tul','Курська':'ru-ru-krs','Бєлгородська':'ru-ru-bel','Воронезька':'ru-ru-vor',
+  'Липецька':'ru-ru-lip','Тамбовська':'ru-ru-tam','Рязанська':'ru-ru-rya','Пензенська':'ru-ru-pnz',
+  'Саратовська':'ru-ru-sar','Ростовська':'ru-ru-ros','Волгоградська':'ru-ru-vgg','Астраханська':'ru-ru-ast',
+  'Республіка Калмикія':'ru-ru-kl','Краснодарський край':'ru-ru-kda','Республіка Адигея':'ru-ru-ad',
+  'Ставропольський край':'ru-ru-sta','Карачаєво-Черкеська Республіка':'ru-ru-kc',
+  'Кабардино-Балкарська Республіка':'ru-ru-kb','Республіка Північна Осетія':'ru-ru-se',
+  'Республіка Інгушетія':'ru-ru-in','Чеченська Республіка':'ru-ru-ce','Республіка Дагестан':'ru-ru-da'
+};
+const MONTHS = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+
+async function getText(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': 'lisaorg.ca members alert map' }, cf: { cacheTtl: 15 } });
+  if (!r.ok) throw new Error(url + ' HTTP ' + r.status);
+  return r.text();
+}
+
+// Parse Russian alerts + launch-site activity from the alerts.in.ua
+// Markdown SITREP. Section 3 bold entries are regions under alert;
+// the cross-border line lists launch-site activity, a distinct type.
+function parseRussian(md, structured) {
+  const regions = {};
+  for (const [id, name] of Object.entries(RU)) {
+    regions[id] = { id, name, country: 'Russia', level: 'none', type: 'none', launchActivity: false, since: null, launchSince: null, areas: [] };
+  }
+  const local = md.match(/\((?:Europe\/Kyiv, )?(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([+-]\d{2}:\d{2})\)/);
+  const reportDate = local ? { y:+local[1], mo:+local[2]-1, d:+local[3], offset: local[7] } : null;
+  const reportTime = local ? `${local[1]}-${local[2]}-${local[3]}T${local[4]}:${local[5]}:${local[6]}${local[7]}` : null;
+  const sinceISO = (txt) => {
+    if (!reportDate || !txt) return null;
+    let m = txt.match(/since (?:(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}), )?(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    let { y, mo, d } = reportDate;
+    if (m[1]) { mo = MONTHS[m[1]]; d = +m[2]; if (mo > reportDate.mo) y -= 1; }
+    const pad = (n) => String(n).padStart(2, '0');
+    let iso = `${y}-${pad(mo+1)}-${pad(d)}T${pad(+m[3])}:${m[4]}:00${reportDate.offset}`;
+    // Bare time later than the report time means it started yesterday.
+    if (!m[1] && reportTime && Date.parse(iso) > Date.parse(reportTime)) {
+      iso = new Date(Date.parse(iso) - 86400000).toISOString();
+    }
+    return new Date(Date.parse(iso)).toISOString();
+  };
+  const sec3 = (md.split('## 3. CURRENT WARNING STATUS')[1] || '').split('## 4.')[0];
+  for (const line of sec3.split('\n')) {
+    const head = line.match(/^\*\*([^*]+?)(?: \([^)]*\))?\*\* — (.*)$/);
+    if (!head) continue;
+    const id = RU_ALIASES[head[1].trim().replace(/ oblast$/, '')];
+    if (!id) continue;
+    const r = regions[id];
+    const lvl = head[2].match(/Alert level: (red|yellow)/) || head[2].match(/\[(red|yellow) \(/);
+    r.level = lvl ? lvl[1] : 'red';
+    r.type = 'alert';
+    r.since = sinceISO(head[2]);
+  }
+  const launchLine = sec3.split('\n').find(l => l.startsWith('**Cross-border launch-site activity'));
+  if (launchLine) {
+    for (const [alias, id] of Object.entries(RU_ALIASES)) {
+      if (/[А-Яа-я]/.test(alias)) continue;
+      if (launchLine.includes(alias + ' (') || launchLine.includes(alias + ' oblast (')) {
+        regions[id].launchActivity = true;
+        if (regions[id].type === 'none') regions[id].type = 'launch';
+      }
+    }
+  }
+  // Structured feed carries start times for launch-site records, which
+  // the Markdown report does not state. Its timestamps are seconds
+  // since an offset epoch (value + 1640000000 = Unix seconds).
+  let structuredLatest = null;
+  if (structured && Array.isArray(structured.fa)) {
+    for (const a of structured.fa) {
+      const id = RU_ALIASES[(a.n || '').trim()];
+      if (!id || !regions[id].launchActivity) continue;
+      if (typeof a.s === 'number') regions[id].launchSince = new Date((a.s + 1640000000) * 1000).toISOString();
+    }
+    if (structured.meta && structured.meta.last_updated_at) structuredLatest = new Date(structured.meta.last_updated_at).toISOString();
+  }
+  const list = Object.values(regions);
+  return {
+    available: true,
+    reportTime: reportTime ? new Date(Date.parse(reportTime)).toISOString() : null,
+    structuredLatest,
+    alertCount: list.filter(r => r.type === 'alert').length,
+    launchCount: list.filter(r => r.launchActivity).length,
+    regions: list
+  };
+}
+
+async function getRussian() {
+  const [md, structured] = await Promise.all([
+    getText('https://api.alerts.in.ua/v3/alerts/active.md'),
+    getJSON('https://api.alerts.in.ua/v3/alerts/active.json').catch(() => null)
+  ]);
+  return parseRussian(md, structured);
+}
+
 export async function onRequestGet() {
   const fetchedAt = new Date();
   try {
@@ -27,7 +148,10 @@ export async function onRequestGet() {
       regionCache = await getJSON('https://siren.pp.ua/api/v3/regions');
       regionCacheAt = Date.now();
     }
-    const alerts = await getJSON('https://siren.pp.ua/api/v3/alerts');
+    const [alerts, russian] = await Promise.all([
+      getJSON('https://siren.pp.ua/api/v3/alerts'),
+      getRussian().catch(e => ({ available: false, error: String(e && e.message || e), alertCount: 0, launchCount: 0, regions: [] }))
+    ]);
     const parent = {}; const stateIds = [];
     for (const s of regionCache.states || []) {
       if (NAMES[s.regionId] && !['564','926','1293'].includes(s.regionId)) stateIds.push(s.regionId);
@@ -64,7 +188,8 @@ export async function onRequestGet() {
       ok: true,
       fetchedAt: fetchedAt.toISOString(),
       feedLatestUpdate: feedLatest ? new Date(feedLatest).toISOString() : null,
-      source: 'siren.pp.ua public wrapper of the official Ukraine Alarm system, cross-checked against alerts.in.ua',
+      source: 'Ukraine: siren.pp.ua public wrapper of the official Ukraine Alarm system. Russia: alerts.in.ua situation report (alerts.in.ua/llm).',
+      russian,
       activeOblastCount: active.length,
       redCount: active.filter(r => r.level === 'red').length,
       yellowCount: active.filter(r => r.level === 'yellow').length,
