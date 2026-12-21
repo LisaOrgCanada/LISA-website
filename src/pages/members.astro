@@ -179,6 +179,7 @@ generalized for display.</p>
 <div class="alert-stale" id="alertStale" hidden></div>
 <div class="alert-map-grid">
 <div class="alert-map-wrap">
+<div class="map-zoom" role="group" aria-label="Map zoom controls"><button type="button" id="mapZoomIn" aria-label="Zoom in">+</button><button type="button" id="mapZoomOut" aria-label="Zoom out">−</button><button type="button" id="mapZoomReset" aria-label="Reset map view">Reset</button></div>
 <svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine and neighbouring Russian region air raid alerts by oblast"><defs><pattern id="launchHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="rgba(155,89,182,.18)"></rect><line x1="0" y1="0" x2="0" y2="9" stroke="#b07cc6" stroke-width="3"></line></pattern></defs>{oblastMap.contextRegions.map((r) => (
 <g class="context-region" data-id={r.id} data-name={r.name} tabindex="0" role="button" aria-label={`${r.name}, Russia`}><path d={r.d}></path><path class="launch-overlay" d={r.d} fill="url(#launchHatch)" hidden></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.labelText}</text></g>
 ))}{oblastMap.regions.map((r) => (
@@ -280,6 +281,73 @@ function load(){
   if(!lastOk){fallback.hidden=false;}
  });
 }
+// Map zoom: scroll wheel, pinch, drag pan, buttons. Tap vs drag is
+// distinguished by movement so region selection still works.
+(function(){
+ var vb0=svg.viewBox.baseVal, vb={x:vb0.x,y:vb0.y,w:vb0.width,h:vb0.height};
+ var home={x:vb.x,y:vb.y,w:vb.w,h:vb.h};
+ function apply(){svg.setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h);}
+ function clamp(){
+  vb.w=Math.min(home.w,Math.max(home.w/8,vb.w)); vb.h=vb.w*home.h/home.w;
+  vb.x=Math.min(home.x+home.w-vb.w,Math.max(home.x,vb.x));
+  vb.y=Math.min(home.y+home.h-vb.h,Math.max(home.y,vb.y));
+ }
+ function zoomAt(cx,cy,factor){
+  var r=svg.getBoundingClientRect();
+  var px=vb.x+(cx-r.left)/r.width*vb.w, py=vb.y+(cy-r.top)/r.height*vb.h;
+  var nw=Math.min(home.w,Math.max(home.w/8,vb.w*factor)), k=nw/vb.w;
+  vb.x=px-(px-vb.x)*k; vb.y=py-(py-vb.y)*k; vb.w=nw; vb.h=nw*home.h/home.w; clamp(); apply();
+ }
+ function zoomCentre(f){var r=svg.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,f);}
+ document.getElementById('mapZoomIn').addEventListener('click',function(){zoomCentre(0.7);});
+ document.getElementById('mapZoomOut').addEventListener('click',function(){zoomCentre(1.45);});
+ document.getElementById('mapZoomReset').addEventListener('click',function(){vb={x:home.x,y:home.y,w:home.w,h:home.h};apply();});
+ svg.addEventListener('wheel',function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?0.85:1.18);},{passive:false});
+ var pointers={},drag=null,pinch=null,suppressClick=false;
+ svg.addEventListener('pointerdown',function(e){
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pointers);
+  if(ids.length===2){
+   var a=pointers[ids[0]],b=pointers[ids[1]];
+   pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};
+   drag=null;
+  }else{
+   drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y,moved:false};
+  }
+ });
+ svg.addEventListener('pointermove',function(e){
+  if(!pointers[e.pointerId])return;
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pointers);
+  if(ids.length===2&&pinch){
+   var a=pointers[ids[0]],b=pointers[ids[1]];
+   var d=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
+   if(d>0&&pinch.d>0)zoomAt(cx,cy,pinch.d/d);
+   // pan with pinch centre movement
+   var r=svg.getBoundingClientRect();
+   vb.x-=(cx-pinch.cx)/r.width*vb.w; vb.y-=(cy-pinch.cy)/r.height*vb.h; clamp(); apply();
+   pinch={d:d,cx:cx,cy:cy}; suppressClick=true;
+  }else if(drag){
+   var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
+   if(drag.moved&&vb.w<home.w){
+    var r2=svg.getBoundingClientRect();
+    vb.x=drag.vx-dx/r2.width*vb.w; vb.y=drag.vy-dy/r2.height*vb.h; clamp(); apply();
+   }
+  }
+ });
+ function endPointer(e){
+  if(drag&&drag.moved)suppressClick=true;
+  delete pointers[e.pointerId];
+  if(Object.keys(pointers).length<2)pinch=null;
+  if(Object.keys(pointers).length===0)drag=null;
+ }
+ svg.addEventListener('pointerup',endPointer);
+ svg.addEventListener('pointercancel',endPointer);
+ svg.addEventListener('click',function(e){
+  if(suppressClick){e.stopPropagation();e.preventDefault();suppressClick=false;}
+ },true);
+})();
 load();setInterval(load,45000);setInterval(tickStale,10000);
 })();
 </script>
@@ -589,7 +657,12 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-fresh{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted-light);text-align:right;line-height:1.7}
 .alert-stale{border:1px solid #d9a441;background:rgba(217,164,65,.12);color:#f0cd8a;padding:12px 14px;margin-bottom:14px;font-size:14px}
 .alert-map-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
-.alert-map-wrap{min-width:0}
+.alert-map-wrap{min-width:0;position:relative}
+.map-zoom{position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:6px}
+.map-zoom button{background:rgba(10,16,26,.88);color:var(--text);border:1px solid var(--border-bright);min-width:38px;height:38px;padding:0 10px;font:inherit;font-size:18px;cursor:pointer}
+.map-zoom button:hover{border-color:var(--accent);color:var(--accent)}
+#alertSvg{touch-action:none;cursor:grab}
+#alertSvg:active{cursor:grabbing}
 .alert-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}
 .alert-legend span{display:inline-flex;align-items:center;gap:6px}
 .alert-legend i{width:12px;height:12px;display:inline-block;border:1px solid rgba(255,255,255,.35)}
