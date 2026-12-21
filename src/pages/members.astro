@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import data from '../data/members.json';
+import oblastMap from '../data/ukraine-oblast-paths.json';
 
 // Hidden noindex member page, published Dec 21, 2026 at Austin direction,
 // not linked in navigation. No auth gate yet: labelled under development,
@@ -163,7 +164,7 @@ wrapper, cross-checked against
 <a href="https://alerts.in.ua/en" target="_blank" rel="noopener noreferrer">alerts.in.ua</a>.
 Red is missile or mass-strike level, yellow is drone level. Luhansk and
 Crimea carry standing nominal alerts for occupied territory and are shown
-separately, not counted as live threats.</p>
+separately, not counted as live threats. Oblast boundaries simplified from <a href="https://github.com/romansverdan/Ukraine-Map" target="_blank" rel="noopener noreferrer">Ukraine-Map open data</a>, generalized for display.</p>
 <div class="alert-map-box" id="alertMapBox">
 <div class="alert-map-head">
 <div><span class="alert-count" id="alertCount">Loading</span><span class="alert-count-lab">Oblasts Under Live Alert</span></div>
@@ -171,7 +172,9 @@ separately, not counted as live threats.</p>
 </div>
 <div class="alert-stale" id="alertStale" hidden></div>
 <div class="alert-map-grid">
-<svg id="alertSvg" viewBox="0 0 900 520" role="img" aria-label="Interactive tile map of Ukraine air raid alerts by oblast"></svg>
+<svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine air raid alerts by oblast">{oblastMap.regions.map((r) => (
+<g class="region" data-id={r.id} tabindex="0" role="button" aria-label={r.name}><path d={r.d} fill="#16202e"></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.name}</text></g>
+))}</svg>
 <div class="alert-side">
 <div class="alert-detail" id="alertDetail">Select a region on the map.</div>
 <h3>Regions Under Alert</h3>
@@ -188,8 +191,6 @@ substitute for the official Air Alert app, local sirens, or local
 authority warnings.</p>
 <script is:inline>
 (function(){
-var TILES={'11':[0,2,'Zakarpattia'],'8':[1,0,'Volyn'],'27':[1,1,'Lviv'],'13':[1,2,'Ivano-Frankivsk'],'5':[2,0,'Rivne'],'21':[2,1,'Ternopil'],'26':[2,2,'Chernivtsi'],'10':[3,0,'Zhytomyr'],'3':[3,1,'Khmelnytskyi'],'4':[3,2,'Vinnytsia'],'14':[4,0,'Kyiv Oblast'],'31':[4,1,'Kyiv City'],'24':[4,2,'Cherkasy'],'18':[4,4,'Odesa'],'25':[5,0,'Chernihiv'],'19':[5,1,'Poltava'],'15':[5,2,'Kirovohrad'],'17':[5,3,'Mykolaiv'],'20':[6,0,'Sumy'],'22':[7,1,'Kharkiv'],'9':[6,2,'Dnipropetrovsk'],'23':[6,3,'Kherson'],'9999':[6,4,'Crimea'],'16':[8,1,'Luhansk'],'28':[7,2,'Donetsk'],'12':[7,3,'Zaporizhzhia']};
-var SHORT={'11':'Zakar.','13':'Ivano-F.','3':'Khmel.','14':'Kyiv Obl.','31':'Kyiv City','9':'Dnipro','9999':'Crimea'};
 var svg=document.getElementById('alertSvg'),list=document.getElementById('alertList'),detail=document.getElementById('alertDetail'),count=document.getElementById('alertCount'),fresh=document.getElementById('alertFresh'),stale=document.getElementById('alertStale'),fallback=document.getElementById('alertFallback');
 var byId={},lastOk=0,selected=null;
 function kyiv(iso){return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(iso))+' Kyiv';}
@@ -203,25 +204,21 @@ function show(r){
  if(r.level!=='none'&&!r.nominal)html+='<br>Since '+esc(kyiv(r.since))+' ('+esc(dur(r.since))+')';
  if(r.areas&&r.areas.length)html+='<br><span>Areas: '+r.areas.map(function(a){return esc(a.name.replace(/ district$| community$/,''))+' ('+esc(a.level)+', '+esc(dur(a.since))+')';}).join('; ')+'</span>';
  detail.innerHTML=html;
- Array.prototype.forEach.call(svg.querySelectorAll('.tile'),function(t){t.classList.toggle('sel',t.getAttribute('data-id')===r.id);});
+ Array.prototype.forEach.call(svg.querySelectorAll('.region'),function(t){t.classList.toggle('sel',t.getAttribute('data-id')===r.id);});
 }
 function render(d){
  byId={};d.regions.forEach(function(r){byId[r.id]=r;});
  count.textContent=d.activeOblastCount;
  var fills={red:'#c0392b',yellow:'#d9a441',none:'#16202e'};
- var out='';
- Object.keys(TILES).forEach(function(id){
-  var t=TILES[id],r=byId[id]||{name:t[2],level:'none',areas:[]};
+ Array.prototype.forEach.call(svg.querySelectorAll('.region'),function(t){
+  var r=byId[t.getAttribute('data-id')]||{name:t.getAttribute('aria-label'),level:'none',areas:[]};
   var fill=r.nominal&&r.level!=='none'?'#4a3a3a':fills[r.level]||fills.none;
-  var x=t[0]*98+8,y=t[1]*98+8;
-  out+='<g class="tile" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'"><rect x="'+x+'" y="'+y+'" width="90" height="90" rx="6" fill="'+fill+'"/><text x="'+(x+45)+'" y="'+(y+50)+'" text-anchor="middle">'+esc(SHORT[id]||t[2])+'</text></g>';
- });
- svg.innerHTML=out;
- Array.prototype.forEach.call(svg.querySelectorAll('.tile'),function(t){
-  var r=byId[t.getAttribute('data-id')];
-  t.addEventListener('mouseenter',function(){show(r);});
-  t.addEventListener('click',function(){show(r);});
-  t.addEventListener('focus',function(){show(r);});
+  t.querySelector('path').setAttribute('fill',fill);
+  t.setAttribute('aria-label',r.name+': '+(r.level==='none'?'no live alert':r.level+' alert'));
+  if(!t.dataset.bound){t.dataset.bound='1';
+   var pick=function(){show(byId[t.getAttribute('data-id')]);};
+   t.addEventListener('mouseenter',pick);t.addEventListener('click',pick);t.addEventListener('focus',pick);
+  }
  });
  var active=d.regions.filter(function(r){return r.level!=='none'&&!r.nominal;}).sort(function(a,b){return (a.level===b.level?0:a.level==='red'?-1:1)||a.name.localeCompare(b.name);});
  list.innerHTML=active.length?active.map(function(r){return '<li><button type="button" data-id="'+r.id+'"><span class="dot '+r.level+'"></span>'+esc(r.name)+' <small>'+esc(r.level)+', '+esc(dur(r.since))+'</small></button></li>';}).join(''):'<li>No oblasts under live alert.</li>';
@@ -555,10 +552,10 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-stale{border:1px solid #d9a441;background:rgba(217,164,65,.12);color:#f0cd8a;padding:12px 14px;margin-bottom:14px;font-size:14px}
 .alert-map-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
 #alertSvg{width:100%;height:auto;background:var(--bg);border:1px solid var(--border)}
-#alertSvg .tile{cursor:pointer;outline:none}
-#alertSvg .tile rect{stroke:rgba(255,255,255,.16);stroke-width:1}
-#alertSvg .tile:hover rect,#alertSvg .tile:focus rect,#alertSvg .tile.sel rect{stroke:var(--accent);stroke-width:3}
-#alertSvg text{fill:#e7edf5;font-size:13px;font-weight:650;pointer-events:none}
+#alertSvg .region{cursor:pointer;outline:none}
+#alertSvg .region path{stroke:rgba(255,255,255,.35);stroke-width:1;transition:fill .4s}
+#alertSvg .region:hover path,#alertSvg .region:focus path,#alertSvg .region.sel path{stroke:var(--accent);stroke-width:2.5}
+#alertSvg text{fill:#e7edf5;font-size:11px;font-weight:650;pointer-events:none;text-shadow:0 1px 2px #000}
 .alert-side h3{font-size:16px;margin:16px 0 8px}
 .alert-detail{border:1px solid var(--border-bright);background:var(--bg);padding:14px;color:var(--muted-light);font-size:14px;min-height:92px}
 .alert-detail b{color:var(--text);font-size:17px}
