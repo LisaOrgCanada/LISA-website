@@ -166,12 +166,11 @@ Colours follow the alerts.in.ua legend exactly: red is missile threat,
 yellow is threat of UAV use, orange is artillery shelling threat. Luhansk and
 Crimea carry standing nominal alerts for occupied territory and are shown
 separately, not counted as live threats. Russian federal subjects carry
-alerts.in.ua data too, in the same threat colours as Ukraine: solid
-where a threat is in force there, and yellow with a hatch where
-the Ukrainian Air Force is tracking cross-border launch-site activity,
-which is not an alert on that region. Fill intensity is proportionate
-to the share of the region affected, so a partial alert renders lighter
-than a whole-region one. Grey Russian regions have neither.
+alerts.in.ua data too, in the same threat colours as Ukraine: solid full colour
+where a threat is in force there, exactly as in Ukraine. Cross-border
+launch-site activity tracked by the Ukrainian Air Force is shown in the
+same solid yellow as threat of UAV use; select the region for the type.
+Grey Russian regions have neither.
 Boundaries simplified from Natural Earth 1:10m Admin-1 public-domain data,
 generalized for display.</p>
 <div class="alert-map-box" id="alertMapBox">
@@ -184,7 +183,7 @@ generalized for display.</p>
 <div class="alert-map-wrap">
 <div class="map-zoom" role="group" aria-label="Map zoom controls"><button type="button" id="mapZoomIn" aria-label="Zoom in">+</button><button type="button" id="mapZoomOut" aria-label="Zoom out">−</button><button type="button" id="mapZoomReset" aria-label="Reset map view">Reset</button></div>
 <svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine and neighbouring Russian region air raid alerts by oblast"><defs><pattern id="launchHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="rgba(217,164,65,.10)"></rect><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(120,82,10,.55)" stroke-width="2"></line></pattern></defs>{oblastMap.contextRegions.map((r) => (
-<g class="context-region" data-id={r.id} data-name={r.name} tabindex="0" role="button" aria-label={`${r.name}, Russia`}><path d={r.d}></path><path class="launch-overlay" d={r.d} fill="url(#launchHatch)" hidden></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.labelText}</text></g>
+<g class="context-region" data-id={r.id} data-name={r.name} tabindex="0" role="button" aria-label={`${r.name}, Russia`}><path d={r.d}></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.labelText}</text></g>
 ))}{oblastMap.regions.map((r) => (
 <g class="region" data-id={r.id} tabindex="0" role="button" aria-label={r.name}><path d={r.d} fill="#16202e"></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.name}</text></g>
 ))}</svg>
@@ -193,7 +192,7 @@ generalized for display.</p>
 <span><i class="legend-yellow"></i>Threat of UAV use</span>
 <span><i class="legend-orange"></i>Artillery shelling threat</span>
 <span><i class="legend-none"></i>No live alert</span>
-<span><i class="legend-launch"></i>Yellow hatch: launch-site activity (Russia)</span><span>Fill intensity = share of region affected</span><span><i class="legend-context"></i>Russia, no alert</span>
+<span><i class="legend-context"></i>Russia, no alert</span>
 </div>
 </div>
 <div class="alert-side">
@@ -226,7 +225,6 @@ function show(r){
  var head=r.nominal&&r.level!=='none'?'Standing nominal alert (occupied territory)':r.type==='launch'?'Threat of UAV use: cross-border launch-site activity tracked by the Ukrainian Air Force. Not an air raid alert on this region.':r.level==='none'?'No live alert':(THREAT[r.threat]||THREAT[r.level==='red'?'missile':'uav'])+((r.threats&&r.threats.length>1)?' (also: '+r.threats.filter(function(t){return t!==r.threat;}).map(function(t){return THREAT[t];}).join(', ')+')':'');
  var html='<b>'+esc(r.name)+(r.country?', '+esc(r.country):'')+'</b><br>'+esc(head);
  if(r.level!=='none'&&!r.nominal)html+='<br>Since '+esc(kyiv(r.since))+' ('+esc(dur(r.since))+')';
- if(r.coverage&&r.coverage<1)html+='<br><span>Fill intensity is proportionate: about '+Math.round(r.coverage*100)+'% of the region affected.</span>';
  if(r.launchActivity)html+='<br>Launch-site activity'+(r.launchSince?' since '+esc(kyiv(r.launchSince))+' ('+esc(dur(r.launchSince))+')':'')+'. Source: alerts.in.ua.';
  if(r.areas&&r.areas.length)html+='<br><span>Areas: '+r.areas.map(function(a){return esc(a.name.replace(/ district$| community$/,''))+' ('+esc(THREAT[a.threat]||a.level)+', '+esc(dur(a.since))+')';}).join('; ')+'</span>';
  detail.innerHTML=html;
@@ -239,7 +237,7 @@ function render(d){
  count.textContent=d.activeOblastCount;
  subcount.textContent=ru.available?(ru.alertCount+' Russian regions under alert · '+ru.launchCount+' with launch-site activity'):'Russian feed unavailable right now';
  var fills={missile:'#c0392b',uav:'#d9a441',artillery:'#e67e22',red:'#c0392b',yellow:'#d9a441',none:'#16202e'};
- function propOpacity(r){var c=(r&&typeof r.coverage==='number')?r.coverage:1;if(c<=0)return 1;return (0.45+0.55*Math.sqrt(Math.min(1,c))).toFixed(2);}
+ function propOpacity(r){return 1;}
  Array.prototype.forEach.call(svg.querySelectorAll('.region'),function(t){
   var r=byId[t.getAttribute('data-id')]||{name:t.getAttribute('aria-label'),level:'none',areas:[]};
   var fill=r.nominal&&r.level!=='none'?'#4a3a3a':fills[r.threat]||fills[r.level]||fills.none;
@@ -256,7 +254,6 @@ function render(d){
   if(r&&r.type==='alert'){paths[0].style.fill=fills[r.threat]||(r.level==='red'?'#c0392b':'#d9a441');paths[0].style.fillOpacity=propOpacity(r);}
   else if(r&&r.launchActivity){paths[0].style.fill='#d9a441';paths[0].style.fillOpacity=propOpacity(r);}
   else{paths[0].style.fill='';paths[0].style.fillOpacity='';}
-  if(paths[1]){if(r&&r.launchActivity){paths[1].removeAttribute('hidden');}else{paths[1].setAttribute('hidden','');}}
   t.setAttribute('aria-label',(r?r.name:t.getAttribute('data-name'))+', Russia: '+(!ru.available?'alert data unavailable':r&&r.type==='alert'?r.level+' alert':r&&r.launchActivity?'launch-site activity tracked':'no live alert'));
   if(!t.dataset.bound){t.dataset.bound='1';
    var pick=function(){var rr=byId[t.getAttribute('data-id')];if(rr){show(rr);}else{detail.innerHTML='<b>'+esc(t.getAttribute('data-name'))+', Russia</b><br>Russian alert feed unavailable right now. Check alerts.in.ua directly.';}};
@@ -693,6 +690,6 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 .alert-list button{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:9px 2px;cursor:pointer;font:inherit;font-size:14px}
 .alert-list small{color:var(--muted)}
 .alert-list .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-.alert-list .dot.red,.alert-list .dot.missile{background:#c0392b}.alert-list .dot.yellow,.alert-list .dot.uav{background:#d9a441}.alert-list .dot.artillery{background:#e67e22}.alert-list .dot.launch{background:repeating-linear-gradient(45deg,#d9a441 0 3px,#78520a 3px 5px)}
+.alert-list .dot.red,.alert-list .dot.missile{background:#c0392b}.alert-list .dot.yellow,.alert-list .dot.uav{background:#d9a441}.alert-list .dot.artillery{background:#e67e22}.alert-list .dot.launch{background:#d9a441}
 @media(max-width:860px){.alert-map-grid{grid-template-columns:1fr}.alert-fresh{text-align:left}}
 </style>
