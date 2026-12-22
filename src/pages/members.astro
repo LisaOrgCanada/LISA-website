@@ -176,8 +176,10 @@ Grey Russian regions have neither.
 Boundaries simplified for display: Ukraine raion and hromada boundaries
 from OCHA HDX COD-AB (Kartographia, CC BY-IGO); Russian district and
 region boundaries from geoBoundaries gbOpen (OpenStreetMap contributors,
-ODbL 1.0). Long-standing frontline artillery records colour their
-hromada orange, as on alerts.in.ua, and are excluded from oblast counts.</p>
+ODbL 1.0). Artillery shelling threat is an orange marker over the
+air alert colour, as on alerts.in.ua, and orange fill only where it is
+the sole threat. Long-standing frontline records are excluded from
+oblast counts.</p>
 <div class="alert-map-box" id="alertMapBox">
 <div class="alert-map-head">
 <div><span class="alert-count" id="alertCount">Loading</span><span class="alert-count-lab">Ukrainian Oblasts Under Live Alert</span><div class="alert-subcount" id="alertSubcount">Checking Russian regions</div></div>
@@ -249,7 +251,7 @@ function unitAlertsFor(u,d){
 }
 function showUnit(u,alerts){
  selected='unit:'+u.id;
- var prio={artillery:3,missile:2,uav:1};
+ var prio={missile:3,uav:2,artillery:1};
  var sorted=alerts.slice().sort(function(a,b){return prio[b.threat]-prio[a.threat];});
  var nominal=(u.oblastId==='16'||u.oblastId==='9999');
  var head=nominal?'Standing nominal alert (occupied territory)':sorted.length?sorted.map(function(a){return THREAT_LABEL[a.threat]+' ('+a.scopeType.toLowerCase()+' scope'+(a.since?', since '+kyiv(a.since)+', '+dur(a.since):'')+')';}).join('; '):'No live alert';
@@ -261,15 +263,21 @@ function showUnit(u,alerts){
 function applyUnits(d){
  if(!unitGeo)return;
  var fills={missile:'#c0392b',uav:'#d9a441',artillery:'#e67e22'};
- var prio={artillery:3,missile:2,uav:1};
+ // Fill follows the air raid level, as on alerts.in.ua: red missile,
+ // yellow UAV. Artillery is an overlay marker there, not a fill that
+ // masks the air alert (Nikopol missile + artillery rendered orange,
+ // hiding the red the side list reported). Orange fill only when
+ // artillery is the unit's sole threat.
+ var prio={missile:3,uav:2,artillery:1};
  unitEls.forEach(function(x){
   var u=x.unit,alerts=unitAlertsFor(u,d);
   x.alerts=alerts;
-  var fill;
+  var fill,top=null;
   if(u.oblastId==='16'||u.oblastId==='9999')fill='#4a3a3a';
-  else if(alerts.length){var top=alerts.slice().sort(function(a,b){return prio[b.threat]-prio[a.threat];})[0];fill=fills[top.threat];}
+  else if(alerts.length){top=alerts.slice().sort(function(a,b){return prio[b.threat]-prio[a.threat];})[0];fill=fills[top.threat];}
   else fill=u.country==='Russia'?'#242b36':'#16202e';
   x.el.setAttribute('fill',fill);
+  if(x.dot)x.dot.style.display=(top&&top.threat!=='artillery'&&alerts.some(function(a){return a.threat==='artillery';}))?'':'none';
  });
 }
 function buildUnits(geo){
@@ -287,6 +295,22 @@ function buildUnits(geo){
   var pick=function(){showUnit(u,rec.alerts);};
   path.addEventListener('mouseenter',pick);path.addEventListener('click',pick);
   layer.appendChild(path);
+ });
+ // Artillery overlay markers (orange dot at the unit centroid, shown
+ // by applyUnits when artillery accompanies an air alert), matching
+ // the artillery icons alerts.in.ua draws over red/yellow fill.
+ unitEls.forEach(function(rec){
+  var u=rec.unit;
+  if(u.country==='Russia'||!u.d)return;
+  var nums=u.d.match(/-?\d+\.?\d*/g);
+  if(!nums||nums.length<4)return;
+  var sx=0,sy=0,n=0;
+  for(var i=0;i+1<nums.length;i+=2){sx+=parseFloat(nums[i]);sy+=parseFloat(nums[i+1]);n++;}
+  var dot=document.createElementNS(NS,'circle');
+  dot.setAttribute('cx',(sx/n).toFixed(1));dot.setAttribute('cy',(sy/n).toFixed(1));
+  dot.setAttribute('r','3.2');dot.setAttribute('class','art-dot');
+  dot.style.display='none';
+  rec.dot=dot;layer.appendChild(dot);
  });
  geo.oblasts.forEach(function(o){
   var g=document.createElementNS(NS,'g');
@@ -346,7 +370,7 @@ function render(d){
  listRu.innerHTML=!ru.available?'<li>Russian feed unavailable. Check alerts.in.ua.</li>':ruActive.length?ruActive.map(function(r){return '<li><button type="button" data-id="'+r.id+'"><span class="dot '+(r.type==='alert'?r.level:'launch')+'"></span>'+esc(r.name)+' <small>'+(r.type==='alert'?esc(r.level)+' alert, '+esc(dur(r.since)):'launch-site activity'+(r.launchSince?', '+esc(dur(r.launchSince)):''))+'</small></button></li>';}).join(''):'<li>No Russian regions under alert or launch-site activity.</li>';
  Array.prototype.forEach.call(listRu.querySelectorAll('button'),function(b){b.addEventListener('click',function(){show(byId[b.getAttribute('data-id')]);});});
  var active=d.regions.filter(function(r){return r.level!=='none'&&!r.nominal;}).sort(function(a,b){return (a.level===b.level?0:a.level==='red'?-1:1)||a.name.localeCompare(b.name);});
- list.innerHTML=active.length?active.map(function(r){return '<li><button type="button" data-id="'+r.id+'"><span class="dot '+r.level+'"></span>'+esc(r.name)+' <small>'+esc(r.level)+', '+esc(dur(r.since))+'</small></button></li>';}).join(''):'<li>No oblasts under live alert.</li>';
+ list.innerHTML=active.length?active.map(function(r){return '<li><button type="button" data-id="'+r.id+'"><span class="dot '+r.level+'"></span>'+esc(r.name)+' <small>'+esc(r.level)+(r.partial?', partial':'')+', '+esc(dur(r.since))+'</small></button></li>';}).join(''):'<li>No oblasts under live alert.</li>';
  Array.prototype.forEach.call(list.querySelectorAll('button'),function(b){b.addEventListener('click',function(){show(byId[b.getAttribute('data-id')]);});});
  if(selected&&byId[selected])show(byId[selected]);
  lastOk=Date.now();
@@ -760,6 +784,7 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 #alertSvg .region,#alertSvg .context-region{cursor:pointer;outline:none}
 #alertSvg .region path{stroke:rgba(255,255,255,.45);stroke-width:1.1;transition:fill .4s}
 #alertSvg .unit{stroke:rgba(255,255,255,.16);stroke-width:.45;cursor:pointer;transition:fill .4s}
+#alertSvg .art-dot{fill:#e67e22;stroke:#0d1420;stroke-width:.8;pointer-events:none}
 #alertSvg .unit:hover,#alertSvg .unit.sel{stroke:var(--accent);stroke-width:1.6}
 #alertSvg.units-loaded .outline-region path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.3;pointer-events:none}
 #alertSvg.units-loaded .context-region.outline-region path{stroke:rgba(255,255,255,.35);stroke-dasharray:3 2}

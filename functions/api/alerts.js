@@ -119,6 +119,13 @@ function parseRussian(md, structured) {
   // the Markdown report does not state. Its timestamps are seconds
   // since an offset epoch (value + 1640000000 = Unix seconds).
   let structuredLatest = null;
+  // Oblast-level UAV threats (structured feed "pt", at=90): alerts.in.ua
+  // paints the whole oblast yellow for these even where the air raid
+  // alert itself is held only at raion level (e.g. Kharkiv, Dec 21 2026).
+  // The siren feed carries no equivalent record, so without this layer
+  // the map shows a dark wedge alerts.in.ua does not. Map fill only:
+  // these do not change oblast counts or the side list.
+  const oblastThreats = [];
   if (structured && Array.isArray(structured.fa)) {
     for (const a of structured.fa) {
       const id = RU_ALIASES[(a.n || '').trim()];
@@ -127,6 +134,13 @@ function parseRussian(md, structured) {
     }
     if (structured.meta && structured.meta.last_updated_at) structuredLatest = new Date(structured.meta.last_updated_at).toISOString();
   }
+  if (structured && Array.isArray(structured.pt)) {
+    for (const a of structured.pt) {
+      const id = String(a.luid || '');
+      if (a.t !== 'o' || a.at !== 90 || !NAMES[id] || NOMINAL.has(id)) continue;
+      oblastThreats.push({ oblastId: id, since: typeof a.s === 'number' ? new Date((a.s + 1640000000) * 1000).toISOString() : null });
+    }
+  }
   const list = Object.values(regions);
   return {
     available: true,
@@ -134,6 +148,7 @@ function parseRussian(md, structured) {
     structuredLatest,
     alertCount: list.filter(r => r.type === 'alert').length,
     launchCount: list.filter(r => r.launchActivity).length,
+    oblastThreats,
     regions: list
   };
 }
@@ -155,7 +170,7 @@ export async function onRequestGet() {
     }
     const [alerts, russian] = await Promise.all([
       getJSON('https://siren.pp.ua/api/v3/alerts'),
-      getRussian().catch(e => ({ available: false, error: String(e && e.message || e), alertCount: 0, launchCount: 0, regions: [] }))
+      getRussian().catch(e => ({ available: false, error: String(e && e.message || e), alertCount: 0, launchCount: 0, oblastThreats: [], regions: [] }))
     ]);
     const parent = {}; const nodeInfo = {}; const stateIds = []; const districtCount = {};
     for (const s of regionCache.states || []) {
@@ -177,6 +192,11 @@ export async function onRequestGet() {
     let feedLatest = null, longStanding = 0;
     const unitAlertMap = {};
     const weekAgo = Date.now() - 7 * 86400000;
+    // English names by region id, from the entries themselves; the
+    // regions tree carries Ukrainian names only.
+    const engNames = {};
+    for (const entry of alerts) if (entry.regionEngName) engNames[entry.regionId] = entry.regionEngName;
+    const seenAgg = new Set();
     for (const entry of alerts) {
       for (const a of entry.activeAlerts || []) {
         if (a.type !== 'AIR' && a.type !== 'ARTILLERY') continue; // URBAN_FIGHTS not in legend
@@ -184,7 +204,13 @@ export async function onRequestGet() {
         const created = Date.parse(lvl.createdAt || a.lastUpdate || entry.lastUpdate);
         const updated = Date.parse(a.lastUpdate || entry.lastUpdate);
         if (!isNaN(updated) && (!feedLatest || updated > feedLatest)) feedLatest = updated;
-        const sid = parent[entry.regionId] || parent[a.regionId];
+        // The alert's own regionId is its scope. A community entry also
+        // lists alerts held at district/state scope above it (e.g. the
+        // Nikopolskyi district alert appears under each Nikopol-area
+        // community); attributing those to the entry's community paints
+        // only that hromada and pollutes the oblast area list.
+        const scopeId = a.regionId || entry.regionId;
+        const sid = parent[scopeId] || parent[entry.regionId];
         if (!sid || !byState[sid]) continue;
         const level = (lvl.alertLevel || 'Red').toLowerCase();
         // Threat type drives colour, per alerts.in.ua legend: missile
@@ -193,30 +219,52 @@ export async function onRequestGet() {
         // Raion/hromada-level scope for the map. Long-standing records
         // (frontline artillery) still colour their hromada, matching
         // alerts.in.ua, even though they are excluded from oblast counts.
-        const info = nodeInfo[entry.regionId] || nodeInfo[a.regionId];
+        const info = nodeInfo[scopeId] || nodeInfo[entry.regionId];
+        const scopeName = engNames[scopeId] || (scopeId === entry.regionId ? entry.regionName : info && info.name);
         if (info) {
-          const scopeId = entry.regionId;
           const key = scopeId + '|' + threat;
-          const rec = { scopeId, scopeType: info.type, oblastId: sid, districtId: info.districtId, name: entry.regionEngName || entry.regionName, threat, level, type: a.type, since: isNaN(created) ? null : new Date(created).toISOString() };
+          const rec = { scopeId, scopeType: info.type, oblastId: sid, districtId: info.districtId, name: scopeName, threat, level, type: a.type, since: isNaN(created) ? null : new Date(created).toISOString() };
           if (!unitAlertMap[key] || (rec.since && (!unitAlertMap[key].since || rec.since < unitAlertMap[key].since))) unitAlertMap[key] = rec;
         }
+        // Oblast aggregation counts each scoped alert once, however
+        // many child entries repeat it.
+        const aggKey = scopeId + '|' + threat;
+        if (seenAgg.has(aggKey)) continue;
+        seenAgg.add(aggKey);
         if (!NOMINAL.has(sid) && created < weekAgo) { longStanding++; continue; }
         const st = byState[sid];
         if (!st.threats.includes(threat)) st.threats.push(threat);
-        const prio = { missile: 3, artillery: 2, uav: 1, none: 0 };
+        const prio = { missile: 3, uav: 2, artillery: 1, none: 0 };
         if (prio[threat] > prio[st.threat]) st.threat = threat;
         if (a.type === 'AIR' && (level === 'red' || st.level === 'none')) st.level = level;
         if (st.level === 'none' && a.type === 'ARTILLERY') st.level = 'artillery';
-        const areaName = entry.regionEngName || entry.regionName;
-        if (areaName && !st.areas.some(x => x.name === areaName && x.threat === threat)) st.areas.push({ name: areaName, level, threat, since: isNaN(created) ? null : new Date(created).toISOString() });
+        if (info && info.type === 'State') st.stateScope = true;
+        if (info && info.type === 'District') (st.districtScopes || (st.districtScopes = new Set())).add(scopeId);
+        if (scopeName && !st.areas.some(x => x.name === scopeName && x.threat === threat)) st.areas.push({ name: scopeName, level, threat, since: isNaN(created) ? null : new Date(created).toISOString() });
         if (!isNaN(created) && (!st.since || created < Date.parse(st.since))) st.since = new Date(created).toISOString();
         if (!isNaN(updated) && (!st.latestUpdate || updated > Date.parse(st.latestUpdate))) st.latestUpdate = new Date(updated).toISOString();
       }
+    }
+    // Oblast-level UAV threats from alerts.in.ua: whole-oblast yellow
+    // fill on the map, as there. Counts and list level stay siren-based.
+    for (const t of russian.oblastThreats || []) {
+      const key = t.oblastId + '|uav';
+      if (!unitAlertMap[key]) {
+        unitAlertMap[key] = { scopeId: t.oblastId, scopeType: 'Oblast threat', oblastId: t.oblastId, districtId: null, name: NAMES[t.oblastId], threat: 'uav', level: 'yellow', type: 'THREAT', since: t.since };
+      }
+      if (byState[t.oblastId]) byState[t.oblastId].stateScope = true;
     }
     for (const st of Object.values(byState)) {
       // Proportion of the oblast affected, for proportionate fill
       // intensity: distinct alert areas over district count, capped.
       st.coverage = st.level === 'none' ? 0 : st.totalDistricts ? Math.min(1, st.areas.length / st.totalDistricts) : 1;
+      // Partial: alert held below oblast level and not covering every
+      // district, so the side list can say so instead of implying the
+      // whole oblast carries the headline level (Dnipropetrovsk red is
+      // Nikopol hromada only; the rest is yellow or clear).
+      st.partial = st.level !== 'none' && !st.stateScope &&
+        (!st.districtScopes || st.districtScopes.size < st.totalDistricts);
+      delete st.stateScope; delete st.districtScopes;
     }
     const regions = Object.values(byState);
     const active = regions.filter(r => r.level !== 'none' && !r.nominal);
