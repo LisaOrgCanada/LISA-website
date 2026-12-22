@@ -157,7 +157,9 @@ link.</p>
 
 <h2 class="meth-h">Live Air Raid Alerts</h2>
 <p class="meth-p">Interactive map, refreshed every 45 seconds. Hover or tap a
-region for its alert status, level, and how long it has been in force.
+district or community for its alert status, level, and how long it has
+been in force. Ukraine is coloured by raion and hromada, Russia by
+district, each unit in its own threat colour, matching alerts.in.ua.
 Data from the official Ukraine Alarm system via the public
 <a href="https://siren.pp.ua" target="_blank" rel="noopener noreferrer">siren.pp.ua</a>
 wrapper, cross-checked against
@@ -171,8 +173,11 @@ where a threat is in force there, exactly as in Ukraine. Cross-border
 launch-site activity tracked by the Ukrainian Air Force is shown in the
 same solid yellow as threat of UAV use; select the region for the type.
 Grey Russian regions have neither.
-Boundaries simplified from Natural Earth 1:10m Admin-1 public-domain data,
-generalized for display.</p>
+Boundaries simplified for display: Ukraine raion and hromada boundaries
+from OCHA HDX COD-AB (Kartographia, CC BY-IGO); Russian district and
+region boundaries from geoBoundaries gbOpen (OpenStreetMap contributors,
+ODbL 1.0). Long-standing frontline artillery records colour their
+hromada orange, as on alerts.in.ua, and are excluded from oblast counts.</p>
 <div class="alert-map-box" id="alertMapBox">
 <div class="alert-map-head">
 <div><span class="alert-count" id="alertCount">Loading</span><span class="alert-count-lab">Ukrainian Oblasts Under Live Alert</span><div class="alert-subcount" id="alertSubcount">Checking Russian regions</div></div>
@@ -182,11 +187,11 @@ generalized for display.</p>
 <div class="alert-map-grid">
 <div class="alert-map-wrap">
 <div class="map-zoom" role="group" aria-label="Map zoom controls"><button type="button" id="mapZoomIn" aria-label="Zoom in">+</button><button type="button" id="mapZoomOut" aria-label="Zoom out">−</button><button type="button" id="mapZoomReset" aria-label="Reset map view">Reset</button></div>
-<svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine and neighbouring Russian region air raid alerts by oblast"><defs><pattern id="launchHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="rgba(217,164,65,.10)"></rect><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(120,82,10,.55)" stroke-width="2"></line></pattern></defs>{oblastMap.contextRegions.map((r) => (
+<svg id="alertSvg" viewBox={oblastMap.viewBox} role="img" aria-label="Interactive map of Ukraine and neighbouring Russian region air raid alerts by district and community"><defs><pattern id="launchHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="rgba(217,164,65,.10)"></rect><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(120,82,10,.55)" stroke-width="2"></line></pattern></defs>{oblastMap.contextRegions.map((r) => (
 <g class="context-region" data-id={r.id} data-name={r.name} tabindex="0" role="button" aria-label={`${r.name}, Russia`}><path d={r.d}></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.labelText}</text></g>
 ))}{oblastMap.regions.map((r) => (
 <g class="region" data-id={r.id} tabindex="0" role="button" aria-label={r.name}><path d={r.d} fill="#16202e"></path><text x={r.label[0]} y={r.label[1]} text-anchor="middle">{r.name}</text></g>
-))}</svg>
+))}<g id="unitLayer"></g><g id="outlineLayer"></g></svg>
 <div class="alert-legend" aria-label="Map legend">
 <span><i class="legend-red"></i>Missile threat</span>
 <span><i class="legend-yellow"></i>Threat of UAV use</span>
@@ -214,7 +219,7 @@ authority warnings.</p>
 <script is:inline>
 (function(){
 var svg=document.getElementById('alertSvg'),list=document.getElementById('alertList'),listRu=document.getElementById('alertListRu'),subcount=document.getElementById('alertSubcount'),detail=document.getElementById('alertDetail'),count=document.getElementById('alertCount'),fresh=document.getElementById('alertFresh'),stale=document.getElementById('alertStale'),fallback=document.getElementById('alertFallback');
-var byId={},lastOk=0,selected=null;
+var byId={},lastOk=0,selected=null,lastData=null,unitGeo=null,unitEls=[],geometryFailed=false;
 function kyiv(iso){return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(iso))+' Kyiv';}
 function dur(iso){if(!iso)return'';var m=Math.max(0,Math.round((Date.now()-Date.parse(iso))/60000));if(m<60)return m+' min';var h=Math.floor(m/60);return h+' h '+(m%60)+' min';}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -230,7 +235,83 @@ function show(r){
  detail.innerHTML=html;
  Array.prototype.forEach.call(svg.querySelectorAll('.region,.context-region'),function(t){t.classList.toggle('sel',t.getAttribute('data-id')===r.id);});
 }
+
+var THREAT_LABEL={missile:'Missile threat',uav:'Threat of UAV use',artillery:'Artillery shelling threat'};
+function unitAlertsFor(u,d){
+ if(u.country==='Russia'){
+  var r=byId[u.oblastId];
+  if(!r||r.type==='none')return[];
+  return[{threat:r.launchActivity&&r.type!=='alert'?'uav':r.threat,level:r.level,since:r.type==='alert'?r.since:r.launchSince,scopeType:r.type==='alert'?'Region':'Launch-site activity',name:r.name}];
+ }
+ var ids={};ids[u.id]=1;(u.alertIds||[]).forEach(function(x){ids[x]=1;});
+ if(u.districtId)ids[u.districtId]=1;ids[u.oblastId]=1;
+ return (d.unitAlerts||[]).filter(function(a){return ids[a.scopeId];});
+}
+function showUnit(u,alerts){
+ selected='unit:'+u.id;
+ var prio={artillery:3,missile:2,uav:1};
+ var sorted=alerts.slice().sort(function(a,b){return prio[b.threat]-prio[a.threat];});
+ var nominal=(u.oblastId==='16'||u.oblastId==='9999');
+ var head=nominal?'Standing nominal alert (occupied territory)':sorted.length?sorted.map(function(a){return THREAT_LABEL[a.threat]+' ('+a.scopeType.toLowerCase()+' scope'+(a.since?', since '+kyiv(a.since)+', '+dur(a.since):'')+')';}).join('; '):'No live alert';
+ detail.innerHTML='<b>'+esc(u.name)+'</b><br>'+esc(u.district)+', '+esc(u.oblast)+(u.country==='Russia'?', Russia':'')+'<br>'+esc(head);
+ Array.prototype.forEach.call(svg.querySelectorAll('.unit.sel'),function(t){t.classList.remove('sel');});
+ var el=unitEls.filter(function(x){return x.unit===u;})[0];
+ if(el)el.el.classList.add('sel');
+}
+function applyUnits(d){
+ if(!unitGeo)return;
+ var fills={missile:'#c0392b',uav:'#d9a441',artillery:'#e67e22'};
+ var prio={artillery:3,missile:2,uav:1};
+ unitEls.forEach(function(x){
+  var u=x.unit,alerts=unitAlertsFor(u,d);
+  x.alerts=alerts;
+  var fill;
+  if(u.oblastId==='16'||u.oblastId==='9999')fill='#4a3a3a';
+  else if(alerts.length){var top=alerts.slice().sort(function(a,b){return prio[b.threat]-prio[a.threat];})[0];fill=fills[top.threat];}
+  else fill=u.country==='Russia'?'#242b36':'#16202e';
+  x.el.setAttribute('fill',fill);
+ });
+}
+function buildUnits(geo){
+ unitGeo=geo;
+ svg.setAttribute('viewBox',geo.viewBox);
+ var NS='http://www.w3.org/2000/svg';
+ var layer=document.getElementById('unitLayer'),outline=document.getElementById('outlineLayer');
+ layer.innerHTML='';outline.innerHTML='';unitEls=[];
+ geo.units.forEach(function(u){
+  var path=document.createElementNS(NS,'path');
+  path.setAttribute('d',u.d);path.setAttribute('class','unit');
+  path.setAttribute('fill',u.country==='Russia'?'#242b36':'#16202e');
+  var title=document.createElementNS(NS,'title');title.textContent=u.name+', '+u.district+', '+u.oblast;path.appendChild(title);
+  var rec={unit:u,el:path,alerts:[]};unitEls.push(rec);
+  var pick=function(){showUnit(u,rec.alerts);};
+  path.addEventListener('mouseenter',pick);path.addEventListener('click',pick);
+  layer.appendChild(path);
+ });
+ geo.oblasts.forEach(function(o){
+  var g=document.createElementNS(NS,'g');
+  g.setAttribute('class',o.country==='Russia'?'context-region outline-region':'region outline-region');
+  g.setAttribute('data-id',o.id);g.setAttribute('data-name',o.name);
+  g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',o.name);
+  var path=document.createElementNS(NS,'path');path.setAttribute('d',o.d);path.setAttribute('fill','none');
+  var text=document.createElementNS(NS,'text');
+  text.setAttribute('x',o.label[0]);text.setAttribute('y',o.label[1]);text.setAttribute('text-anchor','middle');
+  text.textContent=o.name;
+  g.appendChild(path);g.appendChild(text);outline.appendChild(g);
+ });
+ // hide oblast-level fallback shapes; outlines+labels now come from geo
+ Array.prototype.forEach.call(svg.querySelectorAll(':scope > .region, :scope > .context-region'),function(t){t.style.display='none';});
+ svg.classList.add('units-loaded');
+ if(lastData)render(lastData);
+}
+function loadGeometry(){
+ fetch('/data/alert-map-units.json?v=20261221b').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(buildUnits).catch(function(e){
+  geometryFailed=true;
+  if(lastData)render(lastData);
+ });
+}
 function render(d){
+ lastData=d;
  byId={};d.regions.forEach(function(r){byId[r.id]=r;});
  var ru=d.russian||{available:false,regions:[]};
  (ru.regions||[]).forEach(function(r){byId[r.id]=r;});
@@ -241,7 +322,7 @@ function render(d){
  Array.prototype.forEach.call(svg.querySelectorAll('.region'),function(t){
   var r=byId[t.getAttribute('data-id')]||{name:t.getAttribute('aria-label'),level:'none',areas:[]};
   var fill=r.nominal&&r.level!=='none'?'#4a3a3a':fills[r.threat]||fills[r.level]||fills.none;
-  var pth=t.querySelector('path');pth.setAttribute('fill',fill);pth.setAttribute('fill-opacity',r.level==='none'||r.nominal?1:propOpacity(r));
+  var pth=t.querySelector('path');pth.setAttribute('fill',unitGeo?'none':fill);pth.setAttribute('fill-opacity',r.level==='none'||r.nominal?1:propOpacity(r));
   t.setAttribute('aria-label',r.name+': '+(r.level==='none'?'no live alert':({missile:'missile threat',uav:'threat of UAV use',artillery:'artillery shelling threat'}[r.threat]||r.level+' alert')));
   if(!t.dataset.bound){t.dataset.bound='1';
    var pick=function(){show(byId[t.getAttribute('data-id')]);};
@@ -251,7 +332,8 @@ function render(d){
  Array.prototype.forEach.call(svg.querySelectorAll('.context-region'),function(t){
   var r=byId[t.getAttribute('data-id')];
   var paths=t.querySelectorAll('path');
-  if(r&&r.type==='alert'){paths[0].style.fill=fills[r.threat]||(r.level==='red'?'#c0392b':'#d9a441');paths[0].style.fillOpacity=propOpacity(r);}
+  if(unitGeo){paths[0].style.fill='none';paths[0].style.fillOpacity=1;}
+  else if(r&&r.type==='alert'){paths[0].style.fill=fills[r.threat]||(r.level==='red'?'#c0392b':'#d9a441');paths[0].style.fillOpacity=propOpacity(r);}
   else if(r&&r.launchActivity){paths[0].style.fill='#d9a441';paths[0].style.fillOpacity=propOpacity(r);}
   else{paths[0].style.fill='';paths[0].style.fillOpacity='';}
   t.setAttribute('aria-label',(r?r.name:t.getAttribute('data-name'))+', Russia: '+(!ru.available?'alert data unavailable':r&&r.type==='alert'?r.level+' alert':r&&r.launchActivity?'launch-site activity tracked':'no live alert'));
@@ -269,6 +351,8 @@ function render(d){
  if(selected&&byId[selected])show(byId[selected]);
  lastOk=Date.now();
  fresh.innerHTML='Last checked '+esc(kyiv(d.fetchedAt))+'<br>Ukraine feed latest update '+esc(d.feedLatestUpdate?kyiv(d.feedLatestUpdate):'unknown')+'<br>Russia report '+(ru.available&&ru.reportTime?esc(kyiv(ru.reportTime)):'unavailable')+'<br>Refreshes every 45 seconds';
+ applyUnits(d);
+ if(geometryFailed)fresh.innerHTML+='<br>District boundaries unavailable, showing oblast map';
  stale.hidden=true;fallback.hidden=true;svg.style.display='';
 }
 function tickStale(){
@@ -353,7 +437,7 @@ function load(){
   if(suppressClick){e.stopPropagation();e.preventDefault();suppressClick=false;}
  },true);
 })();
-load();setInterval(load,45000);setInterval(tickStale,10000);
+load();loadGeometry();setInterval(load,45000);setInterval(tickStale,10000);
 })();
 </script>
 
@@ -675,6 +759,10 @@ footer{border-top:1px solid var(--border);padding:28px 0}
 #alertSvg{width:100%;height:auto;background:var(--bg);border:1px solid var(--border)}
 #alertSvg .region,#alertSvg .context-region{cursor:pointer;outline:none}
 #alertSvg .region path{stroke:rgba(255,255,255,.45);stroke-width:1.1;transition:fill .4s}
+#alertSvg .unit{stroke:rgba(255,255,255,.16);stroke-width:.45;cursor:pointer;transition:fill .4s}
+#alertSvg .unit:hover,#alertSvg .unit.sel{stroke:var(--accent);stroke-width:1.6}
+#alertSvg.units-loaded .outline-region path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.3;pointer-events:none}
+#alertSvg.units-loaded .context-region.outline-region path{stroke:rgba(255,255,255,.35);stroke-dasharray:3 2}
 #alertSvg .context-region path{fill:#242b36;stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:3 2;transition:fill .4s}
 #alertSvg .context-region .launch-overlay{stroke:rgba(217,164,65,.8);stroke-width:1.6;pointer-events:none}
 #alertSvg .region:hover path,#alertSvg .region:focus path,#alertSvg .region.sel path{stroke:var(--accent);stroke-width:2.5}

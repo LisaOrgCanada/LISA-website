@@ -157,16 +157,25 @@ export async function onRequestGet() {
       getJSON('https://siren.pp.ua/api/v3/alerts'),
       getRussian().catch(e => ({ available: false, error: String(e && e.message || e), alertCount: 0, launchCount: 0, regions: [] }))
     ]);
-    const parent = {}; const stateIds = []; const districtCount = {};
+    const parent = {}; const nodeInfo = {}; const stateIds = []; const districtCount = {};
     for (const s of regionCache.states || []) {
       if (NAMES[s.regionId] && !['564','926','1293'].includes(s.regionId)) { stateIds.push(s.regionId); districtCount[s.regionId] = (s.regionChildIds || []).length; }
-      const walk = (node) => { parent[node.regionId] = s.regionId; (node.regionChildIds || []).forEach(walk); };
-      walk(s);
+      const walk = (node, districtId) => {
+        parent[node.regionId] = s.regionId;
+        nodeInfo[node.regionId] = { stateId: s.regionId, districtId: node.regionType === 'District' ? node.regionId : districtId, type: node.regionType, name: node.regionName };
+        (node.regionChildIds || []).forEach(c => walk(c, node.regionType === 'District' ? node.regionId : districtId));
+      };
+      walk(s, null);
     }
     parent['564'] = '12'; parent['926'] = '17'; parent['1293'] = '22';
+    // City-community pseudo-states: scope is the city hromada itself.
+    nodeInfo['564'] = { stateId: '12', districtId: '149', type: 'Community', name: nodeInfo['564']?.name };
+    nodeInfo['926'] = { stateId: '17', districtId: '98', type: 'Community', name: nodeInfo['926']?.name };
+    nodeInfo['1293'] = { stateId: '22', districtId: '124', type: 'Community', name: nodeInfo['1293']?.name };
     const byState = {};
     for (const id of stateIds) byState[id] = { id, name: NAMES[id], level: 'none', areas: [], since: null, latestUpdate: null, nominal: NOMINAL.has(id), totalDistricts: districtCount[id] || 0, coverage: 0, threat: 'none', threats: [] };
     let feedLatest = null, longStanding = 0;
+    const unitAlertMap = {};
     const weekAgo = Date.now() - 7 * 86400000;
     for (const entry of alerts) {
       for (const a of entry.activeAlerts || []) {
@@ -177,12 +186,22 @@ export async function onRequestGet() {
         if (!isNaN(updated) && (!feedLatest || updated > feedLatest)) feedLatest = updated;
         const sid = parent[entry.regionId] || parent[a.regionId];
         if (!sid || !byState[sid]) continue;
-        if (!NOMINAL.has(sid) && created < weekAgo) { longStanding++; continue; }
-        const st = byState[sid];
         const level = (lvl.alertLevel || 'Red').toLowerCase();
         // Threat type drives colour, per alerts.in.ua legend: missile
         // threat red, threat of UAV use yellow, artillery orange.
         const threat = a.type === 'ARTILLERY' ? 'artillery' : level === 'red' ? 'missile' : 'uav';
+        // Raion/hromada-level scope for the map. Long-standing records
+        // (frontline artillery) still colour their hromada, matching
+        // alerts.in.ua, even though they are excluded from oblast counts.
+        const info = nodeInfo[entry.regionId] || nodeInfo[a.regionId];
+        if (info) {
+          const scopeId = entry.regionId;
+          const key = scopeId + '|' + threat;
+          const rec = { scopeId, scopeType: info.type, oblastId: sid, districtId: info.districtId, name: entry.regionEngName || entry.regionName, threat, level, type: a.type, since: isNaN(created) ? null : new Date(created).toISOString() };
+          if (!unitAlertMap[key] || (rec.since && (!unitAlertMap[key].since || rec.since < unitAlertMap[key].since))) unitAlertMap[key] = rec;
+        }
+        if (!NOMINAL.has(sid) && created < weekAgo) { longStanding++; continue; }
+        const st = byState[sid];
         if (!st.threats.includes(threat)) st.threats.push(threat);
         const prio = { missile: 3, artillery: 2, uav: 1, none: 0 };
         if (prio[threat] > prio[st.threat]) st.threat = threat;
@@ -212,6 +231,7 @@ export async function onRequestGet() {
       yellowCount: active.filter(r => r.level === 'yellow').length,
       nominal: regions.filter(r => r.nominal && r.level !== 'none').map(r => r.name),
       longStandingExcluded: longStanding,
+      unitAlerts: Object.values(unitAlertMap),
       regions
     }, { headers: { 'Cache-Control': 'public, max-age=15', 'Content-Type': 'application/json' } });
   } catch (e) {
