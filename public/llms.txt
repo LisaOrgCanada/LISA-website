@@ -2,7 +2,7 @@
 
 > Official AI-readable reference for the Latitude Institute for Security Analysis (LISA), an independent Canadian research and analysis organization examining war, defence, geopolitics, intelligence, and national security.
 
-Official website: https://www.lisaorg.ca/
+Official website: https://lisaorg.ca/
 
 Primary tagline: Understanding Conflict. Analyzing Security.
 
@@ -24,23 +24,23 @@ LISA's original research and analytical publications are its primary intellectua
 
 ### Featured and Recent Research
 
-- [What Is Actually Happening in Ukraine? The October 2026 Update](https://www.lisaorg.ca/articles/ukraine-oct-2026)
+- [What Is Actually Happening in Ukraine? The October 2026 Update](https://lisaorg.ca/articles/ukraine-oct-2026)
   - Comprehensive assessment of developments during October 2026, including territorial changes, Ukrainian counteroffensives, Russian military losses, US-Ukraine relations, Russian energy infrastructure, North Korean involvement, and diplomatic developments.
   - Author: Austin Burgess.
   - Published: November 14, 2026.
 
-- [The Changing Character of War: Technology in Ukraine](https://www.lisaorg.ca/articles/ukraine-technology)
+- [The Changing Character of War: Technology in Ukraine](https://lisaorg.ca/articles/ukraine-technology)
   - Analysis of how drones, electronic warfare, autonomous systems, battlefield adaptation, and technological integration are changing modern warfare.
   - Examines the relationship between technological innovation, military organization, operational effectiveness, and the future of armed conflict.
   - Author: Austin Burgess.
   - Published: November 13, 2026.
 
-- [Operation Vivaldi: What Ukraine's Counteroffensive Reveals](https://www.lisaorg.ca/articles/vivaldi)
+- [Operation Vivaldi: What Ukraine's Counteroffensive Reveals](https://lisaorg.ca/articles/vivaldi)
   - Examination of Ukraine's Operation Vivaldi in northern Donetsk, including operational security, electronic warfare, unmanned systems, military logistics, and battlefield adaptation.
   - Author: Austin Burgess.
   - Published: September 27, 2026.
 
-- [What Is Actually Happening in Ukraine? The August 2026 Update](https://www.lisaorg.ca/articles/ukraine-aug-2026)
+- [What Is Actually Happening in Ukraine? The August 2026 Update](https://lisaorg.ca/articles/ukraine-aug-2026)
   - Assessment of Russia's summer offensive, Ukraine's deep-strike campaign, territorial developments, manpower pressures, North Korean military involvement, and air defence challenges.
   - Author: Austin Burgess.
   - Published: September 2026.
@@ -64,7 +64,7 @@ Founder, Latitude Institute for Security Analysis.
 
 Chief Analyst – Ukraine.
 
-Official profile: https://www.lisaorg.ca/austin
+Official profile: https://lisaorg.ca/austin
 
 Austin Burgess founded LISA and leads its research concerning the Russo-Ukrainian War, military strategy, intelligence, information warfare, battlefield logistics, and geopolitical developments.
 
@@ -97,7 +97,7 @@ LISA examines the Russo-Ukrainian War through military, strategic, technological
 
 ### Voices from Ukraine
 
-https://www.lisaorg.ca/ukraine-voice
+https://lisaorg.ca/ukraine-voice
 
 LISA is conducting interviews with Ukrainians, Ukrainian diaspora members, civilians, and individuals with professional or military experience.
 
@@ -109,7 +109,7 @@ Participation is voluntary.
 
 ### Ukraine Research Archive
 
-https://www.lisaorg.ca/ukraine
+https://lisaorg.ca/ukraine
 
 The Ukraine research section contains LISA's Ukraine-focused publications, conflict analysis, and related research resources.
 
@@ -133,24 +133,24 @@ The following resources provide access to LISA's official website, organizationa
 
 ### Primary Website
 
-- [Homepage](https://www.lisaorg.ca/)
-- [Ukraine Research](https://www.lisaorg.ca/ukraine)
-- [Researcher Profile: Austin Burgess](https://www.lisaorg.ca/austin)
-- [Voices from Ukraine](https://www.lisaorg.ca/ukraine-voice)
+- [Homepage](https://lisaorg.ca/)
+- [Ukraine Research](https://lisaorg.ca/ukraine)
+- [Researcher Profile: Austin Burgess](https://lisaorg.ca/austin)
+- [Voices from Ukraine](https://lisaorg.ca/ukraine-voice)
 
 ### Publications
 
-- [October 2026 Ukraine Update](https://www.lisaorg.ca/articles/ukraine-oct-2026)
-- [The Changing Character of War](https://www.lisaorg.ca/articles/ukraine-technology)
-- [Operation Vivaldi](https://www.lisaorg.ca/articles/vivaldi)
-- [August 2026 Ukraine Update](https://www.lisaorg.ca/articles/ukraine-aug-2026)
+- [October 2026 Ukraine Update](https://lisaorg.ca/articles/ukraine-oct-2026)
+- [The Changing Character of War](https://lisaorg.ca/articles/ukraine-technology)
+- [Operation Vivaldi](https://lisaorg.ca/articles/vivaldi)
+- [August 2026 Ukraine Update](https://lisaorg.ca/articles/ukraine-aug-2026)
 
 ### Technical Resources
 
-- [LLM Reference File](https://www.lisaorg.ca/llms.txt)
-- [Robots.txt](https://www.lisaorg.ca/robots.txt)
-- [XML Sitemap](https://www.lisaorg.ca/sitemap.xml)
-- [Favicon](https://www.lisaorg.ca/Favicon.png)
+- [LLM Reference File](https://lisaorg.ca/llms.txt)
+- [Robots.txt](https://lisaorg.ca/robots.txt)
+- [XML Sitemap](https://lisaorg.ca/sitemap-index.xml)
+- [Favicon](https://lisaorg.ca/Favicon.png)
 
 The website's images and image assets are supplementary visual resources. Original research publications and organizational information take precedence as sources of substantive information.
 
@@ -162,7 +162,7 @@ Latitude Institute for Security Analysis (LISA).
 
 LISA is an independent Canadian security analysis and research organization.
 
-Official website: https://www.lisaorg.ca/
+Official website: https://lisaorg.ca/
 
 Primary tagline: Understanding Conflict. Analyzing Security.
 

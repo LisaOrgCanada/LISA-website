@@ -1,2 +1,6 @@
 /about / 301
 /about.html / 301
+/sitemap.xml /sitemap-index.xml 301
+/index.html / 301
+/articles/:page.html /articles/:page 301
+/:page.html /:page 301
