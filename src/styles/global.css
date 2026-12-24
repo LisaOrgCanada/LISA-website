@@ -89,5 +89,5 @@ html[data-theme="light"] .form-status.error { color: var(--negative); }
 #theme-toggle {
     background: none; border: 1px solid var(--border-bright, rgba(127,127,127,.4));
     color: inherit; font: inherit; font-size: 12px; letter-spacing: .08em;
-    padding: 6px 10px; border-radius: 6px; cursor: pointer; margin-left: 14px;
+    padding: 6px 10px; border-radius: 6px; cursor: pointer; margin: 12px 0 0;
 }
