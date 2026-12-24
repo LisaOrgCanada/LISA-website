@@ -51,14 +51,18 @@ against primary sources, and written to be checked.
 <a href="#projects" class="button button-secondary">Browse Research</a>
 </div>
 
-<div class="log-strip">
+<div class="log-strip proof-strip">
+<div class="proof-row">
 <span class="ls-label">UKRAINE WAR OSINT LOG</span>
 <span><b id="osintCount">1629</b> events tracked</span>
 <span class="ls-dot">·</span>
 <span>updated twice daily</span>
 <span class="ls-dot">·</span>
 <span>last update <span id="osintUpdated">Dec 23, 2026 evening</span></span>
-<a href="/osint-log">View the log →</a>
+<a href="/osint-log">View the Log →</a>
+<a href="/osint-log.csv" download>Download the Data (CC BY 4.0) →</a>
+</div>
+<p class="proof-note">LISA is a small independent research initiative, not a large think tank. Self-funded, with no government, party, military, or intelligence funding. <a href="/methodology#funding-and-independence">Funding and Independence</a> · <a href="/methodology#corrections">Corrections</a></p>
 </div>
 
 </div>
@@ -133,7 +137,8 @@ against primary sources, and written to be checked.
 <p class="section-description">
 Selected projects examining the strategic,
 technological and geopolitical dimensions
-of modern security.
+of modern security. Editor's Picks are ranked
+by significance, not by date.
 </p>
 </div>
 
@@ -1995,7 +2000,13 @@ footer { padding: 45px 0; }
 .log-strip .ls-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--muted)}
 .log-strip b{color:var(--text);font-weight:600}
 .log-strip .ls-dot{color:var(--border-bright)}
-.log-strip a{color:var(--accent);font-weight:600;margin-left:auto}
+.log-strip a{color:var(--accent);font-weight:600}
+.proof-strip{flex-direction:column;align-items:flex-start;gap:10px}
+.proof-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:100%}
+.proof-row a:first-of-type{margin-left:auto}
+.proof-note{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.proof-note a{font-weight:600}
+@media(max-width:900px){.proof-row a:first-of-type{margin-left:0}}
 
 /* Research & commentary split */
 .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
