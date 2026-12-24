@@ -10,6 +10,21 @@ const { title, description } = Astro.props;
 const cleanPath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
 const pageUrl = new URL(cleanPath, 'https://lisaorg.ca').href;
 const isArticle = Astro.url.pathname.startsWith('/articles/');
+// Publication dates as shown in each article byline; dated Daily Briefs
+// (ukraine-<mon>-<day>-<year>) derive theirs from the slug so new briefs
+// get a schema date without another edit here.
+const articleDates: Record<string, string> = {
+  '/articles/proxy-break': '2026-12-05',
+  '/articles/ukraine-aug-2026': '2026-09-04',
+  '/articles/ukraine-nov-2026': '2026-12-04',
+  '/articles/ukraine-oct-2026': '2026-11-14',
+  '/articles/ukraine-technology': '2026-11-13',
+  '/articles/vivaldi': '2026-09-27',
+};
+const monthNumbers: Record<string, string> = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
+const datedSlug = cleanPath.match(/^\/articles\/ukraine-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)-(\d{1,2})-(\d{4})\/?$/);
+const articleDate = articleDates[cleanPath.replace(/\/$/, '')]
+  ?? (datedSlug ? `${datedSlug[3]}-${monthNumbers[datedSlug[1]]}-${datedSlug[2].padStart(2, '0')}` : undefined);
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -24,7 +39,10 @@ const articleSchema = isArticle ? {
   headline: title.replace(/ \| LISA$/, ''),
   description,
   url: pageUrl,
-  author: { '@type': 'Person', name: 'Austin Burgess', url: 'https://lisaorg.ca/austin' },
+  ...(articleDate ? { datePublished: articleDate } : {}),
+  author: (articleDate && articleDate >= '2026-12-19')
+    ? { '@type': 'Organization', name: 'Latitude Institute for Security Analysis', url: 'https://lisaorg.ca/' }
+    : { '@type': 'Person', name: 'Austin Burgess', url: 'https://lisaorg.ca/austin' },
   publisher: { '@type': 'Organization', name: 'Latitude Institute for Security Analysis', logo: { '@type': 'ImageObject', url: 'https://lisaorg.ca/Favicon.png' } },
 } : null;
 const datasetSchema = Astro.url.pathname.startsWith('/osint-log') ? {
@@ -52,11 +70,14 @@ const datasetSchema = Astro.url.pathname.startsWith('/osint-log') ? {
 <meta property="og:title" content={title}>
 {description && <meta property="og:description" content={description}>}
 <meta property="og:url" content={pageUrl}>
-<meta property="og:image" content="https://lisaorg.ca/Favicon.png">
-<meta name="twitter:card" content="summary">
+{isArticle && articleDate && <meta property="article:published_time" content={articleDate}>}
+<meta property="og:image" content="https://lisaorg.ca/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content={title}>
 {description && <meta name="twitter:description" content={description}>}
-<meta name="twitter:image" content="https://lisaorg.ca/Favicon.png">
+<meta name="twitter:image" content="https://lisaorg.ca/share-card.png">
 <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
 {datasetSchema && <script type="application/ld+json" set:html={JSON.stringify(datasetSchema)} />}
