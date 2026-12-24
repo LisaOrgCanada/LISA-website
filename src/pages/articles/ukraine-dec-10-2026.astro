@@ -1,4 +1,6 @@
 ---
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = "Ukraine War: December 10, 2026 Update | LISA";
@@ -18,23 +20,7 @@ const description = "LISA's December 10, 2026 Ukraine war update: Putin makes Do
 
 <!-- HEADER -->
 
-<header class="site-header">
-    <div class="nav">
-
-        <a href="https://lisaorg.ca/" class="logo">
-            <div class="logo-mark">L</div>
-            <div>
-                <div class="logo-text">LISA</div>
-                <div class="logo-sub">LATITUDE INSTITUTE FOR SECURITY ANALYSIS</div>
-            </div>
-        </a>
-
-        <a href="https://lisaorg.ca/" class="back-link">
-            ← BACK TO LISA
-        </a>
-
-    </div>
-</header>
+<SiteHeader />
 
 <!-- ARTICLE -->
 
@@ -364,21 +350,7 @@ const description = "LISA's December 10, 2026 Ukraine war update: Putin makes Do
 
 <!-- SITE FOOTER -->
 
-<footer class="site-footer">
-
-    <div class="site-footer-inner">
-
-        <span>
-            <strong>LISA</strong> — Latitude Institute for Security Analysis
-        </span>
-
-        <span>
-            INDEPENDENT · EVIDENCE-BASED · CANADIAN · <a href="/privacy">Privacy</a> · <a href="/car-for-ukraine">Car for Ukraine</a>
-        </span>
-
-    </div>
-
-</footer>
+<SiteFooter />
 
 <!-- JAVASCRIPT -->
 

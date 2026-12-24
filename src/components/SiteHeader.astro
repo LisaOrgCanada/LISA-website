@@ -1,0 +1,351 @@
+---
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isHome = path === '/';
+const home = isHome ? '#top' : '/';
+const mission = isHome ? '#mission' : '/#mission';
+const projects = isHome ? '#projects' : '/#projects';
+const methodology = isHome ? '#methodology' : '/methodology';
+const researchers = isHome ? '#researchers' : '/#researchers';
+const contact = isHome ? '#contact' : '/#contact';
+// Homepage, /ukraine and /austin already reserve space for the fixed header
+// in their hero padding; every other page gets a spacer so content is not
+// hidden underneath it.
+const needsSpacer = !isHome && path !== '/ukraine' && path !== '/austin';
+---
+<header class="lisa-site-header">
+  <div class="lisa-header-container">
+    <nav class="lisa-nav" aria-label="Main navigation">
+      <a href={home} class="lisa-logo">
+        <div class="lisa-logo-mark">L</div>
+        <div>
+          <div class="lisa-logo-text">LISA</div>
+          <div class="lisa-logo-sub">LATITUDE INSTITUTE FOR SECURITY ANALYSIS</div>
+        </div>
+      </a>
+      <div class="lisa-nav-links">
+        <a href={mission}>Mission</a>
+        <div class="lisa-nav-dropdown">
+          <button class="lisa-nav-dropdown-toggle" type="button" aria-haspopup="true">
+            Research <span class="lisa-nav-dropdown-arrow">▾</span>
+          </button>
+          <div class="lisa-nav-dropdown-menu">
+            <a href="/ukraine">Ukraine</a>
+            <a href="/daily-briefs">Daily Briefs</a>
+            <a href="/publications">Publications</a>
+            <a href="/osint-log">OSINT Log</a>
+          </div>
+        </div>
+        <a href={projects}>Projects</a>
+        <a href={methodology}>Methodology</a>
+        <a href={researchers}>Researchers</a>
+        <a href={contact} class="lisa-nav-button">Contact</a>
+      </div>
+      <button class="lisa-mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </nav>
+    <div class="lisa-mobile-menu" id="mobileMenu">
+      <a href={mission}>Mission</a>
+      <button class="lisa-mobile-menu-toggle" id="mobileResearchToggle" type="button" aria-expanded="false">
+        <span>Research</span>
+        <span>▾</span>
+      </button>
+      <div class="lisa-mobile-research-menu" id="mobileResearchMenu">
+        <a href="/ukraine">Ukraine</a>
+        <a href="/daily-briefs">Daily Briefs</a>
+        <a href="/publications">Publications</a>
+        <a href="/osint-log">OSINT Log</a>
+      </div>
+      <a href={projects}>Projects</a>
+      <a href={methodology}>Methodology</a>
+      <a href={researchers}>Researchers</a>
+      <a href={contact}>Contact</a>
+    </div>
+  </div>
+</header>
+{needsSpacer && <div class="lisa-header-spacer" aria-hidden="true"></div>}
+<style is:global>
+  .lisa-site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 1000;
+    background: rgba(5,8,13,0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.3s ease;
+    font-family: "Inter", sans-serif;
+  }
+  .lisa-header-spacer { height: 76px; }
+  .lisa-header-container {
+    width: min(1200px, calc(100% - 48px));
+    margin: auto;
+  }
+  .lisa-nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lisa-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #e7edf5;
+    text-decoration: none;
+  }
+  .lisa-logo-mark {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #3c8cff;
+    display: grid;
+    place-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: #3c8cff;
+    position: relative;
+    flex: none;
+  }
+  .lisa-logo-mark::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(60,140,255,0.3);
+  }
+  .lisa-logo-text {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #e7edf5;
+    line-height: 1.2;
+  }
+  .lisa-logo-sub {
+    font-size: 8px;
+    color: #8793a4;
+    letter-spacing: 0.11em;
+    margin-top: -2px;
+    line-height: 1.4;
+  }
+  .lisa-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .lisa-nav-links a {
+    font-size: 13px;
+    color: #aeb8c7;
+    text-decoration: none;
+    transition: 0.25s ease;
+  }
+  .lisa-nav-links a:hover { color: white; }
+  .lisa-nav-button {
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 9px 16px;
+  }
+  .lisa-nav-button:hover {
+    border-color: #3c8cff !important;
+    background: rgba(60,140,255,0.12);
+  }
+  .lisa-nav-dropdown { position: relative; }
+  .lisa-nav-dropdown::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: -20px;
+    right: -20px;
+    height: 18px;
+  }
+  .lisa-nav-dropdown-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #aeb8c7;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.25s ease;
+  }
+  .lisa-nav-dropdown-toggle:hover { color: white; }
+  .lisa-nav-dropdown-arrow {
+    font-size: 9px;
+    transition: transform 0.2s ease;
+  }
+  .lisa-nav-dropdown:hover .lisa-nav-dropdown-arrow,
+  .lisa-nav-dropdown:focus-within .lisa-nav-dropdown-arrow { transform: rotate(180deg); }
+  .lisa-nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    width: 150px;
+    padding: 6px;
+    background: #0b1119;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+  .lisa-nav-dropdown:hover .lisa-nav-dropdown-menu,
+  .lisa-nav-dropdown:focus-within .lisa-nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .lisa-nav-dropdown-menu a {
+    display: block;
+    padding: 11px 13px;
+    color: #aeb8c7;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+  }
+  .lisa-nav-dropdown-menu a:hover {
+    color: white;
+    background: rgba(60,140,255,0.12);
+  }
+  .lisa-mobile-menu-button {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: transparent;
+    color: #aeb8c7;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: 0.25s ease;
+  }
+  .lisa-mobile-menu-button:hover {
+    border-color: #3c8cff;
+    color: white;
+    background: rgba(60,140,255,0.12);
+  }
+  .lisa-mobile-menu {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: rgba(5,8,13,0.97);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 20px 18px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .lisa-mobile-menu.open { display: block; }
+  .lisa-mobile-menu > a, .lisa-mobile-menu-toggle {
+    display: flex;
+    width: 100%;
+    padding: 14px 8px;
+    color: #aeb8c7;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    font-family: "Inter", sans-serif;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .lisa-mobile-menu > a:hover, .lisa-mobile-menu-toggle:hover { color: white; }
+  .lisa-mobile-menu-toggle {
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lisa-mobile-research-menu {
+    display: none;
+    padding: 0 0 5px 15px;
+  }
+  .lisa-mobile-research-menu.open { display: block; }
+  .lisa-mobile-research-menu a {
+    display: block;
+    padding: 11px 8px;
+    color: #8793a4;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .lisa-mobile-research-menu a:hover { color: white; }
+  html[data-theme="light"] .lisa-site-header {
+    background: rgba(247,249,252,0.94) !important;
+    border-bottom-color: rgba(20,32,46,0.08);
+  }
+  html[data-theme="light"] .lisa-logo,
+  html[data-theme="light"] .lisa-logo-text { color: #14202e; }
+  html[data-theme="light"] .lisa-logo-mark { color: #14202e; border-color: rgba(20,32,46,0.22); }
+  html[data-theme="light"] .lisa-logo-sub { color: #5a6b7d; }
+  html[data-theme="light"] .lisa-nav-links a,
+  html[data-theme="light"] .lisa-nav-dropdown-toggle,
+  html[data-theme="light"] .lisa-mobile-menu-button { color: #3d4f63; }
+  html[data-theme="light"] .lisa-nav-links a:hover,
+  html[data-theme="light"] .lisa-nav-dropdown-toggle:hover,
+  html[data-theme="light"] .lisa-mobile-menu-button:hover { color: #14202e; }
+  html[data-theme="light"] .lisa-nav-button,
+  html[data-theme="light"] .lisa-mobile-menu-button { border-color: rgba(20,32,46,0.22); }
+  html[data-theme="light"] .lisa-nav-dropdown-menu {
+    background: #ffffff;
+    border-color: rgba(20,32,46,0.22);
+  }
+  html[data-theme="light"] .lisa-nav-dropdown-menu a { color: #3d4f63; }
+  html[data-theme="light"] .lisa-nav-dropdown-menu a:hover { color: #14202e; }
+  html[data-theme="light"] .lisa-mobile-menu {
+    background: rgba(247,249,252,0.98);
+    border-bottom-color: rgba(20,32,46,0.12);
+  }
+  html[data-theme="light"] .lisa-mobile-menu > a,
+  html[data-theme="light"] .lisa-mobile-menu-toggle { color: #3d4f63; border-bottom-color: rgba(20,32,46,0.08); }
+  html[data-theme="light"] .lisa-mobile-menu > a:hover,
+  html[data-theme="light"] .lisa-mobile-menu-toggle:hover { color: #14202e; }
+  html[data-theme="light"] .lisa-mobile-research-menu a { color: #5a6b7d; }
+  html[data-theme="light"] .lisa-mobile-research-menu a:hover { color: #14202e; }
+  @media (max-width: 850px) {
+    .lisa-header-container { width: min(100% - 30px, 1200px); }
+    .lisa-nav-links { display: none; }
+    .lisa-mobile-menu-button { display: flex; }
+  }
+</style>
+<script is:inline>
+(function(){
+  var button=document.getElementById('mobileMenuButton');
+  var menu=document.getElementById('mobileMenu');
+  var researchToggle=document.getElementById('mobileResearchToggle');
+  var researchMenu=document.getElementById('mobileResearchMenu');
+  if(!button||!menu)return;
+  function closeMenu(){
+    menu.classList.remove('open');
+    if(researchMenu)researchMenu.classList.remove('open');
+    button.setAttribute('aria-expanded','false');
+    if(researchToggle)researchToggle.setAttribute('aria-expanded','false');
+    button.textContent='☰';
+  }
+  button.addEventListener('click',function(){
+    var isOpen=menu.classList.toggle('open');
+    button.setAttribute('aria-expanded',String(isOpen));
+    button.textContent=isOpen?'✕':'☰';
+  });
+  if(researchToggle&&researchMenu){
+    researchToggle.addEventListener('click',function(){
+      var isOpen=researchMenu.classList.toggle('open');
+      researchToggle.setAttribute('aria-expanded',String(isOpen));
+    });
+  }
+  menu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click',closeMenu);
+  });
+  var header=document.querySelector('.lisa-site-header');
+  window.addEventListener('scroll',function(){
+    if(!header||document.documentElement.dataset.theme==='light')return;
+    header.style.background=window.scrollY>40?'rgba(5,8,13,0.92)':'rgba(5,8,13,0.72)';
+  },{passive:true});
+})();
+</script>

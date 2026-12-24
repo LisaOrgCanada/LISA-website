@@ -1,0 +1,148 @@
+---
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isHome = path === '/';
+const home = isHome ? '#top' : '/';
+const mission = isHome ? '#mission' : '/#mission';
+const research = isHome ? '#research' : '/#research';
+const projects = isHome ? '#projects' : '/#projects';
+const methodology = isHome ? '#methodology' : '/methodology';
+const researchers = isHome ? '#researchers' : '/#researchers';
+---
+<footer class="lisa-site-footer">
+  <div class="lisa-footer-container">
+    <div class="lisa-footer-grid">
+      <div>
+        <a href={home} class="lisa-footer-logo">LISA</a>
+        <p class="lisa-footer-description">
+          Latitude Institute for Security Analysis.
+          Independent Canadian research and analysis
+          on conflict, defence, geopolitics and
+          national security.
+        </p>
+      </div>
+      <div class="lisa-footer-links">
+        <a href={mission}>Mission</a>
+        <a href={research}>Research</a>
+        <a href={projects}>Projects</a>
+        <a href={methodology}>Methodology</a>
+        <a href={researchers}>Researchers</a>
+        <span class="lisa-footer-link-group"><a href="/privacy">Privacy</a> · <a href="/car-for-ukraine">Car for Ukraine</a> · <button class="lisa-theme-toggle" id="theme-toggle" type="button">Light mode</button></span>
+      </div>
+    </div>
+    <div class="lisa-footer-bottom">
+      <span>© 2026 LISA</span>
+      <div class="lisa-footer-links">
+        <a href={home}>LISA</a>
+        <a href={home}>ANALYTICAL NOTE</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<style is:global>
+  .lisa-site-footer {
+    padding: 45px 0;
+    font-family: "Inter", sans-serif;
+    background: transparent;
+  }
+  .lisa-footer-container {
+    width: min(1200px, calc(100% - 48px));
+    margin: auto;
+  }
+  .lisa-footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: flex-start;
+  }
+  .lisa-footer-logo {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #e7edf5;
+    text-decoration: none;
+  }
+  .lisa-footer-description {
+    color: #8793a4;
+    max-width: 400px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .lisa-footer-links {
+    display: flex;
+    gap: 25px;
+    font-size: 12px;
+    color: #8793a4;
+    align-items: baseline;
+  }
+  .lisa-footer-links a,
+  .lisa-theme-toggle {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    transition: 0.25s ease;
+  }
+  .lisa-footer-links a:hover,
+  .lisa-theme-toggle:hover { color: white; }
+  .lisa-theme-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .lisa-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 35px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #4d5867;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+  }
+  .lisa-footer-bottom .lisa-footer-links {
+    font-size: 9px;
+    color: #4d5867;
+  }
+  html[data-theme="light"] .lisa-site-footer { background: #eef2f7 !important; }
+  html[data-theme="light"] .lisa-footer-logo { color: #14202e; }
+  html[data-theme="light"] .lisa-footer-description,
+  html[data-theme="light"] .lisa-footer-links { color: #3d4f63; }
+  html[data-theme="light"] .lisa-footer-links a:hover,
+  html[data-theme="light"] .lisa-theme-toggle:hover { color: #14202e; }
+  html[data-theme="light"] .lisa-footer-bottom {
+    border-top-color: rgba(20,32,46,0.12);
+    color: #5a6b7d;
+  }
+  html[data-theme="light"] .lisa-footer-bottom .lisa-footer-links { color: #5a6b7d; }
+  @media (max-width: 850px) {
+    .lisa-footer-container { width: min(100% - 30px, 1200px); }
+    .lisa-footer-grid, .lisa-footer-bottom { flex-direction: column; }
+    .lisa-footer-bottom { gap: 14px; }
+  }
+  @media (max-width: 600px) {
+    .lisa-footer-links {
+      flex-wrap: wrap;
+      gap: 15px 22px;
+    }
+  }
+</style>
+<script is:inline>
+(function(){
+  var button=document.getElementById('theme-toggle');
+  if(!button)return;
+  function label(){
+    button.textContent=document.documentElement.dataset.theme==='light'?'Dark mode':'Light mode';
+  }
+  label();
+  button.addEventListener('click',function(){
+    var theme=document.documentElement.dataset.theme==='light'?'dark':'light';
+    document.documentElement.dataset.theme=theme;
+    try{localStorage.setItem('lisa-theme',theme);}catch(e){}
+    var header=document.querySelector('.lisa-site-header');
+    if(header)header.style.background='';
+    label();
+  });
+})();
+</script>

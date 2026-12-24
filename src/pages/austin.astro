@@ -1,4 +1,6 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = "Austin Burgess | LISA";
@@ -17,35 +19,7 @@ const description = "Austin Burgess is the Founder of the Latitude Institute for
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </Fragment>
   <!-- HEADER -->
-  <header class="site-header">
-    <div class="container nav">
-
-      <a href="https://lisaorg.ca/" class="logo" aria-label="LISA homepage">
-
-        <div class="logo-mark">
-          L
-        </div>
-
-        <div>
-          <div class="logo-text">
-            LISA
-          </div>
-
-          <div class="logo-sub">
-            LATITUDE INSTITUTE FOR SECURITY ANALYSIS
-          </div>
-        </div>
-
-      </a>
-
-      <a
-        href="https://lisaorg.ca/"
-        class="back-link">
-        ← BACK TO LISA
-      </a>
-
-    </div>
-  </header>
+  <SiteHeader />
 
 
   <main>
@@ -506,36 +480,7 @@ const description = "Austin Burgess is the Founder of the Latitude Institute for
 
 
   <!-- FOOTER -->
-  <footer>
-    <div class="container">
-
-      <div class="footer-top">
-
-        <div>
-          <div class="footer-brand">LISA</div>
-          <p class="footer-description">
-            Latitude Institute for Security Analysis. Independent research and analysis on conflict, defence, geopolitics and national security.
-          </p>
-        </div>
-
-        <nav class="footer-links">
-          <a href="/">Home</a>
-          <a href="/ukraine">Research</a>
-          <a href="/#projects">Projects</a>
-          <a href="/#researchers">Researchers</a>
-          <a href="/#contact">Contact</a>
-          <a href="/privacy">Privacy</a> · <a href="/car-for-ukraine">Car for Ukraine</a>
-        </nav>
-
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 LATITUDE INSTITUTE FOR SECURITY ANALYSIS</span>
-        <span class="footer-motto">SECURITY DESERVES SERIOUS ANALYSIS.</span>
-      </div>
-
-    </div>
-  </footer>
+  <SiteFooter />
 
 
   <script is:inline>

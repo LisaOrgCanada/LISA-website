@@ -1,4 +1,6 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = "Ukraine War Research & OSINT | Latitude Institute for Security Analysis (LISA)";
@@ -19,65 +21,7 @@ const description = "LISA is an independent Canadian security analysis organizat
 
 <!-- NAVIGATION -->
 
-<header>
-<div class="container">
-<nav>
-
-<a href="#top" class="logo">
-<div class="logo-mark">L</div>
-<div>
-<div class="logo-text">LISA</div>
-<div class="logo-sub">LATITUDE INSTITUTE FOR SECURITY ANALYSIS</div>
-</div>
-</a>
-
-<div class="nav-links">
-<a href="#mission">Mission</a>
-
-<div class="nav-dropdown">
-<button class="nav-dropdown-toggle">
-Research <span class="nav-dropdown-arrow">▾</span>
-</button>
-<div class="nav-dropdown-menu">
-<a href="/ukraine">Ukraine</a>
-<a href="/daily-briefs">Daily Briefs</a>
-<a href="/publications">Publications</a>
-<a href="/osint-log">OSINT Log</a>
-</div>
-</div>
-
-<a href="#projects">Projects</a>
-<a href="#methodology">Methodology</a>
-<a href="#researchers">Researchers</a>
-<a href="#contact" class="nav-button">Contact</a>
-</div>
-
-<button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-<a href="#mission">Mission</a>
-
-<button class="mobile-menu-toggle" id="mobileResearchToggle" aria-expanded="false">
-<span>Research</span>
-<span>▾</span>
-</button>
-
-<div class="mobile-research-menu" id="mobileResearchMenu">
-<a href="/ukraine">Ukraine</a>
-<a href="/daily-briefs">Daily Briefs</a>
-<a href="/publications">Publications</a>
-<a href="/osint-log">OSINT Log</a>
-</div>
-
-<a href="#projects">Projects</a>
-<a href="#methodology">Methodology</a>
-<a href="#researchers">Researchers</a>
-<a href="#contact">Contact</a>
-</div>
-</div>
-</header>
+<SiteHeader />
 
 <main>
 
@@ -178,6 +122,7 @@ against primary sources, and written to be checked.
 </section>
 
 <!-- FEATURED PROJECTS -->
+<div id="research"></div>
 
 <section class="section projects" id="projects">
 <div class="container">
@@ -646,45 +591,7 @@ Contact LISA
 
 <!-- FOOTER -->
 
-<footer>
-<div class="container">
-
-<div class="footer-grid">
-
-<div>
-<a href="#top" class="logo-text">LISA</a>
-
-<p class="footer-description">
-Latitude Institute for Security Analysis.
-Independent Canadian research and analysis
-on conflict, defence, geopolitics and
-national security.
-</p>
-</div>
-
-<div class="footer-links">
-<a href="#mission">Mission</a>
-<a href="#research">Research</a>
-<a href="#projects">Projects</a>
-<a href="#methodology">Methodology</a>
-<a href="#researchers">Researchers</a>
-<a href="/privacy">Privacy</a> · <a href="/car-for-ukraine">Car for Ukraine</a>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-
-<span>© 2026 LISA</span>
-
-<div class="footer-links">
-<a href="#top">LISA</a>
-<a href="#top">ANALYTICAL NOTE</a>
-</div>
-
-</div>
-</div>
-</footer>
+<SiteFooter />
 
 <!-- JAVASCRIPT -->
 
@@ -759,72 +666,6 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
         });
 
     });
-});
-
-/* MOBILE MENU */
-
-const mobileMenuButton = document.getElementById("mobileMenuButton");
-const mobileMenu = document.getElementById("mobileMenu");
-const mobileResearchToggle = document.getElementById("mobileResearchToggle");
-const mobileResearchMenu = document.getElementById("mobileResearchMenu");
-
-mobileMenuButton.addEventListener("click", function() {
-
-    const isOpen = mobileMenu.classList.toggle("open");
-
-    mobileMenuButton.setAttribute("aria-expanded", isOpen);
-    mobileMenuButton.textContent = isOpen ? "✕" : "☰";
-
-});
-
-mobileResearchToggle.addEventListener("click", function() {
-
-    const isOpen = mobileResearchMenu.classList.toggle("open");
-
-    mobileResearchToggle.setAttribute("aria-expanded", isOpen);
-
-});
-
-mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
-
-    link.addEventListener("click", function() {
-
-        mobileMenu.classList.remove("open");
-
-        mobileMenuButton.setAttribute("aria-expanded", "false");
-        mobileMenuButton.textContent = "☰";
-
-    });
-
-});
-
-mobileResearchMenu.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", function() {
-
-        mobileMenu.classList.remove("open");
-        mobileResearchMenu.classList.remove("open");
-
-        mobileMenuButton.setAttribute("aria-expanded", "false");
-        mobileResearchToggle.setAttribute("aria-expanded", "false");
-        mobileMenuButton.textContent = "☰";
-
-    });
-
-});
-
-/* NAVIGATION BACKGROUND */
-
-const header = document.querySelector("header");
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 40) {
-        header.style.background = "rgba(5,8,13,0.92)";
-    } else {
-        header.style.background = "rgba(5,8,13,0.72)";
-    }
-
 });
 
 </script>

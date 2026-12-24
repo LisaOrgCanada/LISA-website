@@ -1,4 +1,6 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import data from '../data/members.json';
 import oblastMap from '../data/ukraine-oblast-paths.json';
@@ -65,26 +67,7 @@ const numWord = (n) => words[n] ?? String(n);
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </Fragment>
 
-<header>
-<div class="container">
-<nav>
-<a href="/" class="logo">
-<div class="logo-mark">L</div>
-<div>
-<div class="logo-text">LISA</div>
-<div class="logo-sub">LATITUDE INSTITUTE FOR SECURITY ANALYSIS</div>
-</div>
-</a>
-<div class="nav-links">
-<a href="/publications">Publications</a>
-<a href="/daily-briefs">Daily Briefs</a>
-<a href="/osint-log">OSINT Log</a>
-<a href="/methodology">Methodology</a>
-<a href="#account" class="nav-button">Account</a>
-</div>
-</nav>
-</div>
-</header>
+<SiteHeader />
 
 <main>
 <section class="member-head">
@@ -650,14 +633,7 @@ and the LISA name and branding are not part of the CC BY licence.</p>
 </section>
 </main>
 
-<footer>
-<div class="container">
-<div class="foot">
-<span><b>LISA</b> · Latitude Institute for Security Analysis</span>
-<span class="mono">INDEPENDENT · EVIDENCE-BASED · CANADIAN · <a href="/privacy">Privacy</a></span>
-</div>
-</div>
-</footer>
+<SiteFooter />
 
 </BaseLayout>
 

@@ -1,4 +1,6 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = "Ukraine Analysis — LISA";
@@ -27,55 +29,7 @@ rel="stylesheet">
      NAVIGATION
 ========================================================= -->
 
-<header>
-
-<div class="container">
-
-<nav>
-
-<a href="https://lisaorg.ca/" class="logo" aria-label="LISA Homepage">
-
-<div class="logo-mark">
-L
-</div>
-
-<div>
-
-<div class="logo-text">
-LISA
-</div>
-
-<div class="logo-sub">
-LATITUDE INSTITUTE FOR SECURITY ANALYSIS
-</div>
-
-</div>
-
-</a>
-
-<div class="nav-links">
-
-<a href="https://lisaorg.ca/#mission">Mission</a>
-
-<a href="https://lisaorg.ca/#research">Research</a>
-
-<a href="https://lisaorg.ca/#projects">Projects</a>
-
-<a href="https://lisaorg.ca/#methodology">Methodology</a>
-
-<a href="https://lisaorg.ca/#researchers">Researchers</a>
-
-<a href="https://lisaorg.ca/#contact" class="nav-button">
-Contact
-</a>
-
-</div>
-
-</nav>
-
-</div>
-
-</header>
+<SiteHeader />
 
 <!-- =========================================================
      MAIN
@@ -1092,65 +1046,7 @@ Contact LISA
      FOOTER
 ========================================================= -->
 
-<footer>
-
-<div class="container">
-
-<div class="footer-grid">
-
-<div>
-
-<a href="https://lisaorg.ca/" class="logo-text">
-LISA
-</a>
-
-<p class="footer-description">
-
-Latitude Institute for Security Analysis.
-Independent Canadian research and analysis
-on conflict, defence, geopolitics and
-national security.
-
-</p>
-
-</div>
-
-<div class="footer-links">
-
-<a href="https://lisaorg.ca/#mission">Mission</a>
-<a href="https://lisaorg.ca/#research">Research</a>
-<a href="https://lisaorg.ca/#projects">Projects</a>
-<a href="https://lisaorg.ca/#methodology">Methodology</a>
-<a href="https://lisaorg.ca/#researchers">Researchers</a>
-<a href="/privacy">Privacy</a> · <a href="/car-for-ukraine">Car for Ukraine</a>
-
-</div>
-
-</div>
-
-<div class="footer-bottom">
-
-<span>
-© 2026 LISA
-</span>
-
-<div class="footer-links">
-
-<a href="https://lisaorg.ca/">
-LISA
-</a>
-
-<a href="https://lisaorg.ca/">
-HOMEPAGE
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</footer>
+<SiteFooter />
 
 <!-- =========================================================
      JAVASCRIPT

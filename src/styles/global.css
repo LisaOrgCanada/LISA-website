@@ -86,8 +86,3 @@ html[data-theme="light"] .support-name:hover { background: var(--accent-soft); }
 html[data-theme="light"] select option { background: #ffffff; color: #14202e; }
 html[data-theme="light"] .form-status.success { color: var(--positive); }
 html[data-theme="light"] .form-status.error { color: var(--negative); }
-#theme-toggle {
-    background: none; border: 1px solid var(--border-bright, rgba(127,127,127,.4));
-    color: inherit; font: inherit; font-size: 12px; letter-spacing: .08em;
-    padding: 6px 10px; border-radius: 6px; cursor: pointer; margin: 12px 0 0;
-}

@@ -1,4 +1,6 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = "Your Voice Matters — LISA";
@@ -16,30 +18,7 @@ const description = "LISA invites members of the Ukrainian diaspora to share the
 </Fragment>
 <!-- HEADER -->
 
-<header>
-    <div class="container">
-
-        <nav>
-
-            <a href="/" class="logo">
-
-                <div class="logo-mark">L</div>
-
-                <div>
-                    <div class="logo-text">LISA</div>
-                    <div class="logo-sub">
-                        LATITUDE INSTITUTE FOR SECURITY ANALYSIS
-                    </div>
-                </div>
-
-            </a>
-
-            <a href="/" class="back-link">← BACK TO HOME</a>
-
-        </nav>
-
-    </div>
-</header>
+<SiteHeader />
 
 
 <!-- MAIN CONTENT -->
@@ -435,20 +414,7 @@ const description = "LISA invites members of the Ukrainian diaspora to share the
 
 <!-- FOOTER -->
 
-<footer>
-
-<div class="container footer-inner">
-
-    <p>
-        © 2026 LATITUDE INSTITUTE FOR SECURITY ANALYSIS
-    </p>
-
-    <a href="/">LISA — HOME</a>
-    <a href="/privacy">Privacy</a> · <a href="/car-for-ukraine">Car for Ukraine</a>
-
-</div>
-
-</footer>
+<SiteFooter />
 
 <script is:inline>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbze6IBmKw7MFj6Ah0pFZjfK2mrbCcp5gqRw34fNMt960vX2iJQCNC-q2BlTWVuyNHJPbQ/exec";
