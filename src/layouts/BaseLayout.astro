@@ -90,11 +90,12 @@ const datasetSchema = Astro.url.pathname.startsWith('/osint-log') ? {
 <slot />
 <script is:inline>
 (function(){
-  var nav=document.querySelector('header nav')||document.querySelector('header');
-  if(!nav)return;
+  var footers=document.querySelectorAll('footer.site-footer, footer');
+  var footer=footers[footers.length-1];
+  if(!footer)return;
   var b=document.createElement('button');b.id='theme-toggle';b.type='button';
   function label(){b.textContent=document.documentElement.dataset.theme==='light'?'DARK':'LIGHT';}
-  label();nav.appendChild(b);
+  label();footer.appendChild(b);
   b.addEventListener('click',function(){
     var t=document.documentElement.dataset.theme==='light'?'dark':'light';
     document.documentElement.dataset.theme=t;
