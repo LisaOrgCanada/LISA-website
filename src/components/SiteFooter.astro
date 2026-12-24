@@ -26,7 +26,9 @@ const researchers = isHome ? '#researchers' : '/#researchers';
         <a href={projects}>Projects</a>
         <a href={methodology}>Methodology</a>
         <a href={researchers}>Researchers</a>
-        <span class="lisa-footer-link-group"><a href="/privacy">Privacy</a> · <a href="/car-for-ukraine">Car for Ukraine</a> · <button class="lisa-theme-toggle" id="theme-toggle" type="button">Light mode</button></span>
+        <a href="/privacy">Privacy</a>
+        <a href="/car-for-ukraine">Car for Ukraine</a>
+        <button class="lisa-theme-toggle" id="theme-toggle" type="button">Light Mode</button>
       </div>
     </div>
     <div class="lisa-footer-bottom">
@@ -133,7 +135,7 @@ const researchers = isHome ? '#researchers' : '/#researchers';
   var button=document.getElementById('theme-toggle');
   if(!button)return;
   function label(){
-    button.textContent=document.documentElement.dataset.theme==='light'?'Dark mode':'Light mode';
+    button.textContent=document.documentElement.dataset.theme==='light'?'Dark Mode':'Light Mode';
   }
   label();
   button.addEventListener('click',function(){
