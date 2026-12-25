@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-12-24T13:48:20.625804+00:00",
+  "generated_at": "2026-12-25T02:08:27.518566+00:00",
   "source_master": "/home/hatch/workspace/goals/daily-ukraine-war-osint-monitoring/files/Ukraine_War_OSINT_Master_Log.xlsx",
   "sweep": {
-    "label": "December 24, 2026 morning",
-    "label_title": "December 24, 2026 Morning",
-    "last_updated_label": "December 24, 2026, morning sweep",
-    "new_count": 46,
-    "updated_count": 26,
-    "new_high_count": 16,
-    "coverage_gaps": "X and Reddit blocked, VK Facebook YouTube TikTok not directly checked, brigade95 empty, kpszsu Dec 24 mostly media-only, dva_majors ad only, BBC Russian Meduza Insider CIT not direct, previews to about 15:30 Kyiv",
+    "label": "December 24, 2026 evening",
+    "label_title": "December 24, 2026 Evening",
+    "last_updated_label": "December 24, 2026, evening sweep",
+    "new_count": 27,
+    "updated_count": 7,
+    "new_high_count": 21,
+    "coverage_gaps": "kpszsu stubs, several Telegram previews 429, X and Reddit not directly checked, Tier 4 selective only",
     "latest_pulled_date": "2026-12-24"
   },
   "workbook_version": "1.5",
-  "total_events": 1675,
+  "total_events": 1702,
   "grades": [
     {
       "grade": "Confirmed",
-      "count": 386,
-      "pct": 23.0
+      "count": 394,
+      "pct": 23.1
     },
     {
       "grade": "Single-source",
-      "count": 1166,
-      "pct": 69.6
+      "count": 1180,
+      "pct": 69.3
     },
     {
       "grade": "Contested",
-      "count": 55,
-      "pct": 3.3
+      "count": 59,
+      "pct": 3.5
     },
     {
       "grade": "Unverified",
-      "count": 68,
+      "count": 69,
       "pct": 4.1
     }
   ],
   "categories": [
     {
       "name": "Civilian Impact",
-      "count": 521
+      "count": 523
     },
     {
       "name": "Deep Strike & Strategic Infrastructure",
-      "count": 343
+      "count": 348
     },
     {
       "name": "Air & Missile Warfare",
-      "count": 293
+      "count": 296
     },
     {
       "name": "Frontline & Situation Reporting",
-      "count": 218
+      "count": 226
     },
     {
       "name": "Ground Operations",
@@ -58,7 +58,7 @@
     },
     {
       "name": "Special Operations & Sabotage",
-      "count": 84
+      "count": 88
     },
     {
       "name": "Naval & Maritime",
@@ -66,33 +66,33 @@
     },
     {
       "name": "Equipment & Platform Losses",
-      "count": 46
+      "count": 51
     }
   ],
   "top_subcategories": [
+    {
+      "name": "Aggregate / daily summary",
+      "count": 220
+    },
     {
       "name": "Attack on civilians / civilian site",
       "count": 213
     },
     {
-      "name": "Aggregate / daily summary",
-      "count": 212
-    },
-    {
       "name": "Strike on residential area",
-      "count": 194
+      "count": 195
     },
     {
       "name": "Energy infrastructure",
-      "count": 124
+      "count": 126
     },
     {
       "name": "Drone / air strike",
-      "count": 112
+      "count": 114
     },
     {
       "name": "Air defence activity",
-      "count": 103
+      "count": 104
     },
     {
       "name": "Assault / territorial claim",
@@ -100,7 +100,7 @@
     },
     {
       "name": "Logistics & depots",
-      "count": 76
+      "count": 77
     }
   ],
   "score_histogram": [
@@ -114,27 +114,27 @@
     },
     {
       "score": 3,
-      "count": 229
+      "count": 232
     },
     {
       "score": 4,
-      "count": 370
+      "count": 376
     },
     {
       "score": 5,
-      "count": 417
+      "count": 421
     },
     {
       "score": 6,
-      "count": 339
+      "count": 348
     },
     {
       "score": 7,
-      "count": 188
+      "count": 192
     },
     {
       "score": 8,
-      "count": 78
+      "count": 79
     },
     {
       "score": 9,
@@ -146,9 +146,9 @@
     }
   ],
   "score_bands": {
-    "7_to_10": 288,
-    "5_to_6": 756,
-    "1_to_4": 631
+    "7_to_10": 293,
+    "5_to_6": 769,
+    "1_to_4": 640
   },
   "events_by_date_pulled": [
     {
@@ -233,15 +233,15 @@
       "date": "2026-12-24",
       "label": "Dec 24",
       "label_full": "December 24",
-      "count": 46
+      "count": 73
     }
   ],
   "casualty_coverage": {
     "definition": "Events whose killed and/or injured field carries a numeric figure above zero and does not state none, unknown, not reported, or not applicable. Counts events, never a summed toll.",
-    "events_with_numeric_casualty_figure": 624,
+    "events_with_numeric_casualty_figure": 625,
     "with_numeric_killed_figure": 342,
-    "with_numeric_injured_figure": 509,
-    "no_numeric_casualty_figure": 1051
+    "with_numeric_injured_figure": 510,
+    "no_numeric_casualty_figure": 1077
   },
   "last_24_hours": {
     "pulled_dates": [
@@ -250,12 +250,12 @@
     ],
     "pulled_range_label": "December 23 to 24, 2026",
     "event_dates_mentioned_label": "December 23 or 24, 2026",
-    "total": 99,
+    "total": 126,
     "grades": {
-      "Confirmed": 16,
-      "Single-source": 74,
-      "Contested": 4,
-      "Unverified": 5
+      "Confirmed": 24,
+      "Single-source": 88,
+      "Contested": 8,
+      "Unverified": 6
     },
     "top_events": [
       {
@@ -835,7 +835,7 @@
       {
         "id": "EVT-1630",
         "title": "Strategic Strike Pause Held Through Dec 24 Daytime While Frontline",
-        "description": "The strategic strike pause held through Dec 24 daytime while frontline fire continued, with most sectors otherwise calm per Kyiv and both sides agreeing intensity fell. Ukraine counted over 100 Russian violations by 14:30 Kyiv with dead and wounded, while Russia claimed 346 Ukrainian violations made up of 337 UAV uses plus 9 shellings, with 80 munition drops a separate sub-count not to be added.",
+        "description": "The strategic strike pause held through Dec 24 daytime while frontline fire continued, with most sectors otherwise calm per Kyiv and both sides agreeing intensity fell. Ukraine counted over 100 Russian violations by 14:30 Kyiv with dead and wounded, while Russia claimed 346 Ukrainian violations made up of 337 UAV uses plus 9 shellings, with 80 munition drops a separate sub-count not to be added. Dec 24 evening update: General Staff 22:00 Kyiv summary counted ninety-nine Russian attacks during Dec 24 using 2,537 kamikaze drones and 502 shellings, with sector attacks including Lyman ten, Sloviansk eight, Kostiantynivka twelve, Pokrovsk ten and Huliaipole eight and no offensive actions on Kramatorsk, Oleksandrivka, Orikhiv and Prydniprovskyi directions, a different metric from daytime over one hundred violations and not additive to it. Putin in the evening called violations minor and said no continuous truce proposal had been received, ISW assessed both sides suspended long-range strikes since 23:01 Kyiv Dec 23, and Russian violation breakdowns were inconsistent across relays.",
         "significance_score": 9,
         "significance_note": "Storyline linkage plus two for first ceasefire day compliance test with casualties asserted and mirror-image tallies, contested counts and missing casualty numbers cap below ten..",
         "grade": "Contested",
@@ -857,9 +857,9 @@
         "military_vs_civilian": "Not reported, military and civilian not split",
         "damage": "Not itemised in either aggregate, named sub-incidents logged separately are subsets and must not be added",
         "verification_evidence": "Consistent Ukrainian wording with sector and weapon breakdown and named sub-incidents, Russian tally consistent across relays, no incident list or independent count from either side",
-        "conflicting_claims": "Perpetrator, scale and weapon mix, Ukrainian window start at 23:01 Dec 23 or start of Dec 24 not pinned, Russia claims strict observance by its own forces",
+        "conflicting_claims": "Perpetrator, scale and weapon mix, Ukrainian window start at 23:01 Dec 23 or start of Dec 24 not pinned, Russia claims strict observance by its own forces Evening full-day Ukrainian count and Putin minor framing widen the compliance dispute, Russian breakdown arithmetic differs across relays.",
         "confidence": "Medium that frontline fire continued with no mass strike, low for either count",
-        "additional_sources": "General Staff status page https://www.zsu.gov.ua/en/news/status-of-the-ceasefire-regime and Russian MoD claim via Forbes https://www.forbes.ru/society/575271-minoborony-rossii-soobsilo-o-346-naruseniah-rezima-peremiria-so-storony-vsu and Vedomosti https://www.vedomosti.ru/politics/news/2026/12/24/1423573-o-narusheniyah-peremiriya and RVvoenkor relay of Zelensky https://t.me/RVvoenkor/129832",
+        "additional_sources": "General Staff status page https://www.zsu.gov.ua/en/news/status-of-the-ceasefire-regime and Russian MoD claim via Forbes https://www.forbes.ru/society/575271-minoborony-rossii-soobsilo-o-346-naruseniah-rezima-peremiria-so-storony-vsu and Vedomosti https://www.vedomosti.ru/politics/news/2026/12/24/1423573-o-narusheniyah-peremiriya and RVvoenkor relay of Zelensky https://t.me/RVvoenkor/129832 and General Staff 22:00 https://t.me/GeneralStaffZSU/43273 and ISW https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-24-2026/",
         "additional_source_segments": [
           {
             "text": "General Staff status page "
@@ -888,6 +888,20 @@
           {
             "text": "https://t.me/RVvoenkor/129832",
             "url": "https://t.me/RVvoenkor/129832"
+          },
+          {
+            "text": " and General Staff 22:00 "
+          },
+          {
+            "text": "https://t.me/GeneralStaffZSU/43273",
+            "url": "https://t.me/GeneralStaffZSU/43273"
+          },
+          {
+            "text": " and ISW "
+          },
+          {
+            "text": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-24-2026/",
+            "url": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-24-2026/"
           }
         ],
         "notes": "Counting rules unstated by both sides, absence of a mass strike is the only convergent point",
