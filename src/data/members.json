@@ -1,60 +1,60 @@
 {
-  "generated_at": "2026-12-26T13:42:07.664195+00:00",
+  "generated_at": "2026-12-27T02:11:02.718905+00:00",
   "source_master": "/home/hatch/workspace/goals/daily-ukraine-war-osint-monitoring/files/Ukraine_War_OSINT_Master_Log.xlsx",
   "sweep": {
-    "label": "December 26, 2026 morning",
-    "label_title": "December 26, 2026 Morning",
-    "last_updated_label": "December 26, 2026, morning sweep",
-    "new_count": 27,
-    "updated_count": 6,
-    "new_high_count": 4,
-    "coverage_gaps": "13 Tier 1 Telegram previews rate-limited, brigade95 gated, kpszsu partly gated, X/Reddit/Facebook/TikTok/VK not directly checked, ISW no Dec 25 edition",
+    "label": "December 26, 2026 evening",
+    "label_title": "December 26, 2026 Evening",
+    "last_updated_label": "December 26, 2026, evening sweep",
+    "new_count": 35,
+    "updated_count": 7,
+    "new_high_count": 12,
+    "coverage_gaps": "brigade95 gated, four brigade channels not checked, milinfolive and notes_veterans unusable, no ISW Dec 26 assessment found, Tier 4 social not directly checked",
     "latest_pulled_date": "2026-12-26"
   },
   "workbook_version": "1.5",
-  "total_events": 1778,
+  "total_events": 1813,
   "grades": [
     {
       "grade": "Confirmed",
-      "count": 408,
-      "pct": 22.9
+      "count": 412,
+      "pct": 22.7
     },
     {
       "grade": "Single-source",
-      "count": 1234,
-      "pct": 69.4
+      "count": 1260,
+      "pct": 69.5
     },
     {
       "grade": "Contested",
-      "count": 61,
+      "count": 62,
       "pct": 3.4
     },
     {
       "grade": "Unverified",
-      "count": 75,
-      "pct": 4.2
+      "count": 79,
+      "pct": 4.4
     }
   ],
   "categories": [
     {
       "name": "Civilian Impact",
-      "count": 550
+      "count": 559
     },
     {
       "name": "Deep Strike & Strategic Infrastructure",
-      "count": 357
+      "count": 364
     },
     {
       "name": "Air & Missile Warfare",
-      "count": 310
+      "count": 320
     },
     {
       "name": "Frontline & Situation Reporting",
-      "count": 243
+      "count": 248
     },
     {
       "name": "Ground Operations",
-      "count": 118
+      "count": 120
     },
     {
       "name": "Special Operations & Sabotage",
@@ -62,41 +62,41 @@
     },
     {
       "name": "Naval & Maritime",
-      "count": 55
+      "count": 56
     },
     {
       "name": "Equipment & Platform Losses",
-      "count": 53
+      "count": 54
     }
   ],
   "top_subcategories": [
     {
       "name": "Aggregate / daily summary",
-      "count": 237
+      "count": 242
     },
     {
       "name": "Attack on civilians / civilian site",
-      "count": 227
+      "count": 234
     },
     {
       "name": "Strike on residential area",
-      "count": 201
+      "count": 202
     },
     {
       "name": "Energy infrastructure",
-      "count": 129
+      "count": 132
     },
     {
       "name": "Drone / air strike",
-      "count": 120
+      "count": 124
     },
     {
       "name": "Air defence activity",
-      "count": 108
+      "count": 112
     },
     {
       "name": "Assault / territorial claim",
-      "count": 92
+      "count": 94
     },
     {
       "name": "Logistics & depots",
@@ -114,27 +114,27 @@
     },
     {
       "score": 3,
-      "count": 236
+      "count": 239
     },
     {
       "score": 4,
-      "count": 388
+      "count": 394
     },
     {
       "score": 5,
-      "count": 438
+      "count": 447
     },
     {
       "score": 6,
-      "count": 373
+      "count": 382
     },
     {
       "score": 7,
-      "count": 200
+      "count": 207
     },
     {
       "score": 8,
-      "count": 85
+      "count": 86
     },
     {
       "score": 9,
@@ -146,9 +146,9 @@
     }
   ],
   "score_bands": {
-    "7_to_10": 311,
-    "5_to_6": 811,
-    "1_to_4": 656
+    "7_to_10": 319,
+    "5_to_6": 829,
+    "1_to_4": 665
   },
   "events_by_date_pulled": [
     {
@@ -233,15 +233,15 @@
       "date": "2026-12-26",
       "label": "Dec 26",
       "label_full": "December 26",
-      "count": 27
+      "count": 62
     }
   ],
   "casualty_coverage": {
     "definition": "Events whose killed and/or injured field carries a numeric figure above zero and does not state none, unknown, not reported, or not applicable. Counts events, never a summed toll.",
-    "events_with_numeric_casualty_figure": 655,
-    "with_numeric_killed_figure": 359,
-    "with_numeric_injured_figure": 531,
-    "no_numeric_casualty_figure": 1123
+    "events_with_numeric_casualty_figure": 663,
+    "with_numeric_killed_figure": 360,
+    "with_numeric_injured_figure": 539,
+    "no_numeric_casualty_figure": 1150
   },
   "last_24_hours": {
     "pulled_dates": [
@@ -250,12 +250,12 @@
     ],
     "pulled_range_label": "December 25 to 26, 2026",
     "event_dates_mentioned_label": "December 25 or 26, 2026",
-    "total": 66,
+    "total": 101,
     "grades": {
-      "Confirmed": 14,
-      "Single-source": 46,
-      "Contested": 2,
-      "Unverified": 4
+      "Confirmed": 18,
+      "Single-source": 72,
+      "Contested": 3,
+      "Unverified": 8
     },
     "top_events": [
       {
@@ -796,6 +796,71 @@
         }
       },
       {
+        "id": "EVT-1779",
+        "title": "Russian Drone Crossed From Ukraine Into Polish Airspace",
+        "description": "A Russian drone crossed from Ukraine into Polish airspace on the evening of Dec 26 and crashed in a field near Mietkie-Kolonia. Polish officials said it spent about two and a half minutes over Poland, caused no casualties or material damage, and was preliminarily assessed to have been disrupted by Ukrainian electronic warfare.",
+        "significance_score": 8,
+        "significance_note": "Confirmed NATO-member airspace breach with storyline linkage to the Finland incidents, no casualties and unresolved cause hold it below nine..",
+        "grade": "Confirmed",
+        "event_date": "Dec 26, 2026 19:24 Warsaw time, 20:24 Kyiv time, about 2.5 minutes and 20 km in Polish airspace",
+        "event_date_short": "Dec 26, 2026",
+        "reported_date": "Dec 26, 2026",
+        "date_pulled": "Dec 26, 2026",
+        "date_pulled_iso": "2026-12-26",
+        "location": "Mietkie-Kolonia about 13 km south of Hrubieszow, Lublin Voivodeship",
+        "country": "Poland",
+        "category": "Air & Missile Warfare",
+        "subcategory": "Air defence activity",
+        "event_type": "Airspace violation and drone crash",
+        "target": "No target identified, fell far from buildings",
+        "perpetrator": "Russia attributed by Polish Operational Command, preliminary Polish assessment said Ukrainian electronic warfare disrupted its flight",
+        "weapon": "Russian attack drone, type not officially confirmed, Geran-5 identification preliminary in secondary reporting",
+        "casualties_killed": "Killed none reported per Polish army spokesman",
+        "casualties_injured": "Injured none reported per Polish army spokesman",
+        "military_vs_civilian": "No casualties reported",
+        "damage": "No material damage reported per Polish spokesman, wreck secured, Rzeszow Airport operations suspended 19:42 to 23:30 Warsaw time per secondary reporting, regional air threat alerts issued",
+        "verification_evidence": "Polish Operational Command, defence minister and Reuters relay converge on breach, crash site and no casualties, wreck located",
+        "conflicting_claims": "Cause contested between preliminary Polish electronic warfare assessment and a relay claim it was shot down by ground air defence, drone type unconfirmed, distance first estimated 12 km then 13 km",
+        "confidence": "High for breach and crash, low-medium for cause and type",
+        "additional_sources": "ASTRA https://t.me/s/astrapress and Reuters syndication https://kwsn.com/2026/12/26/poland-says-russian-drone-crashed-on-its-territory/ and RVvoenkor https://t.me/RVvoenkor/129965 and Radio Svoboda https://t.me/svoboda_radio/51659",
+        "additional_source_segments": [
+          {
+            "text": "ASTRA "
+          },
+          {
+            "text": "https://t.me/s/astrapress",
+            "url": "https://t.me/s/astrapress"
+          },
+          {
+            "text": " and Reuters syndication "
+          },
+          {
+            "text": "https://kwsn.com/2026/12/26/poland-says-russian-drone-crashed-on-its-territory/",
+            "url": "https://kwsn.com/2026/12/26/poland-says-russian-drone-crashed-on-its-territory/"
+          },
+          {
+            "text": " and RVvoenkor "
+          },
+          {
+            "text": "https://t.me/RVvoenkor/129965",
+            "url": "https://t.me/RVvoenkor/129965"
+          },
+          {
+            "text": " and Radio Svoboda "
+          },
+          {
+            "text": "https://t.me/svoboda_radio/51659",
+            "url": "https://t.me/svoboda_radio/51659"
+          }
+        ],
+        "notes": "Second NATO airspace incident in two days after Finland incidents, distinct from midday Il-20 intercept",
+        "source_type": "Polish official statements via Ukrainian media and wire reporting",
+        "original_source": {
+          "name": "Polish Operational Command via Ukrainska Pravda",
+          "url": "https://t.me/ukrpravda_news/88457"
+        }
+      },
+      {
         "id": "EVT-1753",
         "title": "Attack Drone Struck A Nine-storey Residential Building",
         "description": "An attack drone struck a nine-storey residential building in Zaporizhzhia Khortytskyi district about 09:10 Kyiv time, killing one man and injuring six people including a child per the latest OVA update. Fire burned apartments on the upper floors and rescuers carried residents out, with 61 people registered as affected citywide, which is not an injured count.",
@@ -863,7 +928,7 @@
       {
         "id": "EVT-1752",
         "title": "Mass Drone Raid Reached Perm Krai On The Morning Of Dec 26",
-        "description": "A mass drone raid reached Perm Krai on the morning of Dec 26, triggering rocket and drone danger regimes, a closed-sky regime and Perm airport restrictions, with explosions reported in Perm. Governor Makhonin later claimed 48 enemy drones were destroyed with only minor debris damage to private houses, while claimed industrial targets remained unconfirmed.",
+        "description": "A mass drone raid reached Perm Krai on the morning of Dec 26, triggering rocket and drone danger regimes, a closed-sky regime and Perm airport restrictions, with explosions reported in Perm. Governor Makhonin later claimed 48 enemy drones were destroyed with only minor debris damage to private houses, while claimed industrial targets remained unconfirmed. Evening update: alert ended and Perm airport reopened, second Perm attack in 10 days after Dec 16 powder plant strike per secondary reporting.",
         "significance_score": 8,
         "significance_note": "Confirmed deep raid about 1,500 km into Russia with storyline linkage to the long-range strike campaign and airport closure, unconfirmed target and damage hold it below nine..",
         "grade": "Confirmed",
@@ -883,7 +948,7 @@
         "casualties_killed": "Killed none per Governor Dmitry Makhonin, not independently verified",
         "casualties_injured": "Injured none per Governor Makhonin, not independently verified",
         "military_vs_civilian": "Civilian area, military casualties not reported",
-        "damage": "Minor damage to private houses from debris per Makhonin, no confirmed refinery or plant damage, 48 drones destroyed claimed by Makhonin",
+        "damage": "Minor damage to private houses from debris per Makhonin, no confirmed refinery or plant damage, 48 drones destroyed claimed by Makhonin, drone danger regime 10:55 to 16:45 Perm local time and airport restrictions lifted about 17:13 per Rosaviatsia relay",
         "verification_evidence": "ASTRA explosions and airport closure converge with governor, Rosaviatsia and RVvoenkor accounts, 48 figure is governor only",
         "conflicting_claims": "Target claims differ between refinery and gunpowder plant with no confirmed plant damage, one relay rounded figure to 50",
         "confidence": "High for raid and closures, low-medium for drone count and target",
@@ -915,7 +980,7 @@
         "source_type": "Independent Russian reporting plus Russian official statements",
         "original_source": {
           "name": "ASTRA",
-          "url": "https://t.me/astrapress/134938"
+          "url": "RVvoenkor https://t.me/s/RVvoenkor and MK relaying Makhonin https://www.mk.ru/amp/svo/2026/12/26/massirovannuyu-ataku-bpla-otrazili-v-permskom-krae.html and wartranslated https://t.me/s/wartranslated and Forbes Russia https://www.forbes.ru/society/575480-permskij-kraj-podvergsa-massirovannoj-atake-dronov"
         }
       },
       {
@@ -1111,57 +1176,6 @@
         "original_source": {
           "name": "State Emergency Service and Kherson OVA via operativnoZSU",
           "url": "https://t.me/s/operativnoZSU"
-        }
-      },
-      {
-        "id": "EVT-1660",
-        "title": "Ukraine First Ecocide Verdict Sentenced Five Russian Commanders",
-        "description": "Ukraine first ecocide verdict sentenced five Russian commanders in absentia to 15 years for 2022 shelling of the Kharkiv nuclear facility. The prosecutor and SBU releases name the convicted officers and the assessed damage.",
-        "significance_score": 8,
-        "significance_note": "Confirmed floor seven plus first-of-kind ecocide and nuclear storyline, historical attacks cap below nine..",
-        "grade": "Confirmed",
-        "event_date": "Verdict Dec 23, 2026, attacks Mar to Sep 2022 with 74 strikes",
-        "event_date_short": "Dec 23, 2026",
-        "reported_date": "Dec 24, 2026",
-        "date_pulled": "Dec 24, 2026",
-        "date_pulled_iso": "2026-12-24",
-        "location": "National Scientific Center Kharkiv Institute of Physics and Technology and Neutron Source subcritical nuclear installation, Kharkiv",
-        "country": "Ukraine",
-        "category": "Deep Strike & Strategic Infrastructure",
-        "subcategory": "Nuclear-related facility",
-        "event_type": "Court verdict on nuclear facility shelling",
-        "target": "Nuclear installation and nuclear material storage",
-        "perpetrator": "Convicted in absentia, Oleksandr Zhuravlov, Oleh Makovetskyi, Vladyslav Yershov, Pavlo Piliukov and Yevhen Herashchenko",
-        "weapon": "FAB-500, tube artillery, Grad, Uragan and Smerch in 2022 attacks",
-        "casualties_killed": "Not reported",
-        "casualties_injured": "Not reported",
-        "military_vs_civilian": "Not reported in verdict releases",
-        "damage": "Damage assessed about 15 billion hryvnia per SBU, prosecutor said direct hit could have caused radioactive contamination zone radius 10 to 15 kilometres",
-        "verification_evidence": "Court verdict with two official releases naming outcome",
-        "conflicting_claims": "None identified",
-        "confidence": "High",
-        "additional_sources": "SBU https://www.ssu.gov.ua/novyny/za-materialamy-sbu-do-15-rokiv-uviaznennia-zaochno-zasudzheno-rashystiv-yaki-namahalysia-sprychynyty-yadernu-katastrofu-na-kharkivshchyni and KharkivTODAY1 https://t.me/KharkivTODAY1/24061",
-        "additional_source_segments": [
-          {
-            "text": "SBU "
-          },
-          {
-            "text": "https://www.ssu.gov.ua/novyny/za-materialamy-sbu-do-15-rokiv-uviaznennia-zaochno-zasudzheno-rashystiv-yaki-namahalysia-sprychynyty-yadernu-katastrofu-na-kharkivshchyni",
-            "url": "https://www.ssu.gov.ua/novyny/za-materialamy-sbu-do-15-rokiv-uviaznennia-zaochno-zasudzheno-rashystiv-yaki-namahalysia-sprychynyty-yadernu-katastrofu-na-kharkivshchyni"
-          },
-          {
-            "text": " and KharkivTODAY1 "
-          },
-          {
-            "text": "https://t.me/KharkivTODAY1/24061",
-            "url": "https://t.me/KharkivTODAY1/24061"
-          }
-        ],
-        "notes": "Historical attacks, current verdict",
-        "source_type": "Official prosecutor and SBU releases and regional media",
-        "original_source": {
-          "name": "Prosecutor General Office of Ukraine",
-          "url": "https://en.gp.gov.ua/en/posts/persii-v-ukrayini-virok-za-ekocid-pyatyox-rosiiskix-vojenacalnikiv-zasudzeno-za-obstrili-yadernogo-objekta-v-xarkovi"
         }
       }
     ]
