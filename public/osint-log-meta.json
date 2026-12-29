@@ -1,10 +1,10 @@
 {
-  "count": 1933,
-  "updated_label": "Dec 28, 2026 evening",
+  "count": 1970,
+  "updated_label": "Dec 29, 2026 morning",
   "verification": {
-    "Confirmed": 443,
-    "Single-source": 1334,
-    "Contested": 68,
+    "Confirmed": 456,
+    "Single-source": 1357,
+    "Contested": 69,
     "Unverified": 88
   }
 }
