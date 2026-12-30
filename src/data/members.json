@@ -1,60 +1,60 @@
 {
-  "generated_at": "2026-12-30T02:06:59.798072+00:00",
+  "generated_at": "2026-12-30T13:37:45.868268+00:00",
   "source_master": "/home/hatch/workspace/goals/daily-ukraine-war-osint-monitoring/files/Ukraine_War_OSINT_Master_Log.xlsx",
   "sweep": {
-    "label": "December 29, 2026 evening",
-    "label_title": "December 29, 2026 Evening",
-    "last_updated_label": "December 29, 2026, evening sweep",
-    "new_count": 43,
-    "updated_count": 5,
-    "new_high_count": 9,
-    "coverage_gaps": "Brigade95 gated, most brigades searched only, kpszsu truncated, X and Reddit blocked, Facebook TikTok VK YouTube unchecked, overnight wave still developing with no Air Force final tally",
-    "latest_pulled_date": "2026-12-29"
+    "label": "December 30, 2026 morning",
+    "label_title": "December 30, 2026 Morning",
+    "last_updated_label": "December 30, 2026, morning sweep",
+    "new_count": 28,
+    "updated_count": 8,
+    "new_high_count": 7,
+    "coverage_gaps": "X not checked directly, NASA FIRMS map shell only, ISW Dec 30 not yet published, several Tier 1 and Tier 4 sources via relays only",
+    "latest_pulled_date": "2026-12-30"
   },
   "workbook_version": "1.5",
-  "total_events": 2013,
+  "total_events": 2041,
   "grades": [
     {
       "grade": "Confirmed",
-      "count": 465,
+      "count": 472,
       "pct": 23.1
     },
     {
       "grade": "Single-source",
-      "count": 1387,
-      "pct": 68.9
+      "count": 1408,
+      "pct": 69.0
     },
     {
       "grade": "Contested",
-      "count": 70,
+      "count": 71,
       "pct": 3.5
     },
     {
       "grade": "Unverified",
-      "count": 91,
-      "pct": 4.5
+      "count": 90,
+      "pct": 4.4
     }
   ],
   "categories": [
     {
       "name": "Civilian Impact",
-      "count": 609
+      "count": 617
     },
     {
       "name": "Deep Strike & Strategic Infrastructure",
-      "count": 404
+      "count": 410
     },
     {
       "name": "Air & Missile Warfare",
-      "count": 351
+      "count": 357
     },
     {
       "name": "Frontline & Situation Reporting",
-      "count": 285
+      "count": 288
     },
     {
       "name": "Ground Operations",
-      "count": 144
+      "count": 147
     },
     {
       "name": "Special Operations & Sabotage",
@@ -62,7 +62,7 @@
     },
     {
       "name": "Naval & Maritime",
-      "count": 60
+      "count": 62
     },
     {
       "name": "Equipment & Platform Losses",
@@ -72,31 +72,31 @@
   "top_subcategories": [
     {
       "name": "Aggregate / daily summary",
-      "count": 279
+      "count": 282
     },
     {
       "name": "Attack on civilians / civilian site",
-      "count": 259
+      "count": 264
     },
     {
       "name": "Strike on residential area",
-      "count": 219
+      "count": 221
     },
     {
       "name": "Energy infrastructure",
-      "count": 148
+      "count": 152
     },
     {
       "name": "Drone / air strike",
-      "count": 134
+      "count": 135
     },
     {
       "name": "Air defence activity",
-      "count": 124
+      "count": 128
     },
     {
       "name": "Assault / territorial claim",
-      "count": 117
+      "count": 119
     },
     {
       "name": "Logistics & depots",
@@ -110,35 +110,35 @@
     },
     {
       "score": 2,
-      "count": 37
+      "count": 38
     },
     {
       "score": 3,
-      "count": 271
+      "count": 275
     },
     {
       "score": 4,
-      "count": 425
+      "count": 431
     },
     {
       "score": 5,
-      "count": 492
+      "count": 496
     },
     {
       "score": 6,
-      "count": 421
+      "count": 427
     },
     {
       "score": 7,
-      "count": 241
+      "count": 245
     },
     {
       "score": 8,
-      "count": 100
+      "count": 102
     },
     {
       "score": 9,
-      "count": 22
+      "count": 23
     },
     {
       "score": 10,
@@ -146,17 +146,11 @@
     }
   ],
   "score_bands": {
-    "7_to_10": 367,
-    "5_to_6": 913,
-    "1_to_4": 733
+    "7_to_10": 374,
+    "5_to_6": 923,
+    "1_to_4": 744
   },
   "events_by_date_pulled": [
-    {
-      "date": "2026-12-16",
-      "label": "Dec 16",
-      "label_full": "December 16",
-      "count": 74
-    },
     {
       "date": "2026-12-17",
       "label": "Dec 17",
@@ -234,167 +228,115 @@
       "label": "Dec 29",
       "label_full": "December 29",
       "count": 80
+    },
+    {
+      "date": "2026-12-30",
+      "label": "Dec 30",
+      "label_full": "December 30",
+      "count": 28
     }
   ],
   "casualty_coverage": {
     "definition": "Events whose killed and/or injured field carries a numeric figure above zero and does not state none, unknown, not reported, or not applicable. Counts events, never a summed toll.",
-    "events_with_numeric_casualty_figure": 728,
-    "with_numeric_killed_figure": 391,
-    "with_numeric_injured_figure": 593,
-    "no_numeric_casualty_figure": 1285
+    "events_with_numeric_casualty_figure": 736,
+    "with_numeric_killed_figure": 395,
+    "with_numeric_injured_figure": 600,
+    "no_numeric_casualty_figure": 1305
   },
   "last_24_hours": {
     "pulled_dates": [
-      "2026-12-28",
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-30"
     ],
-    "pulled_range_label": "December 28 to 29, 2026",
-    "event_dates_mentioned_label": "December 28 or 29, 2026",
-    "total": 132,
+    "pulled_range_label": "December 29 to 30, 2026",
+    "event_dates_mentioned_label": "December 29 or 30, 2026",
+    "total": 102,
     "grades": {
-      "Confirmed": 30,
-      "Single-source": 92,
+      "Confirmed": 24,
+      "Single-source": 72,
       "Contested": 3,
-      "Unverified": 7
+      "Unverified": 3
     },
     "top_events": [
       {
-        "id": "EVT-1972",
-        "title": "Ukrainian Forces Struck The Henichesk Old Railway Bridge",
-        "description": "Ukrainian forces struck the Henichesk old railway bridge over the Tonka Strait on Dec 29 evening, which occupation forces had begun using as an alternative road link to Crimea. Occupation head Saldo admitted serious lattice damage and claimed at least 30 UAVs in the attack.",
-        "significance_score": 8,
-        "significance_note": "Storyline linkage plus two and enemy admission on a Crimea alternative-route bridge, confirmed strike.",
+        "id": "EVT-2015",
+        "title": "Russia Launched About 55 Missiles And 350 Drones From Dec 29 Evening",
+        "description": "Russia launched about 55 missiles and 350 drones from Dec 29 evening to Dec 30 late morning, and Ukraine downed only two of fifteen ballistic-trajectory missiles. Air Force spokesman Ihnat cited a PAC-3 Patriot interceptor shortage and confirmed Kinzhal use in the wave.",
+        "significance_score": 9,
+        "significance_note": "Largest pre-truce wave with ballistic interception failure admitted, confirmed occurrence.",
         "grade": "Confirmed",
-        "event_date": "Dec 29, 2026 evening Kyiv time",
+        "event_date": "Dec 29, 2026 18:00 to Dec 30, 2026 11:30 Kyiv time, plus midday wave 12:00 to 12:40 Kyiv time",
         "event_date_short": "Dec 29, 2026",
-        "reported_date": "Dec 29, 2026",
-        "date_pulled": "Dec 29, 2026",
-        "date_pulled_iso": "2026-12-29",
-        "location": "Henichesk old railway bridge over Tonka Strait toward Arabat Spit, occupied Kherson Oblast",
+        "reported_date": "Dec 30, 2026",
+        "date_pulled": "Dec 30, 2026",
+        "date_pulled_iso": "2026-12-30",
+        "location": "Ukraine nationwide, main targets energy, heating and water per President Zelensky",
+        "country": "Ukraine",
+        "category": "Air & Missile Warfare",
+        "subcategory": "Mass strike wave / air defence",
+        "event_type": "Combined mass missile and drone strike",
+        "target": "Energy, heating and water infrastructure per Ukrainian officials, military-industrial sites claimed by Russian MoD",
+        "perpetrator": "Russia attributed by Ukrainian Air Force and President Zelensky",
+        "weapon": "15 ballistic-trajectory missiles and 40 cruise missiles and 350 drones, 280 jet-powered, per Air Force preliminary tally",
+        "casualties_killed": "Not reported in tally, local tolls logged separately",
+        "casualties_injured": "Not reported in tally",
+        "military_vs_civilian": "Military strike on infrastructure with civilian impact",
+        "damage": "Air Force claimed 2 of 15 ballistic, 38 of 40 cruise and 310 of 350 drones downed or suppressed, plus 4 cruise and 3 Filin missiles destroyed at midday",
+        "verification_evidence": "Both sides report the mass strike and wire reporting aligns on impacts, exact launch counts are Air Force only",
+        "conflicting_claims": "Monitoring-channel target breakdowns sum above fifteen ballistic missiles and are estimates only",
+        "confidence": "High occurrence, medium counts",
+        "additional_sources": "Air Force https://t.me/s/kpszsu and AAP https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap",
+        "additional_source_segments": [
+          {
+            "text": "Air Force "
+          },
+          {
+            "text": "https://t.me/s/kpszsu",
+            "url": "https://t.me/s/kpszsu"
+          },
+          {
+            "text": " and AAP "
+          },
+          {
+            "text": "https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap",
+            "url": "https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap"
+          }
+        ],
+        "notes": "Supersedes unverified wider-wave entry, specific HPP hits remain unconfirmed",
+        "source_type": "Official tally with wire reporting, Russian MoD confirmed a massive strike",
+        "original_source": {
+          "name": "Ukrainian Air Force via Suspilne",
+          "url": "https://t.me/s/suspilnenews/81892"
+        }
+      },
+      {
+        "id": "EVT-2016",
+        "title": "Overnight Strikes Caused A Systemic Grid Emergency",
+        "description": "Overnight strikes caused a systemic grid emergency, forcing nuclear plants to cut output and leaving over 420,000 families without electricity at midday. Odesa power was later reported fully restored while restoration elsewhere was gradual.",
+        "significance_score": 8,
+        "significance_note": "Systemic grid strike forcing nuclear output cuts, confirmed by multiple officials.",
+        "grade": "Confirmed",
+        "event_date": "Night and morning Dec 30, 2026, ministry briefing late morning Kyiv time",
+        "event_date_short": "Dec 30, 2026",
+        "reported_date": "Dec 30, 2026",
+        "date_pulled": "Dec 30, 2026",
+        "date_pulled_iso": "2026-12-30",
+        "location": "Twelve regions including Kyiv and Dnipropetrovsk, Donetsk, Zhytomyr, Zaporizhzhia, Kirovohrad, Mykolaiv, Odesa, Sumy, Kharkiv, Kherson and Poltava oblasts",
         "country": "Ukraine",
         "category": "Deep Strike & Strategic Infrastructure",
-        "subcategory": "Logistics & depots",
-        "event_type": "Strike on logistics bridge",
-        "target": "Old railway crossing used as alternative road route to Crimea after road bridge damage per Exilenova plus",
-        "perpetrator": "Ukraine attributed by Exilenova plus and occupation head Saldo",
-        "weapon": "UAVs, at least 30 claimed by Saldo",
-        "casualties_killed": "Not reported",
-        "casualties_injured": "Not reported",
-        "military_vs_civilian": "Military logistics target",
-        "damage": "Serious damage to lattice structures per Saldo via relays",
-        "verification_evidence": "Enemy admission by Saldo plus Ukrainian reporting of same strike",
-        "conflicting_claims": "UAV count is Saldo only",
-        "confidence": "High for strike, medium for damage extent",
-        "additional_sources": "Charter97 https://charter97.link/en/news/2026/12/29/710504/ and relay https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants",
-        "additional_source_segments": [
-          {
-            "text": "Charter97 "
-          },
-          {
-            "text": "https://charter97.link/en/news/2026/12/29/710504/",
-            "url": "https://charter97.link/en/news/2026/12/29/710504/"
-          },
-          {
-            "text": " and relay "
-          },
-          {
-            "text": "https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants",
-            "url": "https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants"
-          }
-        ],
-        "notes": "Storyline linkage to Crimea isolation bridge campaign after Dec 21 to 23 Henichesk and Syvash strikes",
-        "source_type": "Monitoring channel citing occupation official admission",
-        "original_source": {
-          "name": "Exilenova plus",
-          "url": "https://t.me/exilenova_plus/36524"
-        }
-      },
-      {
-        "id": "EVT-1935",
-        "title": "Strike Destroyed The Fourth And Fifth Floors Of A Zaporizhzhia",
-        "description": "A strike destroyed the fourth and fifth floors of a Zaporizhzhia dormitory on Dec 29 late morning, killing two women recovered from rubble by evening and injuring nine people at the dormitory, per OVA, police and SES. City-wide Dec 29 toll reached five killed and at least 22 injured, reconciling the morning unreconciled total.",
-        "significance_score": 8,
-        "significance_note": "Dormitory strike killed two women and injured nine in the Dec 29 city cluster, confirmed final toll.",
-        "grade": "Confirmed",
-        "event_date": "Dec 29, 2026 late morning Kyiv time, OVA first reported about 11:31",
-        "event_date_short": "Dec 29, 2026",
-        "reported_date": "Dec 29, 2026",
-        "date_pulled": "Dec 29, 2026",
-        "date_pulled_iso": "2026-12-29",
-        "location": "Voznesenivskyi district dormitory and gas station, Zaporizhzhia",
-        "country": "Ukraine",
-        "category": "Civilian Impact",
-        "subcategory": "Strike on residential area",
-        "event_type": "Strike on dormitory and gas station",
-        "target": "Dormitory residential building and gas station per OVA",
-        "perpetrator": "Russia attributed by Zaporizhzhia OVA",
-        "weapon": "Not reported",
-        "casualties_killed": "Killed 2 at dormitory, women aged 70 and 66 recovered from rubble per OVA, police and SES, city Dec 29 toll 5 killed",
-        "casualties_injured": "Injured 9 at dormitory, 3 men and 6 women per OVA, SES and police, city Dec 29 at least 22 injured including one child per Suspilne",
-        "military_vs_civilian": "Civilian",
-        "damage": "Dormitory fourth and fifth floors destroyed with fire, gas station fuel tanker and cars burned, 51 residential buildings damaged city-wide Dec 29 per city council preliminary count",
-        "verification_evidence": "OVA, police, SES, city council and Suspilne align on final dormitory figures and city toll",
-        "conflicting_claims": "Interim counts superseded, dormitory injured rose 4 to 9 and city injured 15 to 22 during Dec 29",
-        "confidence": "High for toll as of 20:50 Kyiv time Dec 29",
-        "additional_sources": "Suspilne Zaporizhzhya https://t.me/suspilnezaporizhzhya/66920 and OperativnoZSU https://t.me/operativnoZSU/229627 and ASTRA https://t.me/s/astrapress",
-        "additional_source_segments": [
-          {
-            "text": "Suspilne Zaporizhzhya "
-          },
-          {
-            "text": "https://t.me/suspilnezaporizhzhya/66920",
-            "url": "https://t.me/suspilnezaporizhzhya/66920"
-          },
-          {
-            "text": " and OperativnoZSU "
-          },
-          {
-            "text": "https://t.me/operativnoZSU/229627",
-            "url": "https://t.me/operativnoZSU/229627"
-          },
-          {
-            "text": " and ASTRA "
-          },
-          {
-            "text": "https://t.me/s/astrapress",
-            "url": "https://t.me/s/astrapress"
-          }
-        ],
-        "notes": "Russian mercenary-housing claim in one relay is unsubstantiated and not adopted",
-        "source_type": "Official OVA statement with city council video and on-site correspondents",
-        "original_source": {
-          "name": "Zaporizhzhia OVA via 061.ua",
-          "url": "https://t.me/ZaporozhyeNews/46438"
-        }
-      },
-      {
-        "id": "EVT-1934",
-        "title": "Russian MLRS And UAV Strikes On Zaporizhzhia On Dec 29 Morning Killed",
-        "description": "Russian MLRS and UAV strikes on Zaporizhzhia on Dec 29 morning killed three people and injured eight across the Dniprovskyi and Shevchenkivskyi districts, per the oblast prosecutor. The dormitory strike in Voznesenivskyi district the same morning is logged separately and its injured are not in this count.",
-        "significance_score": 8,
-        "significance_note": "Three civilian deaths in a morning city strike cluster, confirmed by prosecutor reporting.",
-        "grade": "Confirmed",
-        "event_date": "Dec 29, 2026 morning Kyiv time, prosecutor tally as of 11:25",
-        "event_date_short": "Dec 29, 2026",
-        "reported_date": "Dec 29, 2026",
-        "date_pulled": "Dec 29, 2026",
-        "date_pulled_iso": "2026-12-29",
-        "location": "Dniprovskyi and Shevchenkivskyi districts, Zaporizhzhia",
-        "country": "Ukraine",
-        "category": "Civilian Impact",
-        "subcategory": "Attack on civilians / civilian site",
-        "event_type": "MLRS and UAV strikes on enterprise and homes",
-        "target": "Enterprise territory in Dniprovskyi and private houses in Shevchenkivskyi per prosecutor",
-        "perpetrator": "Russia attributed by Zaporizhzhia prosecutor and OVA",
-        "weapon": "MLRS and UAVs per prosecutor",
-        "casualties_killed": "Killed 3, men aged 25 and 29 at the Dniprovskyi enterprise and a 63-year-old woman in Shevchenkivskyi, per prosecutor",
-        "casualties_injured": "Injured 8, seven at the enterprise and a 53-year-old man in Shevchenkivskyi, per prosecutor as of 11:25 Kyiv time",
-        "military_vs_civilian": "Civilian",
-        "damage": "Car burned at enterprise, private houses damaged and fire in Shevchenkivskyi per OVA and prosecutor",
-        "verification_evidence": "Prosecutor, OVA, police and multiple outlets align on three deaths and district breakdown",
-        "conflicting_claims": "Earlier injured snapshots of 4 and 7 are superseded, some 7-injured reports cover Dniprovskyi only",
+        "subcategory": "Energy infrastructure",
+        "event_type": "Strikes on power system",
+        "target": "Power plants, substations and overhead lines per Energy Ministry",
+        "perpetrator": "Russia attributed by Energy Ministry and President Zelensky",
+        "weapon": "Missiles and drones in the overnight mass wave",
+        "casualties_killed": "Not reported for energy sites",
+        "casualties_injured": "Not reported for energy sites",
+        "military_vs_civilian": "Civilian infrastructure impact",
+        "damage": "Nuclear plants forced to reduce generation per First Deputy Energy Minister Artem Nekrasov, over 420,000 families without power at midday per Zelensky, water problems in three regions",
+        "verification_evidence": "Energy Ministry, Ukrenergo relays, Zelensky and Moldova ministry align on outages and nuclear output cut",
+        "conflicting_claims": "Nine versus twelve regions reflects time and scope of emergency cuts against any consumers out",
         "confidence": "High",
-        "additional_sources": "Suspilne https://t.me/s/suspilnenews and 061.ua https://t.me/ZaporozhyeNews/46432 and ASTRA https://t.me/s/astrapress",
+        "additional_sources": "Suspilne https://t.me/s/suspilnenews and Explainer https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/",
         "additional_source_segments": [
           {
             "text": "Suspilne "
@@ -404,38 +346,26 @@
             "url": "https://t.me/s/suspilnenews"
           },
           {
-            "text": " and 061.ua "
+            "text": " and Explainer "
           },
           {
-            "text": "https://t.me/ZaporozhyeNews/46432",
-            "url": "https://t.me/ZaporozhyeNews/46432"
-          },
-          {
-            "text": " and ASTRA "
-          },
-          {
-            "text": "https://t.me/s/astrapress",
-            "url": "https://t.me/s/astrapress"
+            "text": "https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/",
+            "url": "https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/"
           }
         ],
-        "notes": "War-crimes investigation opened per prosecutor",
-        "source_type": "Official prosecutor and OVA statements relayed by national, regional and independent media",
+        "notes": "Which nuclear plants and output reduction not stated",
+        "source_type": "Official ministry and presidential statements with media reporting",
         "original_source": {
-          "name": "Zaporizhzhia Oblast Prosecutor",
-          "url": "https://gp.gov.ua/ua/posts/troje-zagiblix-ta-visim-poranenix-unaslidok-ataki-na-zaporizzya-rozpocato-rozsliduvannya-vojennogo-zlocinu"
+          "name": "Energy Ministry via Kyiv Info",
+          "url": "https://kyiv-info.com.ua/en/news/masovana-ataka-30-hrudnya-enerhetyka-aes-znyzyly-potuzhnist"
         }
-      }
-    ]
-  },
-  "top_recent": {
-    "pulled_range_label": "December 27 to 29, 2026",
-    "events": [
+      },
       {
         "id": "EVT-1972",
         "title": "Ukrainian Forces Struck The Henichesk Old Railway Bridge",
-        "description": "Ukrainian forces struck the Henichesk old railway bridge over the Tonka Strait on Dec 29 evening, which occupation forces had begun using as an alternative road link to Crimea. Occupation head Saldo admitted serious lattice damage and claimed at least 30 UAVs in the attack.",
+        "description": "Ukrainian forces struck the Henichesk old railway bridge over the Tonka Strait on Dec 29 evening, which occupation forces had begun using as an alternative road link to Crimea. Occupation head Saldo admitted serious lattice damage and claimed at least 30 UAVs in the attack. Update Dec 30: Saldo restricted Henichesk to Arabat Spit transport to daylight only citing high UAV activity, admitting continued disruption after the bridge strike.",
         "significance_score": 8,
-        "significance_note": "Storyline linkage plus two and enemy admission on a Crimea alternative-route bridge, confirmed strike.",
+        "significance_note": "Storyline linkage plus two and enemy admission on a Crimea alternative-route bridge, confirmed strike and daylight-only crossing.",
         "grade": "Confirmed",
         "event_date": "Dec 29, 2026 evening Kyiv time",
         "event_date_short": "Dec 29, 2026",
@@ -453,11 +383,11 @@
         "casualties_killed": "Not reported",
         "casualties_injured": "Not reported",
         "military_vs_civilian": "Military logistics target",
-        "damage": "Serious damage to lattice structures per Saldo via relays",
+        "damage": "Serious damage to lattice structures per Saldo, Henichesk to Arabat Spit transport restricted to daylight only from Dec 30 per Saldo",
         "verification_evidence": "Enemy admission by Saldo plus Ukrainian reporting of same strike",
-        "conflicting_claims": "UAV count is Saldo only",
+        "conflicting_claims": "Saldo called bridge not in service against Ukrainian reporting of alternative-route use, daylight restriction admits continued disruption",
         "confidence": "High for strike, medium for damage extent",
-        "additional_sources": "Charter97 https://charter97.link/en/news/2026/12/29/710504/ and relay https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants",
+        "additional_sources": "Charter97 https://charter97.link/en/news/2026/12/29/710504/ and relay https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants Restriction https://www.ukr.net/news/details/russianaggression/121221943.html",
         "additional_source_segments": [
           {
             "text": "Charter97 "
@@ -472,6 +402,178 @@
           {
             "text": "https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants",
             "url": "https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants"
+          },
+          {
+            "text": " Restriction "
+          },
+          {
+            "text": "https://www.ukr.net/news/details/russianaggression/121221943.html",
+            "url": "https://www.ukr.net/news/details/russianaggression/121221943.html"
+          }
+        ],
+        "notes": "Storyline linkage to Crimea isolation bridge campaign after Dec 21 to 23 Henichesk and Syvash strikes",
+        "source_type": "Monitoring channel citing occupation official admission",
+        "original_source": {
+          "name": "Exilenova plus",
+          "url": "https://t.me/exilenova_plus/36524"
+        }
+      }
+    ]
+  },
+  "top_recent": {
+    "pulled_range_label": "December 28 to 30, 2026",
+    "events": [
+      {
+        "id": "EVT-2015",
+        "title": "Russia Launched About 55 Missiles And 350 Drones From Dec 29 Evening",
+        "description": "Russia launched about 55 missiles and 350 drones from Dec 29 evening to Dec 30 late morning, and Ukraine downed only two of fifteen ballistic-trajectory missiles. Air Force spokesman Ihnat cited a PAC-3 Patriot interceptor shortage and confirmed Kinzhal use in the wave.",
+        "significance_score": 9,
+        "significance_note": "Largest pre-truce wave with ballistic interception failure admitted, confirmed occurrence.",
+        "grade": "Confirmed",
+        "event_date": "Dec 29, 2026 18:00 to Dec 30, 2026 11:30 Kyiv time, plus midday wave 12:00 to 12:40 Kyiv time",
+        "event_date_short": "Dec 29, 2026",
+        "reported_date": "Dec 30, 2026",
+        "date_pulled": "Dec 30, 2026",
+        "date_pulled_iso": "2026-12-30",
+        "location": "Ukraine nationwide, main targets energy, heating and water per President Zelensky",
+        "country": "Ukraine",
+        "category": "Air & Missile Warfare",
+        "subcategory": "Mass strike wave / air defence",
+        "event_type": "Combined mass missile and drone strike",
+        "target": "Energy, heating and water infrastructure per Ukrainian officials, military-industrial sites claimed by Russian MoD",
+        "perpetrator": "Russia attributed by Ukrainian Air Force and President Zelensky",
+        "weapon": "15 ballistic-trajectory missiles and 40 cruise missiles and 350 drones, 280 jet-powered, per Air Force preliminary tally",
+        "casualties_killed": "Not reported in tally, local tolls logged separately",
+        "casualties_injured": "Not reported in tally",
+        "military_vs_civilian": "Military strike on infrastructure with civilian impact",
+        "damage": "Air Force claimed 2 of 15 ballistic, 38 of 40 cruise and 310 of 350 drones downed or suppressed, plus 4 cruise and 3 Filin missiles destroyed at midday",
+        "verification_evidence": "Both sides report the mass strike and wire reporting aligns on impacts, exact launch counts are Air Force only",
+        "conflicting_claims": "Monitoring-channel target breakdowns sum above fifteen ballistic missiles and are estimates only",
+        "confidence": "High occurrence, medium counts",
+        "additional_sources": "Air Force https://t.me/s/kpszsu and AAP https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap",
+        "additional_source_segments": [
+          {
+            "text": "Air Force "
+          },
+          {
+            "text": "https://t.me/s/kpszsu",
+            "url": "https://t.me/s/kpszsu"
+          },
+          {
+            "text": " and AAP "
+          },
+          {
+            "text": "https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap",
+            "url": "https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap"
+          }
+        ],
+        "notes": "Supersedes unverified wider-wave entry, specific HPP hits remain unconfirmed",
+        "source_type": "Official tally with wire reporting, Russian MoD confirmed a massive strike",
+        "original_source": {
+          "name": "Ukrainian Air Force via Suspilne",
+          "url": "https://t.me/s/suspilnenews/81892"
+        }
+      },
+      {
+        "id": "EVT-2016",
+        "title": "Overnight Strikes Caused A Systemic Grid Emergency",
+        "description": "Overnight strikes caused a systemic grid emergency, forcing nuclear plants to cut output and leaving over 420,000 families without electricity at midday. Odesa power was later reported fully restored while restoration elsewhere was gradual.",
+        "significance_score": 8,
+        "significance_note": "Systemic grid strike forcing nuclear output cuts, confirmed by multiple officials.",
+        "grade": "Confirmed",
+        "event_date": "Night and morning Dec 30, 2026, ministry briefing late morning Kyiv time",
+        "event_date_short": "Dec 30, 2026",
+        "reported_date": "Dec 30, 2026",
+        "date_pulled": "Dec 30, 2026",
+        "date_pulled_iso": "2026-12-30",
+        "location": "Twelve regions including Kyiv and Dnipropetrovsk, Donetsk, Zhytomyr, Zaporizhzhia, Kirovohrad, Mykolaiv, Odesa, Sumy, Kharkiv, Kherson and Poltava oblasts",
+        "country": "Ukraine",
+        "category": "Deep Strike & Strategic Infrastructure",
+        "subcategory": "Energy infrastructure",
+        "event_type": "Strikes on power system",
+        "target": "Power plants, substations and overhead lines per Energy Ministry",
+        "perpetrator": "Russia attributed by Energy Ministry and President Zelensky",
+        "weapon": "Missiles and drones in the overnight mass wave",
+        "casualties_killed": "Not reported for energy sites",
+        "casualties_injured": "Not reported for energy sites",
+        "military_vs_civilian": "Civilian infrastructure impact",
+        "damage": "Nuclear plants forced to reduce generation per First Deputy Energy Minister Artem Nekrasov, over 420,000 families without power at midday per Zelensky, water problems in three regions",
+        "verification_evidence": "Energy Ministry, Ukrenergo relays, Zelensky and Moldova ministry align on outages and nuclear output cut",
+        "conflicting_claims": "Nine versus twelve regions reflects time and scope of emergency cuts against any consumers out",
+        "confidence": "High",
+        "additional_sources": "Suspilne https://t.me/s/suspilnenews and Explainer https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/",
+        "additional_source_segments": [
+          {
+            "text": "Suspilne "
+          },
+          {
+            "text": "https://t.me/s/suspilnenews",
+            "url": "https://t.me/s/suspilnenews"
+          },
+          {
+            "text": " and Explainer "
+          },
+          {
+            "text": "https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/",
+            "url": "https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/"
+          }
+        ],
+        "notes": "Which nuclear plants and output reduction not stated",
+        "source_type": "Official ministry and presidential statements with media reporting",
+        "original_source": {
+          "name": "Energy Ministry via Kyiv Info",
+          "url": "https://kyiv-info.com.ua/en/news/masovana-ataka-30-hrudnya-enerhetyka-aes-znyzyly-potuzhnist"
+        }
+      },
+      {
+        "id": "EVT-1972",
+        "title": "Ukrainian Forces Struck The Henichesk Old Railway Bridge",
+        "description": "Ukrainian forces struck the Henichesk old railway bridge over the Tonka Strait on Dec 29 evening, which occupation forces had begun using as an alternative road link to Crimea. Occupation head Saldo admitted serious lattice damage and claimed at least 30 UAVs in the attack. Update Dec 30: Saldo restricted Henichesk to Arabat Spit transport to daylight only citing high UAV activity, admitting continued disruption after the bridge strike.",
+        "significance_score": 8,
+        "significance_note": "Storyline linkage plus two and enemy admission on a Crimea alternative-route bridge, confirmed strike and daylight-only crossing.",
+        "grade": "Confirmed",
+        "event_date": "Dec 29, 2026 evening Kyiv time",
+        "event_date_short": "Dec 29, 2026",
+        "reported_date": "Dec 29, 2026",
+        "date_pulled": "Dec 29, 2026",
+        "date_pulled_iso": "2026-12-29",
+        "location": "Henichesk old railway bridge over Tonka Strait toward Arabat Spit, occupied Kherson Oblast",
+        "country": "Ukraine",
+        "category": "Deep Strike & Strategic Infrastructure",
+        "subcategory": "Logistics & depots",
+        "event_type": "Strike on logistics bridge",
+        "target": "Old railway crossing used as alternative road route to Crimea after road bridge damage per Exilenova plus",
+        "perpetrator": "Ukraine attributed by Exilenova plus and occupation head Saldo",
+        "weapon": "UAVs, at least 30 claimed by Saldo",
+        "casualties_killed": "Not reported",
+        "casualties_injured": "Not reported",
+        "military_vs_civilian": "Military logistics target",
+        "damage": "Serious damage to lattice structures per Saldo, Henichesk to Arabat Spit transport restricted to daylight only from Dec 30 per Saldo",
+        "verification_evidence": "Enemy admission by Saldo plus Ukrainian reporting of same strike",
+        "conflicting_claims": "Saldo called bridge not in service against Ukrainian reporting of alternative-route use, daylight restriction admits continued disruption",
+        "confidence": "High for strike, medium for damage extent",
+        "additional_sources": "Charter97 https://charter97.link/en/news/2026/12/29/710504/ and relay https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants Restriction https://www.ukr.net/news/details/russianaggression/121221943.html",
+        "additional_source_segments": [
+          {
+            "text": "Charter97 "
+          },
+          {
+            "text": "https://charter97.link/en/news/2026/12/29/710504/",
+            "url": "https://charter97.link/en/news/2026/12/29/710504/"
+          },
+          {
+            "text": " and relay "
+          },
+          {
+            "text": "https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants",
+            "url": "https://uklio.com/en/post/railway-bridge-in-henichesk-struck-used-by-occupants"
+          },
+          {
+            "text": " Restriction "
+          },
+          {
+            "text": "https://www.ukr.net/news/details/russianaggression/121221943.html",
+            "url": "https://www.ukr.net/news/details/russianaggression/121221943.html"
           }
         ],
         "notes": "Storyline linkage to Crimea isolation bridge campaign after Dec 21 to 23 Henichesk and Syvash strikes",
@@ -484,9 +586,9 @@
       {
         "id": "EVT-1971",
         "title": "Four Ballistic Explosions Struck Kyiv About 00:15 Kyiv Time On Dec 30",
-        "description": "Four ballistic explosions struck Kyiv about 00:15 Kyiv time on Dec 30, hitting a social services building in Dniprovskyi district and injuring three people, with a second wave about two hours later. It opened the mass strike Ukrainian intelligence had warned of, with the roughly 70-missile figure a warning count and not missiles fired.",
+        "description": "Four ballistic explosions struck Kyiv about 00:15 Kyiv time on Dec 30, hitting a social services building in Dniprovskyi district and injuring three people, with a second wave about two hours later. It opened the mass strike Ukrainian intelligence had warned of, with the roughly 70-missile figure a warning count and not missiles fired. Update Dec 30 morning: Kyiv injured rose to six aged 14 to 89 per National Police, with no Kyiv deaths reported and Desnianskyi debris including an unexploded warhead.",
         "significance_score": 8,
-        "significance_note": "Ballistic strike on the capital hours before the New Year truce, confirmed impacts with preliminary toll.",
+        "significance_note": "Ballistic strike on the capital hours before the New Year truce, confirmed impacts and six injured.",
         "grade": "Confirmed",
         "event_date": "Dec 30, 2026 about 00:15 Kyiv time, second wave about 02:17 to 02:30 Kyiv time",
         "event_date_short": "Dec 30, 2026",
@@ -502,13 +604,13 @@
         "perpetrator": "Russia attributed by Kyiv mayor and city military administration",
         "weapon": "Ballistic missiles, type not officially specified",
         "casualties_killed": "Not reported",
-        "casualties_injured": "Injured 3 per Kyiv City Military Administration",
+        "casualties_injured": "Injured 6 aged 14 to 89 per National Police about 09:00 Kyiv time Dec 30, earlier mayor and DSNS said 4 including a 14-year-old",
         "military_vs_civilian": "Civilian",
-        "damage": "Social services building hit, parking building damaged, garage complex debris and brief electricity disruption per mayor and media",
+        "damage": "Social services building hit in Dniprovskyi, garage cooperative fire 400 square metres in Darnytskyi, Desnianskyi drone debris with unexploded warhead, apartment and parking damage per mayor and police",
         "verification_evidence": "Mayor, city administration, AFP and Kyiv Independent align on impacts and three injured",
-        "conflicting_claims": "Missile count and type unconfirmed, relay claims of six to eight Iskander-M not adopted",
-        "confidence": "High for strike, low for weapon count",
-        "additional_sources": "Kyiv Independent https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/ and ASTRA https://t.me/s/astrapress and Suspilne https://t.me/s/suspilnenews",
+        "conflicting_claims": "Injured count rose 3 to 4 to 6 during Dec 30 morning, later police figure supersedes",
+        "confidence": "High for strike and latest toll at cutoff",
+        "additional_sources": "Kyiv Independent https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/ and ASTRA https://t.me/s/astrapress and Suspilne https://t.me/s/suspilnenews Police update via Explainer https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/",
         "additional_source_segments": [
           {
             "text": "Kyiv Independent "
@@ -530,6 +632,13 @@
           {
             "text": "https://t.me/s/suspilnenews",
             "url": "https://t.me/s/suspilnenews"
+          },
+          {
+            "text": " Police update via Explainer "
+          },
+          {
+            "text": "https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/",
+            "url": "https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/"
           }
         ],
         "notes": "Preliminary toll, attack still developing at cutoff, truce due Dec 30 23:01 Kyiv time per Ukrainian reporting",
@@ -542,9 +651,9 @@
       {
         "id": "EVT-1935",
         "title": "Strike Destroyed The Fourth And Fifth Floors Of A Zaporizhzhia",
-        "description": "A strike destroyed the fourth and fifth floors of a Zaporizhzhia dormitory on Dec 29 late morning, killing two women recovered from rubble by evening and injuring nine people at the dormitory, per OVA, police and SES. City-wide Dec 29 toll reached five killed and at least 22 injured, reconciling the morning unreconciled total.",
+        "description": "A strike destroyed the fourth and fifth floors of a Zaporizhzhia dormitory on Dec 29 late morning, killing two women recovered from rubble by evening and injuring nine people at the dormitory, per OVA, police and SES. City-wide Dec 29 toll reached five killed and at least 22 injured, reconciling the morning unreconciled total. Update Dec 30 morning: Ivan Fedorov put the Dec 29 Zaporizhzhia Oblast final aggregate at 825 strikes on 54 settlements, five killed and twenty-four injured including two children.",
         "significance_score": 8,
-        "significance_note": "Dormitory strike killed two women and injured nine in the Dec 29 city cluster, confirmed final toll.",
+        "significance_note": "Dormitory strike killed two women and injured nine in the Dec 29 cluster, confirmed final oblast toll five killed and twenty-four injured.",
         "grade": "Confirmed",
         "event_date": "Dec 29, 2026 late morning Kyiv time, OVA first reported about 11:31",
         "event_date_short": "Dec 29, 2026",
@@ -560,13 +669,13 @@
         "perpetrator": "Russia attributed by Zaporizhzhia OVA",
         "weapon": "Not reported",
         "casualties_killed": "Killed 2 at dormitory, women aged 70 and 66 recovered from rubble per OVA, police and SES, city Dec 29 toll 5 killed",
-        "casualties_injured": "Injured 9 at dormitory, 3 men and 6 women per OVA, SES and police, city Dec 29 at least 22 injured including one child per Suspilne",
+        "casualties_injured": "Injured 9 at dormitory per OVA, SES and police, Zaporizhzhia Oblast Dec 29 final aggregate 24 injured including 2 children per Ivan Fedorov Dec 30",
         "military_vs_civilian": "Civilian",
-        "damage": "Dormitory fourth and fifth floors destroyed with fire, gas station fuel tanker and cars burned, 51 residential buildings damaged city-wide Dec 29 per city council preliminary count",
+        "damage": "Dormitory fourth and fifth floors destroyed with fire, gas station tanker and cars burned, oblast Dec 29 aggregate 825 strikes on 54 settlements and 209 damage reports per Fedorov",
         "verification_evidence": "OVA, police, SES, city council and Suspilne align on final dormitory figures and city toll",
-        "conflicting_claims": "Interim counts superseded, dormitory injured rose 4 to 9 and city injured 15 to 22 during Dec 29",
+        "conflicting_claims": "City injured at least 22 on Dec 29 evening superseded by oblast final aggregate 24 injured, do not sum local and aggregate tolls",
         "confidence": "High for toll as of 20:50 Kyiv time Dec 29",
-        "additional_sources": "Suspilne Zaporizhzhya https://t.me/suspilnezaporizhzhya/66920 and OperativnoZSU https://t.me/operativnoZSU/229627 and ASTRA https://t.me/s/astrapress",
+        "additional_sources": "Suspilne Zaporizhzhya https://t.me/suspilnezaporizhzhya/66920 and OperativnoZSU https://t.me/operativnoZSU/229627 and ASTRA https://t.me/s/astrapress Final aggregate https://www.ukr.net/news/details/russianaggression/121221800.html",
         "additional_source_segments": [
           {
             "text": "Suspilne Zaporizhzhya "
@@ -588,6 +697,13 @@
           {
             "text": "https://t.me/s/astrapress",
             "url": "https://t.me/s/astrapress"
+          },
+          {
+            "text": " Final aggregate "
+          },
+          {
+            "text": "https://www.ukr.net/news/details/russianaggression/121221800.html",
+            "url": "https://www.ukr.net/news/details/russianaggression/121221800.html"
           }
         ],
         "notes": "Russian mercenary-housing claim in one relay is unsubstantiated and not adopted",
@@ -772,254 +888,168 @@
         }
       },
       {
-        "id": "EVT-1849",
-        "title": "Russia Launched 161 Attack Drones During The Day On Dec 27",
-        "description": "Russia launched 161 attack drones during the day on Dec 27, 129 of them jet-powered, and Ukrainian air defences downed or suppressed 127 by 18:30 Kyiv time per the Air Force. It was the second straight daytime raid after 187 drones on Dec 26 and the 229-drone overnight wave, with fatal impacts in Kyiv, Mykolaiv and Kovel corroborating the scale while exact counts remain Air Force figures.",
+        "id": "EVT-2014",
+        "title": "Strike On Lgov On Dec 30 Morning Killed Ten People And Injured",
+        "description": "A strike on Lgov on Dec 30 morning killed ten people and injured twenty-seven, with rubble clearance continuing and the toll raised from an initial three killed and eleven injured. Ukrainian authorities had not commented in reporting found, hours before the New Year truce.",
         "significance_score": 8,
-        "significance_note": "Confirmed second consecutive daytime jet-drone raid with storyline linkage to the post-truce energy and civilian strike campaign..",
-        "grade": "Confirmed",
-        "event_date": "Dec 27, 2026 07:00 to 18:30 Kyiv time tally, up to 20 still airborne at tally",
-        "event_date_short": "Dec 27, 2026",
-        "reported_date": "Dec 27, 2026",
-        "date_pulled": "Dec 27, 2026",
-        "date_pulled_iso": "2026-12-27",
-        "location": "Ukraine nationwide",
-        "country": "Ukraine",
-        "category": "Air & Missile Warfare",
-        "subcategory": "Mass strike wave / air defence",
-        "event_type": "Mass drone strike wave and air defence",
-        "target": "Residential, energy and civilian infrastructure, impacts in Kyiv, Mykolaiv, Kovel and elsewhere logged separately",
-        "perpetrator": "Russia attributed by Ukrainian Air Force",
-        "weapon": "161 Shahed-type attack UAVs including 129 jet-powered, plus Gerbera and Parodiya decoys per Air Force",
-        "casualties_killed": "Not reported in Air Force tally, regional deaths logged separately",
-        "casualties_injured": "Not reported in Air Force tally, regional injuries logged separately",
-        "military_vs_civilian": "Mixed civilian and infrastructure, unspecified in tally",
-        "damage": "127 UAVs downed or suppressed including 101 jet-powered claimed by Air Force, hits at 17 locations, preliminary figures",
-        "verification_evidence": "Multi-city OVA and DSNS impact reports and ISW recording corroborate a nationwide daytime wave, launch and interception counts are Air Force attributed only",
-        "conflicting_claims": "Preliminary tally with attack ongoing, no Russian count retrieved",
-        "confidence": "High for wave and scale, medium for exact counts",
-        "additional_sources": "Censor https://t.me/censor_net/113154 and ISW https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-27-2026/ and relay https://www.ukr.net/news/details/russianaggression/121184309.html",
-        "additional_source_segments": [
-          {
-            "text": "Censor "
-          },
-          {
-            "text": "https://t.me/censor_net/113154",
-            "url": "https://t.me/censor_net/113154"
-          },
-          {
-            "text": " and ISW "
-          },
-          {
-            "text": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-27-2026/",
-            "url": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-27-2026/"
-          },
-          {
-            "text": " and relay "
-          },
-          {
-            "text": "https://www.ukr.net/news/details/russianaggression/121184309.html",
-            "url": "https://www.ukr.net/news/details/russianaggression/121184309.html"
-          }
-        ],
-        "notes": "Do not sum with overnight 229 tally or regional casualty ledgers, jet share 80 percent",
-        "source_type": "Official statement relayed by national media, ISW analytical relay",
-        "original_source": {
-          "name": "Ukrainian Air Force via Ukrinform",
-          "url": "https://t.me/ukrinform_news/175341"
-        }
-      },
-      {
-        "id": "EVT-1848",
-        "title": "Large Fire Broke Out At The Smolensk Aviation Plant After A Missile",
-        "description": "A large fire broke out at the Smolensk Aviation Plant after a missile and drone alert on the evening of Dec 27, with ASTRA confirming the fire location from eyewitness imagery and RVvoenkor acknowledging Smolensk was attacked and burning. On Dec 28 Governor Vasily Anokhin confirmed an industrial facility was damaged with no one killed or injured, without naming the plant, while weapon type and production damage remain unestablished and the Russian MoD overnight tally omitted Smolensk Oblast. Update Dec 28 evening: General Staff Dec 28 claimed the Smolensk Aviation Plant makes Kh-59M2 and M2A missiles, Kh-101 fuselages, nose cones and wings and Kh-58UShK components and repairs Su-25 aircraft, with explosions and fire on the territory and scale being clarified. A wartranslated relay claiming missiles and ambulances conflicts with the drone account and governor no-casualty relay and is not relied on.",
-        "significance_score": 8,
-        "significance_note": "Confirmed fire at a cruise-missile plant with governor admission, hours after the first all-domestic missile strike, gives strong campaign storyline linkage.",
-        "grade": "Confirmed",
-        "event_date": "Evening Dec 27, 2026, governor drone and missile danger about 22:20 to 23:20 Moscow time, fire footage about 40 minutes later",
-        "event_date_short": "Dec 27, 2026",
-        "reported_date": "Dec 27, 2026",
-        "date_pulled": "Dec 27, 2026",
-        "date_pulled_iso": "2026-12-27",
-        "location": "Smolensk Aviation Plant, Frunze Street, Smolensk",
+        "significance_note": "Mass-casualty strike inside Russia with governor admission, single-source toll.",
+        "grade": "Single-source",
+        "event_date": "Dec 30, 2026 morning Moscow time, toll raised early afternoon",
+        "event_date_short": "Dec 30, 2026",
+        "reported_date": "Dec 30, 2026",
+        "date_pulled": "Dec 30, 2026",
+        "date_pulled_iso": "2026-12-30",
+        "location": "Lgov, Kursk Oblast, plus UAV debris glazing damage in Kursk city",
         "country": "Russia",
-        "category": "Deep Strike & Strategic Infrastructure",
-        "subcategory": "Defence industry",
-        "event_type": "Deep strike on defence industry reported",
-        "target": "SmAZ plant, part of Tactical Missiles Corporation, Kh-59 production and Kh-101 components per HUR reporting",
-        "perpetrator": "Ukraine attributed by Ukrainian OSINT channels and Russian milblogger reporting",
-        "weapon": "Missiles reported, ballistic versus cruise disputed, FP-7 claim not established",
-        "casualties_killed": "Killed none reported by Smolensk governor Vasily Anokhin on Dec 28",
-        "casualties_injured": "Injured none reported by Governor Anokhin on Dec 28",
-        "military_vs_civilian": "Military-industrial target, casualty status unknown",
-        "damage": "Industrial facility damaged per Governor Anokhin, plant not named by governor, large fire on Smolensk Aviation Plant grounds confirmed visually by ASTRA, Exilenova plus interior fire footage, production damage extent unknown",
-        "verification_evidence": "ASTRA visual confirmation of fire inside plant grounds plus governor admission of industrial damage and no casualties, weapon and production damage unresolved",
-        "conflicting_claims": "Ballistic versus cruise missile claims conflict, governor did not name the plant or weapon",
-        "confidence": "High for plant fire, medium for Ukrainian missile attribution, low for weapon model",
-        "additional_sources": "RVvoenkor https://t.me/RVvoenkor/130044 and Forbes governor relay https://www.forbes.ru/biznes/575520-vlasti-smolenskoj-oblasti-soobsili-o-povrezdenii-ob-ekta-promyslennosti-pri-atake-vsu and Exilenova plus https://t.me/exilenova_plus/36489 General Staff https://t.me/GeneralStaffZSU/43306",
+        "category": "Civilian Impact",
+        "subcategory": "Attack on civilians / civilian site",
+        "event_type": "Strike on town centre and energy facility",
+        "target": "Grocery store, police department, disused school and energy facility per governor and milbloggers",
+        "perpetrator": "Ukraine attributed by Kursk Governor Alexander Khinshtein",
+        "weapon": "Drones claimed by Russian authorities and wire relays, type not established",
+        "casualties_killed": "Killed 10, eight civilians and two police officers, per Governor Khinshtein",
+        "casualties_injured": "Injured 27 per Governor Khinshtein, two refused hospitalisation",
+        "military_vs_civilian": "Civilian and police",
+        "damage": "Store and police station collapsed, about 35,000 subscribers in 119 settlements without electricity per Khinshtein",
+        "verification_evidence": "All tolls trace to Khinshtein, milblogger photos show damage but were not independently geolocated here, no Ukrainian confirmation",
+        "conflicting_claims": "Weapon type and substation hit unconfirmed, toll preliminary and may rise",
+        "confidence": "Medium",
+        "additional_sources": "RVvoenkor https://t.me/RVvoenkor/130219 and Forbes https://www.forbes.ru/society/575736-hinstejn-soobsil-o-gibeli-10-celovek-v-rezul-tate-ataki-na-l-gov-kurskoj-oblasti",
         "additional_source_segments": [
           {
             "text": "RVvoenkor "
           },
           {
-            "text": "https://t.me/RVvoenkor/130044",
-            "url": "https://t.me/RVvoenkor/130044"
+            "text": "https://t.me/RVvoenkor/130219",
+            "url": "https://t.me/RVvoenkor/130219"
           },
           {
-            "text": " and Forbes governor relay "
+            "text": " and Forbes "
           },
           {
-            "text": "https://www.forbes.ru/biznes/575520-vlasti-smolenskoj-oblasti-soobsili-o-povrezdenii-ob-ekta-promyslennosti-pri-atake-vsu",
-            "url": "https://www.forbes.ru/biznes/575520-vlasti-smolenskoj-oblasti-soobsili-o-povrezdenii-ob-ekta-promyslennosti-pri-atake-vsu"
-          },
-          {
-            "text": " and Exilenova plus "
-          },
-          {
-            "text": "https://t.me/exilenova_plus/36489",
-            "url": "https://t.me/exilenova_plus/36489"
-          },
-          {
-            "text": " General Staff "
-          },
-          {
-            "text": "https://t.me/GeneralStaffZSU/43306",
-            "url": "https://t.me/GeneralStaffZSU/43306"
+            "text": "https://www.forbes.ru/society/575736-hinstejn-soobsil-o-gibeli-10-celovek-v-rezul-tate-ataki-na-l-gov-kurskoj-oblasti",
+            "url": "https://www.forbes.ru/society/575736-hinstejn-soobsil-o-gibeli-10-celovek-v-rezul-tate-ataki-na-l-gov-kurskoj-oblasti"
           }
         ],
-        "notes": "Second defence-industry plant strike in a day after Karachev, Dec 28 governor update, flag for damage assessment follow-up",
-        "source_type": "Independent Russian investigative outlet using eyewitness imagery, milblogger acknowledgement",
+        "notes": "Enemy admission of mass-casualty hit inside Russia before truce",
+        "source_type": "Russian official statement via independent reporting and milblogger photos",
         "original_source": {
-          "name": "ASTRA",
-          "url": "https://t.me/s/astrapress"
+          "name": "Governor Khinshtein via ASTRA",
+          "url": "https://t.me/astrapress/135336"
         }
       },
       {
-        "id": "EVT-1817",
-        "title": "Morning Drone Strikes Hit A Five-storey Apartment Building",
-        "description": "Morning drone strikes hit a five-storey apartment building and a private house in Kremenchuk, destroying the top two floors. The toll rose through the day to two killed and 28 injured including a child by midnight, with six people rescued. Update Dec 28 evening: Toll rose to three killed after a body was found, per Suspilne aggregate, injured figure remains 28 including a child per DSNS Poltava.",
+        "id": "EVT-1874",
+        "title": "Ukrainian General Staff And President Zelenskyy Publicly Warned",
+        "description": "The Ukrainian General Staff and President Zelenskyy publicly warned Russia is preparing a massive missile strike within about 48 hours, with roughly 70 missiles aimed at energy, water and transport infrastructure. The warning is a Ukrainian intelligence assertion, not an occurred strike, and monitor sub-claims about Kh-101 numbers are weaker than the official statement. Update Dec 28 evening: Zelenskyy evening address Dec 28 said air-defence interceptor deliveries have stalled including a previously agreed large NASAMS package, and appealed to the US and Europe to protect the New Year truce. No mass missile launch was reported by the evening cutoff.",
         "significance_score": 8,
-        "significance_note": "Confirmed mass-casualty residential strike with two killed and 28 injured in central Ukraine, repeat-target storyline.",
-        "grade": "Confirmed",
-        "event_date": "Dec 27, 2026 morning Kyiv time, first hit reported 10:47 and second 11:14, toll updates to 00:00 Kyiv time Dec 28",
-        "event_date_short": "Dec 27, 2026",
-        "reported_date": "Dec 27, 2026",
-        "date_pulled": "Dec 27, 2026",
-        "date_pulled_iso": "2026-12-27",
-        "location": "Kremenchuk, Poltava Oblast",
-        "country": "Ukraine",
-        "category": "Civilian Impact",
-        "subcategory": "Strike on residential area",
-        "event_type": "Drone strikes on residential buildings",
-        "target": "Five-storey apartment building and private house",
-        "perpetrator": "Russia attributed by Poltava OVA and DSNS",
-        "weapon": "Attack UAVs, reactive type claimed in some relays and not independently established",
-        "casualties_killed": "Killed 3 per Suspilne aggregate Dec 28 evening after a body was found, superseding 2 killed at 00:00 Kyiv time Dec 28",
-        "casualties_injured": "Injured 28 including 1 child per DSNS Poltava at 00:00 Kyiv time Dec 28, evening OVA figure was 29 injured including a child with 8 hospitalised",
-        "military_vs_civilian": "Civilian",
-        "damage": "Fourth and fifth floors of the apartment building destroyed with fire, private house destroyed and neighbouring homes damaged, six people rescued per DSNS",
-        "verification_evidence": "OVA, mayor and DSNS converge on two residential hits, one death and five rescued",
-        "conflicting_claims": "Injured total evolved from 1 to 11 to 26 to 29 in the evening and 28 with a second death at midnight, latest DSNS figure used with attribution",
-        "confidence": "High for strikes and toll as reported at midnight",
-        "additional_sources": "ASTRA https://t.me/astrapress/135032 and Suspilne https://t.me/s/suspilnenews/81736 and relay https://ua4.news/en/news/2026/12/kremenchuk-drone-attack-injured-rises-to-29-child/ and DSNS update https://www.ukr.net/news/details/russianaggression/121185645.html",
-        "additional_source_segments": [
-          {
-            "text": "ASTRA "
-          },
-          {
-            "text": "https://t.me/astrapress/135032",
-            "url": "https://t.me/astrapress/135032"
-          },
-          {
-            "text": " and Suspilne "
-          },
-          {
-            "text": "https://t.me/s/suspilnenews/81736",
-            "url": "https://t.me/s/suspilnenews/81736"
-          },
-          {
-            "text": " and relay "
-          },
-          {
-            "text": "https://ua4.news/en/news/2026/12/kremenchuk-drone-attack-injured-rises-to-29-child/",
-            "url": "https://ua4.news/en/news/2026/12/kremenchuk-drone-attack-injured-rises-to-29-child/"
-          },
-          {
-            "text": " and DSNS update "
-          },
-          {
-            "text": "https://www.ukr.net/news/details/russianaggression/121185645.html",
-            "url": "https://www.ukr.net/news/details/russianaggression/121185645.html"
-          }
-        ],
-        "notes": "Second Kremenchuk residential attack in a month per ASTRA",
-        "source_type": "OVA, mayor and emergency service statements relayed",
-        "original_source": {
-          "name": "Poltava OVA and DSNS via relays",
-          "url": "https://ua4.news/en/news/2026/12/kremenchuk-russian-drone-attack-one-killed-five-rescued/"
-        }
-      },
-      {
-        "id": "EVT-1814",
-        "title": "Russia Launched 229 Attack Drones From The Evening Of Dec 26",
-        "description": "Russia launched 229 attack drones from the evening of Dec 26, 144 of them jet-powered, and Ukrainian air defences downed or suppressed 192 by 08:00 Kyiv time per the Air Force. Regional officials independently reported impacts from Kryvyi Rih and Kharkiv Oblast to Odesa and western Ukraine, corroborating the scale while the exact launch and interception counts remain Air Force figures. The tally window overlaps Dec 26 evening strikes already logged, so its totals are not additive with the daytime tally.",
-        "significance_score": 8,
-        "significance_note": "Confirmed post-truce mass wave dominated by jet Shaheds with storyline linkage to the energy campaign and pre-New Year strike warning..",
-        "grade": "Confirmed",
-        "event_date": "Dec 26, 2026 18:00 Kyiv time to Dec 27, 2026 08:00 Kyiv time tally, attack continuing with about 15 still airborne",
-        "event_date_short": "Dec 26, 2026",
-        "reported_date": "Dec 27, 2026",
-        "date_pulled": "Dec 27, 2026",
-        "date_pulled_iso": "2026-12-27",
-        "location": "Ukraine nationwide, launches from Orel, Bryansk, Millerovo and Primorsko-Akhtarsk in Russia, occupied Donetsk and Hvardiiske in occupied Crimea per Air Force",
+        "significance_note": "Storyline linkage, warned mass strike plus admitted interceptor shortage including NASAMS package, single-source specifics.",
+        "grade": "Single-source",
+        "event_date": "Forecast for 48 hours from Dec 28, 2026, reported morning Dec 28",
+        "event_date_short": "Dec 28, 2026",
+        "reported_date": "Dec 28, 2026",
+        "date_pulled": "Dec 28, 2026",
+        "date_pulled_iso": "2026-12-28",
+        "location": "Ukraine nationwide, energy, water and transport targets named",
         "country": "Ukraine",
         "category": "Air & Missile Warfare",
         "subcategory": "Mass strike wave / air defence",
-        "event_type": "Mass drone strike wave and air defence",
-        "target": "Energy, residential and civilian infrastructure across at least eight oblasts per Zelenskyy",
-        "perpetrator": "Russia attributed by Ukrainian Air Force",
-        "weapon": "229 Shahed-type attack UAVs including 144 jet-powered, plus Gerbera and Parodiya decoys per Air Force",
-        "casualties_killed": "Not reported in Air Force tally, regional deaths logged separately",
-        "casualties_injured": "Not reported in Air Force tally, regional injuries logged separately",
-        "military_vs_civilian": "Mixed civilian and infrastructure, unspecified in tally",
-        "damage": "192 UAVs downed or suppressed including 112 jet-powered claimed by Air Force, hits at 24 locations and debris at 9 locations, preliminary figures",
-        "verification_evidence": "Multi-oblast OVA and DSNS impact reports corroborate a nationwide wave, launch and interception counts are Air Force attributed only",
-        "conflicting_claims": "Preliminary tally with attack ongoing, jet interception share lower than other types in Air Force figures, no Russian count retrieved",
-        "confidence": "High for wave and scale, medium for exact counts",
-        "additional_sources": "ArmyInform relay https://www.ukr.net/news/details/russianaggression/121177001.html and Kyiv Post cluster https://my.ua/en/news/cluster/2026-12-27-russian-strikes-kill-civilians-cut-power-across-ukraine and intelslava relay https://t.me/s/intelslava",
+        "event_type": "Strike warning and intelligence claim",
+        "target": "Critical and civilian infrastructure per General Staff and Zelenskyy",
+        "perpetrator": "Russia per Ukrainian General Staff and Zelenskyy citing intelligence",
+        "weapon": "About 70 missiles of various types claimed in preparation, hundreds of drones possible per Sybiha relay, monitor claim of at least 48 Kh-101 prepared is weaker",
+        "casualties_killed": "Not applicable, prospective warning",
+        "casualties_injured": "Not applicable, prospective warning",
+        "military_vs_civilian": "Infrastructure, casualty status not applicable",
+        "damage": "No damage yet, Ukraine appealed for expedited interceptor deliveries",
+        "verification_evidence": "Official statements only, relays are not independent confirmation of Russian intent",
+        "conflicting_claims": "No Russian confirmation retrieved, Kh-101 sub-count monitor-sourced Delivery-stall specifics are Ukrainian official claim with no US or European confirmation retrieved.",
+        "confidence": "Medium as a warning, unverifiable as intent",
+        "additional_sources": "Suspilne News https://t.me/s/suspilnenews and ASTRA https://t.me/astrapress/135150 and RVvoenkor https://t.me/RVvoenkor/130087",
         "additional_source_segments": [
           {
-            "text": "ArmyInform relay "
+            "text": "Suspilne News "
           },
           {
-            "text": "https://www.ukr.net/news/details/russianaggression/121177001.html",
-            "url": "https://www.ukr.net/news/details/russianaggression/121177001.html"
+            "text": "https://t.me/s/suspilnenews",
+            "url": "https://t.me/s/suspilnenews"
           },
           {
-            "text": " and Kyiv Post cluster "
+            "text": " and ASTRA "
           },
           {
-            "text": "https://my.ua/en/news/cluster/2026-12-27-russian-strikes-kill-civilians-cut-power-across-ukraine",
-            "url": "https://my.ua/en/news/cluster/2026-12-27-russian-strikes-kill-civilians-cut-power-across-ukraine"
+            "text": "https://t.me/astrapress/135150",
+            "url": "https://t.me/astrapress/135150"
           },
           {
-            "text": " and intelslava relay "
+            "text": " and RVvoenkor "
           },
           {
-            "text": "https://t.me/s/intelslava",
-            "url": "https://t.me/s/intelslava"
+            "text": "https://t.me/RVvoenkor/130087",
+            "url": "https://t.me/RVvoenkor/130087"
           }
         ],
-        "notes": "Do not sum with Dec 26 daytime 187 tally or regional casualty ledgers",
-        "source_type": "Official statement relayed by national media, regional official reports",
+        "notes": "Watch evening and next morning runs for the strike itself, do not log forecast as impact",
+        "source_type": "Official Ukrainian warning relayed by Ukrainian and Russian channels",
         "original_source": {
-          "name": "Ukrainian Air Force via Ukrinform",
-          "url": "https://www.ukr.net/news/details/russianaggression/121176175.html"
+          "name": "General Staff of Ukraine",
+          "url": "https://t.me/GeneralStaffZSU/43305"
         }
       }
     ]
   },
   "alerts": [
+    {
+      "id": "EVT-2015",
+      "title": "Russia Launched About 55 Missiles And 350 Drones From Dec 29 Evening",
+      "description": "Russia launched about 55 missiles and 350 drones from Dec 29 evening to Dec 30 late morning, and Ukraine downed only two of fifteen ballistic-trajectory missiles. Air Force spokesman Ihnat cited a PAC-3 Patriot interceptor shortage and confirmed Kinzhal use in the wave.",
+      "significance_score": 9,
+      "significance_note": "Largest pre-truce wave with ballistic interception failure admitted, confirmed occurrence.",
+      "grade": "Confirmed",
+      "event_date": "Dec 29, 2026 18:00 to Dec 30, 2026 11:30 Kyiv time, plus midday wave 12:00 to 12:40 Kyiv time",
+      "event_date_short": "Dec 29, 2026",
+      "reported_date": "Dec 30, 2026",
+      "date_pulled": "Dec 30, 2026",
+      "date_pulled_iso": "2026-12-30",
+      "location": "Ukraine nationwide, main targets energy, heating and water per President Zelensky",
+      "country": "Ukraine",
+      "category": "Air & Missile Warfare",
+      "subcategory": "Mass strike wave / air defence",
+      "event_type": "Combined mass missile and drone strike",
+      "target": "Energy, heating and water infrastructure per Ukrainian officials, military-industrial sites claimed by Russian MoD",
+      "perpetrator": "Russia attributed by Ukrainian Air Force and President Zelensky",
+      "weapon": "15 ballistic-trajectory missiles and 40 cruise missiles and 350 drones, 280 jet-powered, per Air Force preliminary tally",
+      "casualties_killed": "Not reported in tally, local tolls logged separately",
+      "casualties_injured": "Not reported in tally",
+      "military_vs_civilian": "Military strike on infrastructure with civilian impact",
+      "damage": "Air Force claimed 2 of 15 ballistic, 38 of 40 cruise and 310 of 350 drones downed or suppressed, plus 4 cruise and 3 Filin missiles destroyed at midday",
+      "verification_evidence": "Both sides report the mass strike and wire reporting aligns on impacts, exact launch counts are Air Force only",
+      "conflicting_claims": "Monitoring-channel target breakdowns sum above fifteen ballistic missiles and are estimates only",
+      "confidence": "High occurrence, medium counts",
+      "additional_sources": "Air Force https://t.me/s/kpszsu and AAP https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap",
+      "additional_source_segments": [
+        {
+          "text": "Air Force "
+        },
+        {
+          "text": "https://t.me/s/kpszsu",
+          "url": "https://t.me/s/kpszsu"
+        },
+        {
+          "text": " and AAP "
+        },
+        {
+          "text": "https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap",
+          "url": "https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap"
+        }
+      ],
+      "notes": "Supersedes unverified wider-wave entry, specific HPP hits remain unconfirmed",
+      "source_type": "Official tally with wire reporting, Russian MoD confirmed a massive strike",
+      "original_source": {
+        "name": "Ukrainian Air Force via Suspilne",
+        "url": "https://t.me/s/suspilnenews/81892"
+      }
+    },
     {
       "id": "EVT-1728",
       "title": "About An Hour After The Christmas Ceasefire Expired At 23:01 Kyiv",
@@ -1394,64 +1424,6 @@
       "original_source": {
         "name": "RVvoenkor relaying Yle and Finnish Defence Forces",
         "url": "https://t.me/s/RVvoenkor"
-      }
-    },
-    {
-      "id": "EVT-1567",
-      "title": "Morning Strikes In Zaporizhzhia Dniprovskyi District Killed A Mother",
-      "description": "Morning strikes in Zaporizhzhia Dniprovskyi district killed a mother and her two daughters and injured two people at a second site. Hospital grounds were also damaged, a day after the Dec 22 evening barrage.",
-      "significance_score": 9,
-      "significance_note": "Confirmed plus two, child deaths and hospital grounds, storyline linkage plus two for repeated Zaporizhzhia mass-casualty mornings..",
-      "grade": "Confirmed",
-      "event_date": "Dec 23, 2026 morning, multiple hits",
-      "event_date_short": "Dec 23, 2026",
-      "reported_date": "Dec 23, 2026",
-      "date_pulled": "Dec 23, 2026",
-      "date_pulled_iso": "2026-12-23",
-      "location": "Dniprovskyi district, Zaporizhzhia, apartment building, private house and hospital grounds",
-      "country": "Ukraine",
-      "category": "Civilian Impact",
-      "subcategory": "Strike on residential area",
-      "event_type": "Drone or missile strikes, weapon not settled in retrieved posts",
-      "target": "Apartment building, private house and hospital territory",
-      "perpetrator": "Russia as attributed by acting OVA head Semikin",
-      "weapon": "Weapon not reported in most retrieved posts",
-      "casualties_killed": "Killed 3, a 34-year-old woman and daughters aged 11 and 13 per acting OVA head Semikin via Radio Svoboda, 061.ua and Ukrainska Pravda",
-      "casualties_injured": "Injured 2 at second site, a 43-year-old woman and 21-year-old man per Semikin",
-      "military_vs_civilian": "Civilian",
-      "damage": "Apartment building hit with fire, parked cars burned, house destroyed and hospital territory damaged per 061.ua and Suspilne, people initially reported trapped",
-      "verification_evidence": "Multiple local and national outlets, named official and correspondent reporting converge",
-      "conflicting_claims": "Early toll 1 killed and 1 injured superseded by 3 killed and 2 injured",
-      "confidence": "High",
-      "additional_sources": "Radio Svoboda https://t.me/s/svoboda_radio and Ukrainska Pravda https://t.me/s/ukrpravda_news and Suspilne Zaporizhzhia https://t.me/s/suspilnezaporizhzhya",
-      "additional_source_segments": [
-        {
-          "text": "Radio Svoboda "
-        },
-        {
-          "text": "https://t.me/s/svoboda_radio",
-          "url": "https://t.me/s/svoboda_radio"
-        },
-        {
-          "text": " and Ukrainska Pravda "
-        },
-        {
-          "text": "https://t.me/s/ukrpravda_news",
-          "url": "https://t.me/s/ukrpravda_news"
-        },
-        {
-          "text": " and Suspilne Zaporizhzhia "
-        },
-        {
-          "text": "https://t.me/s/suspilnezaporizhzhya",
-          "url": "https://t.me/s/suspilnezaporizhzhya"
-        }
-      ],
-      "notes": "Separate from Dec 22 evening barrage toll and from petrol station FPV strike",
-      "source_type": "Regional media citing OVA with correspondent reporting",
-      "original_source": {
-        "name": "061.ua via ZaporozhyeNews",
-        "url": "https://t.me/ZaporozhyeNews/46280"
       }
     }
   ]
