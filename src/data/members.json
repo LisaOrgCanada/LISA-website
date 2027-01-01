@@ -1,56 +1,56 @@
 {
-  "generated_at": "2027-01-01T02:03:13.359912+00:00",
+  "generated_at": "2027-01-01T13:36:36.468128+00:00",
   "source_master": "/home/hatch/workspace/goals/daily-ukraine-war-osint-monitoring/files/Ukraine_War_OSINT_Master_Log.xlsx",
   "sweep": {
-    "label": "December 31, 2026 evening",
-    "label_title": "December 31, 2026 Evening",
-    "last_updated_label": "December 31, 2026, evening sweep",
-    "new_count": 15,
-    "updated_count": 4,
-    "new_high_count": 13,
-    "coverage_gaps": "Telegram timestamps and permalinks incomplete, some brigade and Russian channels rate-limited or relay-only, Tier 4 X and Reddit not directly checked, FIRMS not queried",
-    "latest_pulled_date": "2026-12-31"
+    "label": "January 1, 2027 morning",
+    "label_title": "January 1, 2027 Morning",
+    "last_updated_label": "January 1, 2027, morning sweep",
+    "new_count": 17,
+    "updated_count": 5,
+    "new_high_count": 2,
+    "coverage_gaps": "Telegram timestamps and permalinks incomplete; ASTRA, SOTA, Exilenova+, Pepel Belgorod, Mash, Crimean Wind and several OSINT 2.0 channels not opened directly; Belgorod, Kursk and Bryansk originals in MAX reached via relays; Tier 4 X and Reddit not directly checked; NASA FIRMS not queried as no score 7+ deep-strike fire claim emerged",
+    "latest_pulled_date": "2027-01-01"
   },
   "workbook_version": "1.5",
-  "total_events": 2106,
+  "total_events": 2123,
   "grades": [
     {
       "grade": "Confirmed",
-      "count": 485,
-      "pct": 23.0
+      "count": 486,
+      "pct": 22.9
     },
     {
       "grade": "Single-source",
-      "count": 1452,
-      "pct": 68.9
+      "count": 1466,
+      "pct": 69.1
     },
     {
       "grade": "Contested",
       "count": 73,
-      "pct": 3.5
+      "pct": 3.4
     },
     {
       "grade": "Unverified",
-      "count": 96,
+      "count": 98,
       "pct": 4.6
     }
   ],
   "categories": [
     {
       "name": "Civilian Impact",
-      "count": 644
+      "count": 651
     },
     {
       "name": "Deep Strike & Strategic Infrastructure",
-      "count": 415
+      "count": 417
     },
     {
       "name": "Air & Missile Warfare",
-      "count": 366
+      "count": 368
     },
     {
       "name": "Frontline & Situation Reporting",
-      "count": 304
+      "count": 307
     },
     {
       "name": "Ground Operations",
@@ -58,11 +58,11 @@
     },
     {
       "name": "Special Operations & Sabotage",
-      "count": 105
+      "count": 107
     },
     {
       "name": "Naval & Maritime",
-      "count": 62
+      "count": 63
     },
     {
       "name": "Equipment & Platform Losses",
@@ -72,11 +72,11 @@
   "top_subcategories": [
     {
       "name": "Aggregate / daily summary",
-      "count": 298
+      "count": 301
     },
     {
       "name": "Attack on civilians / civilian site",
-      "count": 278
+      "count": 281
     },
     {
       "name": "Strike on residential area",
@@ -84,15 +84,15 @@
     },
     {
       "name": "Energy infrastructure",
-      "count": 153
+      "count": 154
     },
     {
       "name": "Drone / air strike",
-      "count": 137
+      "count": 138
     },
     {
       "name": "Air defence activity",
-      "count": 134
+      "count": 135
     },
     {
       "name": "Assault / territorial claim",
@@ -100,7 +100,7 @@
     },
     {
       "name": "Casualty aggregate",
-      "count": 97
+      "count": 101
     }
   ],
   "score_histogram": [
@@ -110,7 +110,7 @@
     },
     {
       "score": 2,
-      "count": 38
+      "count": 39
     },
     {
       "score": 3,
@@ -118,19 +118,19 @@
     },
     {
       "score": 4,
-      "count": 439
+      "count": 442
     },
     {
       "score": 5,
-      "count": 505
+      "count": 510
     },
     {
       "score": 6,
-      "count": 446
+      "count": 452
     },
     {
       "score": 7,
-      "count": 256
+      "count": 258
     },
     {
       "score": 8,
@@ -146,17 +146,11 @@
     }
   ],
   "score_bands": {
-    "7_to_10": 395,
-    "5_to_6": 951,
-    "1_to_4": 760
+    "7_to_10": 397,
+    "5_to_6": 962,
+    "1_to_4": 764
   },
   "events_by_date_pulled": [
-    {
-      "date": "2026-12-18",
-      "label": "Dec 18",
-      "label_full": "December 18",
-      "count": 124
-    },
     {
       "date": "2026-12-19",
       "label": "Dec 19",
@@ -234,28 +228,34 @@
       "label": "Dec 31",
       "label_full": "December 31",
       "count": 39
+    },
+    {
+      "date": "2027-01-01",
+      "label": "Jan 1",
+      "label_full": "January 1",
+      "count": 17
     }
   ],
   "casualty_coverage": {
     "definition": "Events whose killed and/or injured field carries a numeric figure above zero and does not state none, unknown, not reported, or not applicable. Counts events, never a summed toll.",
-    "events_with_numeric_casualty_figure": 764,
-    "with_numeric_killed_figure": 411,
-    "with_numeric_injured_figure": 625,
-    "no_numeric_casualty_figure": 1342
+    "events_with_numeric_casualty_figure": 770,
+    "with_numeric_killed_figure": 414,
+    "with_numeric_injured_figure": 629,
+    "no_numeric_casualty_figure": 1353
   },
   "last_24_hours": {
     "pulled_dates": [
-      "2026-12-30",
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "pulled_range_label": "December 30 to 31, 2026",
-    "event_dates_mentioned_label": "December 30 or 31, 2026",
-    "total": 84,
+    "pulled_range_label": "December 31, 2026 to January 1, 2027",
+    "event_dates_mentioned_label": "December 31, 2026 or January 1, 2027",
+    "total": 46,
     "grades": {
-      "Confirmed": 19,
-      "Single-source": 57,
-      "Contested": 2,
-      "Unverified": 6
+      "Confirmed": 8,
+      "Single-source": 34,
+      "Contested": 0,
+      "Unverified": 4
     },
     "top_events": [
       {
@@ -417,7 +417,7 @@
     ]
   },
   "top_recent": {
-    "pulled_range_label": "December 29 to 31, 2026",
+    "pulled_range_label": "December 30, 2026 to January 1, 2027",
     "events": [
       {
         "id": "EVT-2094",
@@ -730,14 +730,14 @@
       },
       {
         "id": "EVT-2092",
-        "title": "Ukraine Published Its First Quantified Ceasefire Compliance Count",
-        "description": "Ukraine published its first quantified ceasefire compliance count, saying tactical fire continued while long-range strikes paused. The count is the mirror of the Russian MoD 420 claim and neither tally is independently verified.",
+        "title": "Ukraine Raised Its Cumulative Ceasefire Count To 5",
+        "description": "Ukraine raised its cumulative ceasefire count to 5,726 violations by 08:00 Jan 1 with six civilians killed, up from 3,940 and three killed at Dec 31 20:00. Tactical fire continued while USEUCOM still reported no long-range strikes, and neither side tally is independently verified.",
         "significance_score": 9,
-        "significance_note": "First full-day quantified Ukrainian compliance count with civilian deaths in the ceasefire storyline, single-source..",
+        "significance_note": "Cumulative ceasefire count with six civilians killed is the central compliance story, single-source.",
         "grade": "Single-source",
-        "event_date": "Dec 30, 2026 23:01 Kyiv time to Dec 31 20:00 Kyiv time, clashes to 22:00",
+        "event_date": "Dec 30, 2026 23:01 Kyiv time to Jan 1, 2027 08:00 Kyiv time",
         "event_date_short": "Dec 30, 2026",
-        "reported_date": "Dec 31, 2026 evening",
+        "reported_date": "Jan 1, 2027",
         "date_pulled": "Dec 31, 2026",
         "date_pulled_iso": "2026-12-31",
         "location": "Ukraine nationwide and frontline sectors including Pokrovsk and Huliaipole",
@@ -747,36 +747,36 @@
         "event_type": "Ceasefire violation count and daily frontline aggregate",
         "target": "Ukrainian civilians and unit positions per General Staff",
         "perpetrator": "Russia attributed by General Staff",
-        "weapon": "3,142 UAV strikes, 750 shellings and 48 assault actions claimed by General Staff, no missile strikes, aerial bombs or mass drone attacks since start of Dec 31 per General Staff",
-        "casualties_killed": "Killed 3 civilians per General Staff, locations not itemised",
-        "casualties_injured": "Injured 11 per General Staff",
+        "weapon": "4,681 UAV strikes, 990 shellings and 55 assault actions claimed by General Staff, no long-range strikes reported by USEUCOM Jan 1",
+        "casualties_killed": "Killed 6 civilians per General Staff, locations not itemised in aggregate",
+        "casualties_injured": "Injured 15 per General Staff",
         "military_vs_civilian": "Civilian killed and injured stated, military casualties not reported in count",
-        "damage": "Ninety-six combat clashes Dec 31 per General Staff 22:00 report, Pokrovsk sixteen and Huliaipole thirteen, sector list does not sum to ninety-six",
+        "damage": "Ceasefire formally to Jan 1 23:01 Kyiv time per General Staff, heaviest fighting Pokrovsk 18 attacks stopped and Huliaipole 13 per General Staff Jan 1 report, Russian losses claimed 759 personnel past day per General Staff",
         "verification_evidence": "One General Staff origin, relays are derivative",
-        "conflicting_claims": "Russian MoD claimed 420 Ukrainian violations and strict Russian observance, earlier Ukrainian 674 figure is a different measure and must not be summed",
+        "conflicting_claims": "Russian MoD claimed 4,007 Ukrainian violations, regional tolls overlap this aggregate and must not be summed, two of six killed not itemised by place",
         "confidence": "Medium",
-        "additional_sources": "General Staff 22:00 report https://t.me/GeneralStaffZSU/43347 and Reuters relay https://ksevradio.com/russia-ukraine-mark-the-new-year-after-trading-accusations-of-breaking-their-truce/",
+        "additional_sources": "Ukrinform https://t.me/ukrinform_news/175565 and Reuters relay https://wtbx.com/2027/01/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/",
         "additional_source_segments": [
           {
-            "text": "General Staff 22:00 report "
+            "text": "Ukrinform "
           },
           {
-            "text": "https://t.me/GeneralStaffZSU/43347",
-            "url": "https://t.me/GeneralStaffZSU/43347"
+            "text": "https://t.me/ukrinform_news/175565",
+            "url": "https://t.me/ukrinform_news/175565"
           },
           {
             "text": " and Reuters relay "
           },
           {
-            "text": "https://ksevradio.com/russia-ukraine-mark-the-new-year-after-trading-accusations-of-breaking-their-truce/",
-            "url": "https://ksevradio.com/russia-ukraine-mark-the-new-year-after-trading-accusations-of-breaking-their-truce/"
+            "text": "https://wtbx.com/2027/01/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/",
+            "url": "https://wtbx.com/2027/01/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/"
           }
         ],
         "notes": "Ceasefire storyline, do not sum killed figure with Kharkiv car death",
         "source_type": "Official Ukrainian statement",
         "original_source": {
           "name": "General Staff of Ukraine",
-          "url": "https://t.me/GeneralStaffZSU/43346"
+          "url": "https://t.me/GeneralStaffZSU/43351"
         }
       },
       {
