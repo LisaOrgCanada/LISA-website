@@ -1,106 +1,106 @@
 {
-  "generated_at": "2027-01-02T02:10:21.343640+00:00",
+  "generated_at": "2027-01-02T13:44:03.470213+00:00",
   "source_master": "/home/hatch/workspace/goals/daily-ukraine-war-osint-monitoring/files/Ukraine_War_OSINT_Master_Log.xlsx",
   "sweep": {
-    "label": "January 1, 2027 evening",
-    "label_title": "January 1, 2027 Evening",
-    "last_updated_label": "January 1, 2027, evening sweep",
-    "new_count": 26,
-    "updated_count": 8,
+    "label": "January 2, 2027 morning",
+    "label_title": "January 2, 2027 Morning",
+    "last_updated_label": "January 2, 2027, morning sweep",
+    "new_count": 37,
+    "updated_count": 9,
     "new_high_count": 7,
-    "coverage_gaps": "429 rate limits left several Telegram channels unchecked, X, Reddit and VK not directly checked, no Jan 1 ISW assessment found",
-    "latest_pulled_date": "2027-01-01"
+    "coverage_gaps": "kpszsu and several Tier 1 previews stale or header-only, wires and X via relays or blocked, ISW no Jan 1-2 assessment, FIRMS map not directly queried for Azot, Telegram timestamps and permalinks often absent",
+    "latest_pulled_date": "2027-01-02"
   },
   "workbook_version": "1.5",
-  "total_events": 2149,
+  "total_events": 2186,
   "grades": [
     {
       "grade": "Confirmed",
-      "count": 491,
-      "pct": 22.8
+      "count": 494,
+      "pct": 22.6
     },
     {
       "grade": "Single-source",
-      "count": 1482,
-      "pct": 69.0
+      "count": 1512,
+      "pct": 69.2
     },
     {
       "grade": "Contested",
-      "count": 74,
+      "count": 75,
       "pct": 3.4
     },
     {
       "grade": "Unverified",
-      "count": 102,
-      "pct": 4.7
+      "count": 105,
+      "pct": 4.8
     }
   ],
   "categories": [
     {
       "name": "Civilian Impact",
-      "count": 658
+      "count": 673
     },
     {
       "name": "Deep Strike & Strategic Infrastructure",
-      "count": 420
+      "count": 424
     },
     {
       "name": "Air & Missile Warfare",
-      "count": 374
+      "count": 382
     },
     {
       "name": "Frontline & Situation Reporting",
-      "count": 314
+      "count": 317
     },
     {
       "name": "Ground Operations",
-      "count": 151
+      "count": 153
     },
     {
       "name": "Special Operations & Sabotage",
-      "count": 109
+      "count": 110
     },
     {
       "name": "Naval & Maritime",
-      "count": 63
+      "count": 66
     },
     {
       "name": "Equipment & Platform Losses",
-      "count": 60
+      "count": 61
     }
   ],
   "top_subcategories": [
     {
       "name": "Aggregate / daily summary",
-      "count": 308
+      "count": 311
     },
     {
       "name": "Attack on civilians / civilian site",
-      "count": 285
+      "count": 291
     },
     {
       "name": "Strike on residential area",
-      "count": 228
+      "count": 230
     },
     {
       "name": "Energy infrastructure",
-      "count": 156
+      "count": 157
     },
     {
       "name": "Drone / air strike",
-      "count": 139
+      "count": 142
     },
     {
       "name": "Air defence activity",
-      "count": 138
+      "count": 140
     },
     {
       "name": "Assault / territorial claim",
-      "count": 122
+      "count": 124
     },
     {
       "name": "Casualty aggregate",
-      "count": 101
+      "count": 108
     }
   ],
   "score_histogram": [
@@ -110,31 +110,31 @@
     },
     {
       "score": 2,
-      "count": 41
+      "count": 44
     },
     {
       "score": 3,
-      "count": 284
+      "count": 287
     },
     {
       "score": 4,
-      "count": 447
+      "count": 453
     },
     {
       "score": 5,
-      "count": 513
+      "count": 521
     },
     {
       "score": 6,
-      "count": 462
+      "count": 472
     },
     {
       "score": 7,
-      "count": 262
+      "count": 265
     },
     {
       "score": 8,
-      "count": 106
+      "count": 110
     },
     {
       "score": 9,
@@ -146,17 +146,11 @@
     }
   ],
   "score_bands": {
-    "7_to_10": 402,
-    "5_to_6": 975,
-    "1_to_4": 772
+    "7_to_10": 409,
+    "5_to_6": 993,
+    "1_to_4": 784
   },
   "events_by_date_pulled": [
-    {
-      "date": "2026-12-19",
-      "label": "Dec 19",
-      "label_full": "December 19",
-      "count": 88
-    },
     {
       "date": "2026-12-20",
       "label": "Dec 20",
@@ -234,190 +228,214 @@
       "label": "Jan 1",
       "label_full": "January 1",
       "count": 43
+    },
+    {
+      "date": "2027-01-02",
+      "label": "Jan 2",
+      "label_full": "January 2",
+      "count": 37
     }
   ],
   "casualty_coverage": {
     "definition": "Events whose killed and/or injured field carries a numeric figure above zero and does not state none, unknown, not reported, or not applicable. Counts events, never a summed toll.",
-    "events_with_numeric_casualty_figure": 775,
-    "with_numeric_killed_figure": 417,
-    "with_numeric_injured_figure": 632,
-    "no_numeric_casualty_figure": 1374
+    "events_with_numeric_casualty_figure": 788,
+    "with_numeric_killed_figure": 422,
+    "with_numeric_injured_figure": 642,
+    "no_numeric_casualty_figure": 1398
   },
   "last_24_hours": {
     "pulled_dates": [
-      "2026-12-31",
-      "2027-01-01"
+      "2027-01-01",
+      "2027-01-02"
     ],
-    "pulled_range_label": "December 31, 2026 to January 1, 2027",
-    "event_dates_mentioned_label": "December 31, 2026 or January 1, 2027",
-    "total": 66,
+    "pulled_range_label": "January 1 to 2, 2027",
+    "event_dates_mentioned_label": "January 1 or 2, 2027",
+    "total": 68,
     "grades": {
-      "Confirmed": 13,
-      "Single-source": 48,
-      "Contested": 0,
-      "Unverified": 5
+      "Confirmed": 8,
+      "Single-source": 52,
+      "Contested": 1,
+      "Unverified": 7
     },
     "top_events": [
       {
-        "id": "EVT-2094",
-        "title": "ISW Assessed Ukraine Defeated The Planned Russian Campaign To Seize",
-        "description": "ISW assessed Ukraine defeated the planned Russian campaign to seize Donetsk Oblast in 2026 and that Putin remains unlikely to engage in meaningful peace negotiations until at least spring 2027. ISW put official Russian territorial claims at almost seventy-five times the true extent.",
-        "significance_score": 9,
-        "significance_note": "Confirmed record year-end assessment with direct analytical depth and deep-strike storyline linkage..",
+        "id": "EVT-2152",
+        "title": "Occupied Zaporizhzhia Plant Lost External Power Again At Midday Jan 2",
+        "description": "The occupied Zaporizhzhia plant lost external power again at midday Jan 2 during the seven-oblast blackout, its first such loss of 2027 per Energoatom. Energoatom counts the 33rd loss since occupation while IAEA counts the 32nd in the conflict.",
+        "significance_score": 8,
+        "significance_note": "Confirmed repeat nuclear external-power loss coinciding with systemic blackout, cause and count disputed..",
         "grade": "Confirmed",
-        "event_date": "Calendar 2026, published Dec 31, 2026",
-        "event_date_short": "Dec 31, 2026",
-        "reported_date": "Dec 31, 2026",
-        "date_pulled": "Dec 31, 2026",
-        "date_pulled_iso": "2026-12-31",
-        "location": "Ukraine theatre",
-        "country": "Ukraine and Russia",
-        "category": "Frontline & Situation Reporting",
-        "subcategory": "Aggregate / daily summary",
-        "event_type": "Year-end analytical assessment",
-        "target": "Russian forces and Ukrainian territory",
-        "perpetrator": "Russia and Ukraine assessed by ISW",
-        "weapon": "Long-range strike campaign and ground operations assessed by ISW",
-        "casualties_killed": "Russian killed and wounded over 500,000 in 2026 per ISW assessment, Ukrainian killed not stated",
-        "casualties_injured": "Included in combined ISW casualty assessment",
-        "military_vs_civilian": "Military",
-        "damage": "Russian net gain 73.97 square kilometres per ISW, Ukrainian counteroffensives liberated 1,629 square kilometres in total per ISW, Russian oil refining capacity decreased over 45 percent per ISW",
-        "verification_evidence": "ISW counts as trusted analytical source under Dec 18 rule",
-        "conflicting_claims": "Distinct from Ukrainian General Staff annual aggregates, territorial accounting differs and figures must not be summed",
-        "confidence": "High as assessment",
-        "additional_sources": "Not reported",
+        "event_date": "Jan 2, 2027 12:10 Kyiv time per Energoatom, IAEA relay says 13:10 local time",
+        "event_date_short": "Jan 2, 2027",
+        "reported_date": "Jan 2, 2027",
+        "date_pulled": "Jan 2, 2027",
+        "date_pulled_iso": "2027-01-02",
+        "location": "Zaporizhzhia NPP, Enerhodar, occupied Zaporizhzhia Oblast",
+        "country": "Ukraine",
+        "category": "Deep Strike & Strategic Infrastructure",
+        "subcategory": "Nuclear-related facility",
+        "event_type": "Nuclear plant external-power loss",
+        "target": "330 kV Ferosplavna-1 line and plant external power supply",
+        "perpetrator": "Russian shelling attributed by Energoatom relays, IAEA said reasons not yet known",
+        "weapon": "Not reported",
+        "casualties_killed": "Not reported",
+        "casualties_injured": "Not reported",
+        "military_vs_civilian": "Not reported",
+        "damage": "Full loss of connection to Ukrainian grid, all four standby diesel generators started per IAEA relay, safety systems on diesel",
+        "verification_evidence": "Energoatom and IAEA are independent origins for the loss itself",
+        "conflicting_claims": "Time 12:10 against 13:10, count 33rd against 32nd, shelling cause against unknown",
+        "confidence": "High for loss, low for cause",
+        "additional_sources": "Ukrinform https://t.me/s/ukrinform_news and IAEA relay https://www.defconlevel.com/alert/2027-01-02-international-atomic-energy-agency-reports-that-the-zaporizhzhya-plant-lost-offsite-power-again-its-32nd-such-loss",
         "additional_source_segments": [
           {
-            "text": "Not reported"
+            "text": "Ukrinform "
+          },
+          {
+            "text": "https://t.me/s/ukrinform_news",
+            "url": "https://t.me/s/ukrinform_news"
+          },
+          {
+            "text": " and IAEA relay "
+          },
+          {
+            "text": "https://www.defconlevel.com/alert/2027-01-02-international-atomic-energy-agency-reports-that-the-zaporizhzhya-plant-lost-offsite-power-again-its-32nd-such-loss",
+            "url": "https://www.defconlevel.com/alert/2027-01-02-international-atomic-energy-agency-reports-that-the-zaporizhzhya-plant-lost-offsite-power-again-its-32nd-such-loss"
           }
         ],
-        "notes": "Record and superlative year-end figures",
-        "source_type": "Trusted analytical assessment",
+        "notes": "Nuclear safety storyline, distinct from Dec 30 double loss",
+        "source_type": "Operator statement plus IAEA on-site team relay",
         "original_source": {
-          "name": "Institute for the Study of War",
-          "url": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-31-2026/"
+          "name": "Energoatom via Operativnyi ZSU",
+          "url": "https://t.me/operativnoZSU/229915"
         }
       },
       {
-        "id": "EVT-2071",
-        "title": "Molniya Drone Hit A Civilian Car In Kharkiv During The Ceasefire",
-        "description": "A Molniya drone hit a civilian car in Kharkiv during the ceasefire about 13:40 Kyiv time Dec 31, killing 16-year-old Ihor Hadyatskyi and wounding his 24-year-old older brother seriously and a 17-year-old friend moderately per Suspilne Kharkiv. His father serves in the AFU and was not in the car, correcting the mayor initial family version, and a repeat strike at the same place was reported.",
-        "significance_score": 9,
-        "significance_note": "Named 16-year-old killed in a civilian car during the ceasefire is a major compliance and civilian-impact story, now confirmed.",
+        "id": "EVT-2151",
+        "title": "Consumers In Seven Oblasts Lost Power By Midday Jan 2 With Emergency",
+        "description": "Consumers in seven oblasts lost power by midday Jan 2 with emergency outages in Kyiv and Chernihiv, halting metro systems in Kharkiv and Dnipro. No facility list, customer total or restoration time was retrieved.",
+        "significance_score": 8,
+        "significance_note": "Confirmed seven-oblast blackout with two metro systems halted, facility-level cause still single-source..",
         "grade": "Confirmed",
-        "event_date": "Dec 31, 2026 late morning to afternoon Kyiv time, first reported 11:58",
-        "event_date_short": "Dec 31, 2026",
-        "reported_date": "Dec 31, 2026",
-        "date_pulled": "Dec 31, 2026",
-        "date_pulled_iso": "2026-12-31",
-        "location": "Nemyshlianskyi district, Kharkiv",
+        "event_date": "Jan 2, 2027 late morning to midday Kyiv time, Ukrenergo statement about 12:48",
+        "event_date_short": "Jan 2, 2027",
+        "reported_date": "Jan 2, 2027",
+        "date_pulled": "Jan 2, 2027",
+        "date_pulled_iso": "2027-01-02",
+        "location": "Sumy, Poltava, Kharkiv, Kirovohrad, Dnipropetrovsk, Donetsk and Zaporizhzhia oblasts without power per Ukrenergo, emergency outages Kyiv city and oblast and Chernihiv Oblast",
         "country": "Ukraine",
-        "category": "Civilian Impact",
-        "subcategory": "Attack on civilians / civilian site",
-        "event_type": "Molniya drone strike on civilian car during ceasefire",
-        "target": "Private car carrying 16-year-old Ihor Hadyatskyi, his 24-year-old older brother and a 17-year-old friend per Suspilne Kharkiv",
-        "perpetrator": "Russia attributed by Mayor Ihor Terekhov",
-        "weapon": "Molniya drone per Terekhov",
-        "casualties_killed": "Killed 1, 16-year-old Ihor Hadyatskyi per Suspilne Kharkiv",
-        "casualties_injured": "Injured 2, 24-year-old older brother serious and 17-year-old friend moderate per Suspilne Kharkiv",
-        "military_vs_civilian": "Civilian",
-        "damage": "A Molniya drone hit a civilian car in Kharkiv during the ceasefire about 13:40 Kyiv time Dec 31, killing 16-year-old Ihor Hadyatskyi and wounding his 24-year-old older brother seriously and a 17-year-old friend moderately per Suspilne Kharkiv. His father serves in the AFU and was not in the car, correcting the mayor initial family version, and a repeat strike at the same place was reported.",
-        "verification_evidence": "Mayor, regional prosecutor and Suspilne community sourcing converge on death, injuries and identities, weapon type Molniya preliminary",
-        "conflicting_claims": "Initial driver-killed and father-plus-second-child versions superseded by Suspilne identity update, repeat strike casualties not reported",
-        "confidence": "Medium",
-        "additional_sources": "Kharkiv TODAY https://t.me/s/KharkivTODAY1 and UNIAN https://t.me/s/uniannet and relay https://ukrmedia.news/en/viyna/russian-drone-hits-car-kharkiv-child-killed/",
+        "category": "Deep Strike & Strategic Infrastructure",
+        "subcategory": "Energy infrastructure",
+        "event_type": "Energy infrastructure consequence, systemic blackout",
+        "target": "Energy infrastructure, specific facilities not listed in retrieved reporting",
+        "perpetrator": "Russia attributed by Ukrenergo",
+        "weapon": "Not reported for specific hits",
+        "casualties_killed": "Not reported",
+        "casualties_injured": "Not reported",
+        "military_vs_civilian": "Not reported",
+        "damage": "Dnipropetrovsk Oblast and Kryvyi Rih completely without power per DTEK and Vilkul relays, Kharkiv and Dnipro metro and surface electric transport stopped, Sumy water utility facilities without power, 80,000 consumers affected in two Chernihiv districts per relay",
+        "verification_evidence": "Multiple independent local operators and cities reporting own outage effects, strike cause and facility detail single-source Ukrenergo attribution",
+        "conflicting_claims": "Zaporizhzhia OVA first called it a system accident, Zelenskyy later listed six hardest oblasts omitting Dnipropetrovsk in one relay",
+        "confidence": "High for outages, medium for cause",
+        "additional_sources": "Ukrinform https://t.me/s/ukrinform_news and relay https://ua4.news/en/news/2027/01/ukraine-blackouts-seven-regions-kyiv-emergency-outages/ and Suspilne Dnipro https://t.me/s/suspilnednipro",
         "additional_source_segments": [
           {
-            "text": "Kharkiv TODAY "
+            "text": "Ukrinform "
           },
           {
-            "text": "https://t.me/s/KharkivTODAY1",
-            "url": "https://t.me/s/KharkivTODAY1"
-          },
-          {
-            "text": " and UNIAN "
-          },
-          {
-            "text": "https://t.me/s/uniannet",
-            "url": "https://t.me/s/uniannet"
+            "text": "https://t.me/s/ukrinform_news",
+            "url": "https://t.me/s/ukrinform_news"
           },
           {
             "text": " and relay "
           },
           {
-            "text": "https://ukrmedia.news/en/viyna/russian-drone-hits-car-kharkiv-child-killed/",
-            "url": "https://ukrmedia.news/en/viyna/russian-drone-hits-car-kharkiv-child-killed/"
+            "text": "https://ua4.news/en/news/2027/01/ukraine-blackouts-seven-regions-kyiv-emergency-outages/",
+            "url": "https://ua4.news/en/news/2027/01/ukraine-blackouts-seven-regions-kyiv-emergency-outages/"
+          },
+          {
+            "text": " and Suspilne Dnipro "
+          },
+          {
+            "text": "https://t.me/s/suspilnednipro",
+            "url": "https://t.me/s/suspilnednipro"
           }
         ],
-        "notes": "Ceasefire-period civilian death",
-        "source_type": "City official statement via Tier 1 media relays",
+        "notes": "Energy campaign storyline, distinct from Jan 1 scheduled restrictions",
+        "source_type": "Grid operator, distributors and city councils",
         "original_source": {
-          "name": "Mayor Ihor Terekhov via Censor.net",
-          "url": "https://t.me/censor_net/113463 Suspilne Kharkiv identity update https://t.me/suspilne_kharkiv/109647"
+          "name": "Ukrenergo via Censor.net",
+          "url": "https://t.me/censor_net/113589"
         }
       },
       {
-        "id": "EVT-2068",
-        "title": "Both Kyiv And Moscow Confirmed A Second 350-for-350 Exchange On Dec 31",
-        "description": "Both Kyiv and Moscow confirmed a second 350-for-350 exchange on Dec 31, completing 700-for-700 over two days. AP called the December series the largest exchange since the full-scale invasion, and a further January stage is preliminarily agreed on the Ukrainian account.",
-        "significance_score": 9,
-        "significance_note": "Confirmed completion of the largest exchange series, advancing the Abu Dhabi storyline with a January stage preliminarily agreed..",
+        "id": "EVT-2124",
+        "title": "Within Minutes Of The 23:01 Jan 1 Ceasefire Expiry Ukraine Reported",
+        "description": "Within minutes of the 23:01 Jan 1 ceasefire expiry Ukraine reported ballistic threats and strike-drone tracks across six oblasts, with KAB and cruise-missile warnings and a Belgorod drone alert. This ended the long-range pause noted during the ceasefire, and no nationwide interception tally was retrieved.",
+        "significance_score": 8,
+        "significance_note": "Storyline linkage plus two, first long-range wave within minutes of ceasefire expiry is the night defining development..",
         "grade": "Confirmed",
-        "event_date": "Dec 31, 2026 daytime Kyiv time, Gomel arrival early Dec 31",
-        "event_date_short": "Dec 31, 2026",
-        "reported_date": "Dec 31, 2026",
-        "date_pulled": "Dec 31, 2026",
-        "date_pulled_iso": "2026-12-31",
-        "location": "Nova Huta checkpoint, Ukraine-Belarus border, via Gomel",
-        "country": "Belarus and Ukraine",
-        "category": "Frontline & Situation Reporting",
-        "subcategory": "Aggregate / daily summary",
-        "event_type": "Prisoner of war exchange, second stage",
-        "target": "350 Ukrainian and 350 Russian servicemen",
-        "perpetrator": "Ukraine and Russia, mediated by the United States and United Arab Emirates per Russian MoD",
-        "weapon": "Not applicable",
-        "casualties_killed": "Not reported",
-        "casualties_injured": "Not reported, many returnees with serious wounds and illnesses per Budanov via Suspilne",
-        "military_vs_civilian": "Military, soldiers, sergeants and sailors per Coordination Headquarters, ages 21 to 59 per Lubinets",
-        "damage": "No damage, December total 1,702 Ukrainians returned per DIUkraine and Lubinets, 3,404 people in December swaps per Moscow figures via relays, further 500-for-500 stage preliminarily agreed about Jan 7 per Arakhamia Azov said only one Azov special-purpose fighter, three from 1st Azov Corps, returned Dec 31, with over 500 Azov fighters remaining captive and over 130 critical per Azov command.",
-        "verification_evidence": "Ukrainian president, Coordination Headquarters and Russian MoD independently report identical numbers",
-        "conflicting_claims": "Cumulative totals vary in relays at 11,698 versus 11,745, January stage not confirmed by Moscow Returned in 2026 figures differ, 3,738 per DIUkraine and Coordination Headquarters against 3,681 per MoD, and next 500-for-500 stage tentatively Jan 7 per Arakhamia relays, not confirmed by Moscow.",
-        "confidence": "High",
-        "additional_sources": "DIUkraine https://t.me/s/DIUkraine/10336 and Russian MoD via Reuters relay https://wtbx.com/2026/12/31/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged/ and AP relay https://apprise.news/article/russia-and-ukraine-enter-2-day-new-year-ceasefire-and-swap-hundreds-more-c6bbdb4670d3",
+        "event_date": "Jan 1, 2027 23:01 Kyiv time expiry, alerts and tracks 23:02 to 23:24 Kyiv time and continuing into night Jan 1 to 2",
+        "event_date_short": "Jan 1, 2027",
+        "reported_date": "Jan 1 to 2, 2027",
+        "date_pulled": "Jan 1, 2027",
+        "date_pulled_iso": "2027-01-01",
+        "location": "Kyiv, Chernihiv, Sumy, Kharkiv, Zaporizhzhia, Odesa and Mykolaiv oblasts, Belgorod alert in Russia",
+        "country": "Ukraine and Russia",
+        "category": "Air & Missile Warfare",
+        "subcategory": "Mass strike wave / air defence",
+        "event_type": "Ceasefire expiry and resumption of long-range air tracks",
+        "target": "Targets not established from tracks, impacts logged separately",
+        "perpetrator": "Russia attributed by Ukrainian Air Force, Ukrainian drones implied by Belgorod alert with no attribution retrieved",
+        "weapon": "Ballistic threat, Shahed and jet UAVs, guided aviation missile, KAB glide bombs and cruise missiles as tracked by Air Force",
+        "casualties_killed": "Not reported for tracks",
+        "casualties_injured": "Not reported for tracks",
+        "military_vs_civilian": "Not reported",
+        "damage": "No damage established from tracks, tracks are not hits",
+        "verification_evidence": "Expiry time matches announced schedule in Kyiv and Moscow framing and alerts reported by Reuters relay and Ukrainian relays, impacts not confirmed by tracks",
+        "conflicting_claims": "Next Orthodox Christmas pause dates differ only by timezone framing, Kyiv Jan 5 to 7 against Moscow Jan 6 to 8",
+        "confidence": "High for expiry and alerts, medium for track identifications, low on targets",
+        "additional_sources": "Censor.net https://t.me/censor_net/113562 and operativnoZSU https://t.me/s/operativnoZSU and Reuters relay https://cpanel.mwcradio.com/news/articles/2027/jan/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/1565151/?refer-section=world and milinfolive https://t.me/s/milinfolive",
         "additional_source_segments": [
           {
-            "text": "DIUkraine "
+            "text": "Censor.net "
           },
           {
-            "text": "https://t.me/s/DIUkraine/10336",
-            "url": "https://t.me/s/DIUkraine/10336"
+            "text": "https://t.me/censor_net/113562",
+            "url": "https://t.me/censor_net/113562"
           },
           {
-            "text": " and Russian MoD via Reuters relay "
+            "text": " and operativnoZSU "
           },
           {
-            "text": "https://wtbx.com/2026/12/31/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged/",
-            "url": "https://wtbx.com/2026/12/31/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged/"
+            "text": "https://t.me/s/operativnoZSU",
+            "url": "https://t.me/s/operativnoZSU"
           },
           {
-            "text": " and AP relay "
+            "text": " and Reuters relay "
           },
           {
-            "text": "https://apprise.news/article/russia-and-ukraine-enter-2-day-new-year-ceasefire-and-swap-hundreds-more-c6bbdb4670d3",
-            "url": "https://apprise.news/article/russia-and-ukraine-enter-2-day-new-year-ceasefire-and-swap-hundreds-more-c6bbdb4670d3"
+            "text": "https://cpanel.mwcradio.com/news/articles/2027/jan/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/1565151/?refer-section=world",
+            "url": "https://cpanel.mwcradio.com/news/articles/2027/jan/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/1565151/?refer-section=world"
+          },
+          {
+            "text": " and milinfolive "
+          },
+          {
+            "text": "https://t.me/s/milinfolive",
+            "url": "https://t.me/s/milinfolive"
           }
         ],
-        "notes": "Storyline linkage to Abu Dhabi exchange series",
-        "source_type": "Official statements both sides via Tier 1 media and wires",
+        "notes": "Storyline linkage, do not publish precise air-defence positions",
+        "source_type": "Official air-threat tracks and wire relay",
         "original_source": {
-          "name": "President Zelenskyy and Coordination Headquarters via Suspilne News",
-          "url": "https://t.me/s/suspilnenews Azov via Censor.net https://t.me/censor_net/113488"
+          "name": "Ukrainian Air Force kpszsu and Reuters relay",
+          "url": "https://t.me/s/kpszsu"
         }
       }
     ]
   },
   "top_recent": {
-    "pulled_range_label": "December 30, 2026 to January 1, 2027",
+    "pulled_range_label": "December 31, 2026 to January 2, 2027",
     "events": [
       {
         "id": "EVT-2094",
@@ -520,7 +538,7 @@
       {
         "id": "EVT-2068",
         "title": "Both Kyiv And Moscow Confirmed A Second 350-for-350 Exchange On Dec 31",
-        "description": "Both Kyiv and Moscow confirmed a second 350-for-350 exchange on Dec 31, completing 700-for-700 over two days. AP called the December series the largest exchange since the full-scale invasion, and a further January stage is preliminarily agreed on the Ukrainian account.",
+        "description": "Both Kyiv and Moscow confirmed a second 350-for-350 exchange on Dec 31, completing 700-for-700 over two days. AP called the December series the largest exchange since the full-scale invasion, and a further January stage is preliminarily agreed on the Ukrainian account. Jan 2 note: next stage preliminarily expected about Jan 7 at 500-for-500 per Arakhamia and Lubinets relays, date and number preliminary and Russian confirmation of date not retrieved, December stages returned 1,702 Ukrainians in four stages per relays.",
         "significance_score": 9,
         "significance_note": "Confirmed completion of the largest exchange series, advancing the Abu Dhabi storyline with a January stage preliminarily agreed..",
         "grade": "Confirmed",
@@ -576,166 +594,13 @@
         }
       },
       {
-        "id": "EVT-2043",
-        "title": "48-hour New Year Ceasefire Began At 23:01 Kyiv Time Dec 30",
-        "description": "The 48-hour New Year ceasefire began at 23:01 Kyiv time Dec 30, hours after the mass strike wave and the Lgov strike. No violation with casualties was found in checked channels by about 04:00 Kyiv time Dec 31, but overnight compliance remains unverified and drone tracks were reported after the start. First-night update Dec 31: AFP heard no air-raid alerts in Kyiv and Russia said fire intensity decreased, while Russia claimed 420 Ukrainian violations and Ukrainian units reported FPV, artillery and infiltration violations, neither count independently verified.",
-        "significance_score": 9,
-        "significance_note": "Confirmed theatre-wide ceasefire start is the central storyline, with both sides claiming violations on Dec 31.",
-        "grade": "Confirmed",
-        "event_date": "Dec 30, 2026 23:01 Kyiv time to Jan 1, 2027 23:01 Kyiv time",
-        "event_date_short": "Dec 30, 2026",
-        "reported_date": "Dec 30, 2026",
-        "date_pulled": "Dec 30, 2026",
-        "date_pulled_iso": "2026-12-30",
-        "location": "All Ukraine and Black Sea waters per Ukrainian General Staff",
-        "country": "Ukraine",
-        "category": "Frontline & Situation Reporting",
-        "subcategory": "Aggregate / daily summary",
-        "event_type": "Holiday ceasefire start",
-        "target": "All weapon types theatre-wide",
-        "perpetrator": "Ukraine and Russia, both sides acknowledged the start",
-        "weapon": "All weapons covered per General Staff, artillery, missile, aviation, long-range precision and UAV strikes suspended per Russian MoD",
-        "casualties_killed": "Post-ceasefire deaths reported in separate Dec 31 entries including a child in Kharkiv per Mayor Terekhov",
-        "casualties_injured": "Post-ceasefire injuries reported in separate Dec 31 entries, no consolidated toll",
-        "military_vs_civilian": "Not applicable",
-        "damage": "No damage reported in first hours, absence of reports is not proof of compliance",
-        "verification_evidence": "General Staff and Russian MoD both announced the same window and ISW records the start, compliance is separate and unverified",
-        "conflicting_claims": "Compliance contested by both sides violation claims Dec 31, no independent violation count",
-        "confidence": "High for start, low for compliance",
-        "additional_sources": "ISW https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-30-2026/ and operativnoZSU https://t.me/s/operativnoZSU/229765",
-        "additional_source_segments": [
-          {
-            "text": "ISW "
-          },
-          {
-            "text": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-30-2026/",
-            "url": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-30-2026/"
-          },
-          {
-            "text": " and operativnoZSU "
-          },
-          {
-            "text": "https://t.me/s/operativnoZSU/229765",
-            "url": "https://t.me/s/operativnoZSU/229765"
-          }
-        ],
-        "notes": "Morning run must check violation counts",
-        "source_type": "Official statements both sides with ISW assessment",
-        "original_source": {
-          "name": "Ukrainian General Staff",
-          "url": "https://t.me/GeneralStaffZSU/43329"
-        }
-      },
-      {
-        "id": "EVT-2042",
-        "title": "Both Sides Confirmed A 350-for-350 Exchange On Dec 30",
-        "description": "Both sides confirmed a 350-for-350 exchange on Dec 30, the first day of a 700-for-700 final stage from the November Abu Dhabi talks. No Azov fighters returned per Prokopenko, who said over 500 Azov members remain captive.",
-        "significance_score": 9,
-        "significance_note": "Confirmed large exchange advancing the Abu Dhabi storyline with a second stage due within a day.",
-        "grade": "Confirmed",
-        "event_date": "Dec 30, 2026 afternoon Kyiv time",
-        "event_date_short": "Dec 30, 2026",
-        "reported_date": "Dec 30, 2026",
-        "date_pulled": "Dec 30, 2026",
-        "date_pulled_iso": "2026-12-30",
-        "location": "Nova Huta checkpoint, Ukraine-Belarus border",
-        "country": "Belarus and Ukraine",
-        "category": "Frontline & Situation Reporting",
-        "subcategory": "Aggregate / daily summary",
-        "event_type": "Prisoner of war exchange",
-        "target": "350 Ukrainian and 350 Russian servicemen",
-        "perpetrator": "Ukraine and Russia, mediated by the United States and United Arab Emirates per Russian MoD",
-        "weapon": "Not applicable",
-        "casualties_killed": "Not reported",
-        "casualties_injured": "Not reported, returnees included seriously ill and wounded per Suspilne",
-        "military_vs_civilian": "Military, mostly soldiers and sergeants with two Ukrainian officers per Coordination Headquarters relays",
-        "damage": "No damage, second 350-for-350 stage scheduled Dec 31 and a tentative 500-per-side stage about Jan 7 per Arakhamia",
-        "verification_evidence": "Ukrainian and Russian officials independently report the same numbers and ISW records it as the ninth exchange of 2026",
-        "conflicting_claims": "Trump social media figures of 702 per side do not match either capital and are not adopted, January stage tentative",
-        "confidence": "High",
-        "additional_sources": "ISW https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-30-2026/ and Rybar https://t.me/s/rybar/85743",
-        "additional_source_segments": [
-          {
-            "text": "ISW "
-          },
-          {
-            "text": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-30-2026/",
-            "url": "https://understandingwar.org/research/russia-ukraine/russian-offensive-campaign-assessment-december-30-2026/"
-          },
-          {
-            "text": " and Rybar "
-          },
-          {
-            "text": "https://t.me/s/rybar/85743",
-            "url": "https://t.me/s/rybar/85743"
-          }
-        ],
-        "notes": "Storyline linkage to Abu Dhabi exchange series",
-        "source_type": "Official statements both sides with ISW assessment",
-        "original_source": {
-          "name": "Suspilne News and Russian MoD via ISW",
-          "url": "https://t.me/s/suspilnenews"
-        }
-      },
-      {
-        "id": "EVT-2015",
-        "title": "Russia Launched About 55 Missiles And 350 Drones From Dec 29 Evening",
-        "description": "Russia launched about 55 missiles and 350 drones from Dec 29 evening to Dec 30 late morning plus a midday wave, and Ukraine downed only two of fifteen ballistic-trajectory missiles. ISW totals 62 missiles including three new Filin quasi-cruise missiles claimed by the Air Force, with a cruise split that conflicts with the Air Force count.",
-        "significance_score": 9,
-        "significance_note": "Largest pre-truce wave with ballistic interception failure admitted and new Filin claim, confirmed occurrence.",
-        "grade": "Confirmed",
-        "event_date": "Dec 29, 2026 18:00 to Dec 30, 2026 11:30 Kyiv time, plus midday wave 12:00 to 12:40 Kyiv time",
-        "event_date_short": "Dec 29, 2026",
-        "reported_date": "Dec 30, 2026",
-        "date_pulled": "Dec 30, 2026",
-        "date_pulled_iso": "2026-12-30",
-        "location": "Ukraine nationwide, main targets energy, heating and water per President Zelensky",
-        "country": "Ukraine",
-        "category": "Air & Missile Warfare",
-        "subcategory": "Mass strike wave / air defence",
-        "event_type": "Combined mass missile and drone strike",
-        "target": "Energy, heating and water infrastructure per Ukrainian officials, military-industrial sites claimed by Russian MoD",
-        "perpetrator": "Russia attributed by Ukrainian Air Force and President Zelensky",
-        "weapon": "15 ballistic-trajectory missiles, 40 cruise missiles and 350 drones per Air Force to 11:30 Kyiv time plus 4 cruise and 3 Filin missiles at midday, ISW totals 62 missiles with a different cruise split of 34 cruise and 3 Filin",
-        "casualties_killed": "Not reported in tally, local tolls logged separately",
-        "casualties_injured": "Not reported in tally",
-        "military_vs_civilian": "Military strike on infrastructure with civilian impact",
-        "damage": "Air Force claimed 2 of 15 ballistic, 38 of 40 cruise and 310 of 350 drones downed or suppressed plus midday wave destroyed, Russian MoD claimed targets including Kaniv and Kremenchuk hydroelectric plants, a Pokrov substation and a dry-cargo vessel at Yuzhny as single-source target claims",
-        "verification_evidence": "Both sides report the mass strike and wire reporting aligns on impacts, exact launch counts are Air Force only",
-        "conflicting_claims": "Missile total 55 to 11:30 versus 62 including noon wave, cruise split conflicts, MoD target claims single-source",
-        "confidence": "High occurrence, medium counts",
-        "additional_sources": "Air Force https://t.me/s/kpszsu and AAP https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap",
-        "additional_source_segments": [
-          {
-            "text": "Air Force "
-          },
-          {
-            "text": "https://t.me/s/kpszsu",
-            "url": "https://t.me/s/kpszsu"
-          },
-          {
-            "text": " and AAP "
-          },
-          {
-            "text": "https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap",
-            "url": "https://aapnews.aap.com.au/news/russia-cuts-power-in-ukraine-ahead-of-prisoner-swap"
-          }
-        ],
-        "notes": "Supersedes unverified wider-wave entry, specific HPP hits remain unconfirmed",
-        "source_type": "Official tally with wire reporting, Russian MoD confirmed a massive strike",
-        "original_source": {
-          "name": "Ukrainian Air Force via Suspilne",
-          "url": "https://t.me/s/suspilnenews/81892"
-        }
-      },
-      {
         "id": "EVT-2092",
         "title": "Ukraine Raised Its Cumulative Ceasefire Count To 5",
-        "description": "Ukraine raised its cumulative ceasefire count to 5,726 violations by 08:00 Jan 1 with six civilians killed, up from 3,940 and three killed at Dec 31 20:00. Tactical fire continued while USEUCOM still reported no long-range strikes, and neither side tally is independently verified. Ceasefire expired 23:01 Kyiv Jan 1 with alerts within minutes, logged as a new expiry event, and Jan 1 daytime tally logged separately, neither summed with this cumulative count.",
+        "description": "Ukraine raised its cumulative ceasefire count to 5,726 violations by 08:00 Jan 1 with six civilians killed, up from 3,940 and three killed at Dec 31 20:00. Tactical fire continued while USEUCOM still reported no long-range strikes, and neither side tally is independently verified. Ceasefire expired 23:01 Kyiv Jan 1 with alerts within minutes, logged as a new expiry event, and Jan 1 daytime tally logged separately, neither summed with this cumulative count. Jan 2 final update: Ukraine put total ceasefire violations at 9,775 with 16 civilians killed and 44 injured, superseding 5,726 and six killed at 08:00 Jan 1, with no Russian missiles or aerial bombs in the 48 hours per General Staff. Russian counter-tally is logged separately and neither tally is independently verified.",
         "significance_score": 9,
-        "significance_note": "Cumulative ceasefire count with six civilians killed is the central compliance story, single-source.",
+        "significance_note": "Final ceasefire accounting with 16 civilians killed, storyline record tally, single General Staff origin.",
         "grade": "Single-source",
-        "event_date": "Dec 30, 2026 23:01 Kyiv time to Jan 1, 2027 08:00 Kyiv time",
+        "event_date": "Dec 30, 2026 23:01 Kyiv time to Jan 1, 2027 23:01 Kyiv time, final tally reported Jan 2, 2027",
         "event_date_short": "Dec 30, 2026",
         "reported_date": "Jan 1, 2027",
         "date_pulled": "Dec 31, 2026",
@@ -747,87 +612,145 @@
         "event_type": "Ceasefire violation count and daily frontline aggregate",
         "target": "Ukrainian civilians and unit positions per General Staff",
         "perpetrator": "Russia attributed by General Staff",
-        "weapon": "4,681 UAV strikes, 990 shellings and 55 assault actions claimed by General Staff, no long-range strikes reported by USEUCOM Jan 1",
-        "casualties_killed": "Killed 6 civilians per General Staff, locations not itemised in aggregate",
-        "casualties_injured": "Injured 15 per General Staff",
+        "weapon": "8,068 UAV strikes, 1,615 shellings and 92 assault actions per General Staff, no missile strikes or aerial bombs in period per General Staff relay",
+        "casualties_killed": "Killed 16 civilians per General Staff final tally",
+        "casualties_injured": "Injured 44 per General Staff final tally",
         "military_vs_civilian": "Civilian killed and injured stated, military casualties not reported in count",
         "damage": "Ceasefire formally to Jan 1 23:01 Kyiv time per General Staff, heaviest fighting Pokrovsk 18 attacks stopped and Huliaipole 13 per General Staff Jan 1 report, Russian losses claimed 759 personnel past day per General Staff",
         "verification_evidence": "One General Staff origin, relays are derivative",
-        "conflicting_claims": "Russian MoD claimed 4,007 Ukrainian violations, regional tolls overlap this aggregate and must not be summed, two of six killed not itemised by place",
+        "conflicting_claims": "Russian MoD counter-tally 6,770 claimed Ukrainian violations, mutually exclusive compliance claims",
         "confidence": "Medium",
-        "additional_sources": "Ukrinform https://t.me/ukrinform_news/175565 and Reuters relay https://wtbx.com/2027/01/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/",
+        "additional_sources": "Ukrinform https://t.me/ukrinform_news/175600 and Suspilne https://t.me/s/suspilnenews",
         "additional_source_segments": [
           {
             "text": "Ukrinform "
           },
           {
-            "text": "https://t.me/ukrinform_news/175565",
-            "url": "https://t.me/ukrinform_news/175565"
+            "text": "https://t.me/ukrinform_news/175600",
+            "url": "https://t.me/ukrinform_news/175600"
           },
           {
-            "text": " and Reuters relay "
+            "text": " and Suspilne "
           },
           {
-            "text": "https://wtbx.com/2027/01/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/",
-            "url": "https://wtbx.com/2027/01/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/"
+            "text": "https://t.me/s/suspilnenews",
+            "url": "https://t.me/s/suspilnenews"
           }
         ],
         "notes": "Ceasefire storyline, do not sum killed figure with Kharkiv car death",
         "source_type": "Official Ukrainian statement",
         "original_source": {
           "name": "General Staff of Ukraine",
-          "url": "https://t.me/GeneralStaffZSU/43351"
+          "url": "https://www.zsu.gov.ua/en/news/results-of-the-second-stage-of-the-ceasefire-regime"
         }
       },
       {
-        "id": "EVT-2014",
-        "title": "Strike On Lgov On Dec 30 Killed Eighteen People And Injured Forty Per",
-        "description": "A strike on Lgov on Dec 30 killed eighteen people and injured forty per Governor Khinshtein, with the toll rising through 3 killed and 11 injured, then 10 and 27, then 15 and 40. Ukrainian authorities had not commented in reporting found, and weapon type and attribution mechanism remain contested hours before the New Year truce. Dec 31 update: toll rose from 18 to 19 to 21 killed as injured people died in hospital per Governor Khinshtein, with 40 injured still stated and no Ukrainian comment found.",
-        "significance_score": 9,
-        "significance_note": "Mass-casualty strike inside Russia with toll rising to 23 killed and 39 injured and a mourning day, storyline-linked to pre-ceasefire strikes, toll Russian-authority sourced and contested.",
-        "grade": "Contested",
-        "event_date": "Dec 30, 2026 morning Moscow time, toll raised to 18 killed and 40 injured by late evening",
-        "event_date_short": "Dec 30, 2026",
-        "reported_date": "Dec 30, 2026",
-        "date_pulled": "Dec 30, 2026",
-        "date_pulled_iso": "2026-12-30",
-        "location": "Lgov, Kursk Oblast, plus UAV debris glazing damage in Kursk city",
-        "country": "Russia",
-        "category": "Civilian Impact",
-        "subcategory": "Attack on civilians / civilian site",
-        "event_type": "Strike on town centre and energy facility",
-        "target": "Grocery store, police department, disused school and energy facility per governor and milbloggers",
-        "perpetrator": "Ukraine attributed by Kursk Governor Alexander Khinshtein",
-        "weapon": "Killed 23 including one minor per Investigative Committee spokeswoman Svetlana Petrenko Dec 31 afternoon, eight police among dead per Interior Ministry",
-        "casualties_killed": "Injured 39 per Investigative Committee Petrenko Dec 31, superseding governor 40, three evacuated to Moscow in serious condition per governor relays",
-        "casualties_injured": "Injured 40 per Governor Khinshtein, figure not reconciled after hospital deaths raised the killed toll",
-        "military_vs_civilian": "Civilian and police",
-        "damage": "Grocery store, bus station and two police buildings damaged or destroyed, five apartment buildings and one house blast-damaged, about 35,000 subscribers in 119 settlements without electricity per Khinshtein Jan 2, 2027 declared a day of mourning in Kursk Oblast per Khinshtein relays. Dec 31 evening update: Investigative Committee raised toll to 23 killed and 39 injured, superseding governor 21 and 40, Jan 2 day of mourning, no Ukrainian comment found.",
-        "verification_evidence": "Damage widely reported with imagery, casualty toll and attribution rest on Russian official claims without independent verification, an unverified aggregator record of a Ukrainian Navy guided-bomb counter-claim was not corroborated",
-        "conflicting_claims": "Drone versus missile descriptions conflict, governor 21 killed and 40 injured superseded by Investigative Committee 23 and 39, deliberate targeting claimed by Russian officials with no Ukrainian comment found",
-        "confidence": "Medium",
-        "additional_sources": "RVvoenkor https://t.me/RVvoenkor/130219 and Forbes https://www.forbes.ru/society/575736-hinstejn-soobsil-o-gibeli-10-celovek-v-rezul-tate-ataki-na-l-gov-kurskoj-oblasti",
+        "id": "EVT-2152",
+        "title": "Occupied Zaporizhzhia Plant Lost External Power Again At Midday Jan 2",
+        "description": "The occupied Zaporizhzhia plant lost external power again at midday Jan 2 during the seven-oblast blackout, its first such loss of 2027 per Energoatom. Energoatom counts the 33rd loss since occupation while IAEA counts the 32nd in the conflict.",
+        "significance_score": 8,
+        "significance_note": "Confirmed repeat nuclear external-power loss coinciding with systemic blackout, cause and count disputed..",
+        "grade": "Confirmed",
+        "event_date": "Jan 2, 2027 12:10 Kyiv time per Energoatom, IAEA relay says 13:10 local time",
+        "event_date_short": "Jan 2, 2027",
+        "reported_date": "Jan 2, 2027",
+        "date_pulled": "Jan 2, 2027",
+        "date_pulled_iso": "2027-01-02",
+        "location": "Zaporizhzhia NPP, Enerhodar, occupied Zaporizhzhia Oblast",
+        "country": "Ukraine",
+        "category": "Deep Strike & Strategic Infrastructure",
+        "subcategory": "Nuclear-related facility",
+        "event_type": "Nuclear plant external-power loss",
+        "target": "330 kV Ferosplavna-1 line and plant external power supply",
+        "perpetrator": "Russian shelling attributed by Energoatom relays, IAEA said reasons not yet known",
+        "weapon": "Not reported",
+        "casualties_killed": "Not reported",
+        "casualties_injured": "Not reported",
+        "military_vs_civilian": "Not reported",
+        "damage": "Full loss of connection to Ukrainian grid, all four standby diesel generators started per IAEA relay, safety systems on diesel",
+        "verification_evidence": "Energoatom and IAEA are independent origins for the loss itself",
+        "conflicting_claims": "Time 12:10 against 13:10, count 33rd against 32nd, shelling cause against unknown",
+        "confidence": "High for loss, low for cause",
+        "additional_sources": "Ukrinform https://t.me/s/ukrinform_news and IAEA relay https://www.defconlevel.com/alert/2027-01-02-international-atomic-energy-agency-reports-that-the-zaporizhzhya-plant-lost-offsite-power-again-its-32nd-such-loss",
         "additional_source_segments": [
           {
-            "text": "RVvoenkor "
+            "text": "Ukrinform "
           },
           {
-            "text": "https://t.me/RVvoenkor/130219",
-            "url": "https://t.me/RVvoenkor/130219"
+            "text": "https://t.me/s/ukrinform_news",
+            "url": "https://t.me/s/ukrinform_news"
           },
           {
-            "text": " and Forbes "
+            "text": " and IAEA relay "
           },
           {
-            "text": "https://www.forbes.ru/society/575736-hinstejn-soobsil-o-gibeli-10-celovek-v-rezul-tate-ataki-na-l-gov-kurskoj-oblasti",
-            "url": "https://www.forbes.ru/society/575736-hinstejn-soobsil-o-gibeli-10-celovek-v-rezul-tate-ataki-na-l-gov-kurskoj-oblasti"
+            "text": "https://www.defconlevel.com/alert/2027-01-02-international-atomic-energy-agency-reports-that-the-zaporizhzhya-plant-lost-offsite-power-again-its-32nd-such-loss",
+            "url": "https://www.defconlevel.com/alert/2027-01-02-international-atomic-energy-agency-reports-that-the-zaporizhzhya-plant-lost-offsite-power-again-its-32nd-such-loss"
           }
         ],
-        "notes": "Enemy admission of mass-casualty hit inside Russia before truce",
-        "source_type": "Russian official statement via independent reporting and milblogger photos",
+        "notes": "Nuclear safety storyline, distinct from Dec 30 double loss",
+        "source_type": "Operator statement plus IAEA on-site team relay",
         "original_source": {
-          "name": "Governor Khinshtein via ASTRA",
-          "url": "https://t.me/astrapress/135336 Investigative Committee via Vedomosti https://www.vedomosti.ru/politics/news/2026/12/31/1425449-chislo-pogibshih-viroslo"
+          "name": "Energoatom via Operativnyi ZSU",
+          "url": "https://t.me/operativnoZSU/229915"
+        }
+      },
+      {
+        "id": "EVT-2151",
+        "title": "Consumers In Seven Oblasts Lost Power By Midday Jan 2 With Emergency",
+        "description": "Consumers in seven oblasts lost power by midday Jan 2 with emergency outages in Kyiv and Chernihiv, halting metro systems in Kharkiv and Dnipro. No facility list, customer total or restoration time was retrieved.",
+        "significance_score": 8,
+        "significance_note": "Confirmed seven-oblast blackout with two metro systems halted, facility-level cause still single-source..",
+        "grade": "Confirmed",
+        "event_date": "Jan 2, 2027 late morning to midday Kyiv time, Ukrenergo statement about 12:48",
+        "event_date_short": "Jan 2, 2027",
+        "reported_date": "Jan 2, 2027",
+        "date_pulled": "Jan 2, 2027",
+        "date_pulled_iso": "2027-01-02",
+        "location": "Sumy, Poltava, Kharkiv, Kirovohrad, Dnipropetrovsk, Donetsk and Zaporizhzhia oblasts without power per Ukrenergo, emergency outages Kyiv city and oblast and Chernihiv Oblast",
+        "country": "Ukraine",
+        "category": "Deep Strike & Strategic Infrastructure",
+        "subcategory": "Energy infrastructure",
+        "event_type": "Energy infrastructure consequence, systemic blackout",
+        "target": "Energy infrastructure, specific facilities not listed in retrieved reporting",
+        "perpetrator": "Russia attributed by Ukrenergo",
+        "weapon": "Not reported for specific hits",
+        "casualties_killed": "Not reported",
+        "casualties_injured": "Not reported",
+        "military_vs_civilian": "Not reported",
+        "damage": "Dnipropetrovsk Oblast and Kryvyi Rih completely without power per DTEK and Vilkul relays, Kharkiv and Dnipro metro and surface electric transport stopped, Sumy water utility facilities without power, 80,000 consumers affected in two Chernihiv districts per relay",
+        "verification_evidence": "Multiple independent local operators and cities reporting own outage effects, strike cause and facility detail single-source Ukrenergo attribution",
+        "conflicting_claims": "Zaporizhzhia OVA first called it a system accident, Zelenskyy later listed six hardest oblasts omitting Dnipropetrovsk in one relay",
+        "confidence": "High for outages, medium for cause",
+        "additional_sources": "Ukrinform https://t.me/s/ukrinform_news and relay https://ua4.news/en/news/2027/01/ukraine-blackouts-seven-regions-kyiv-emergency-outages/ and Suspilne Dnipro https://t.me/s/suspilnednipro",
+        "additional_source_segments": [
+          {
+            "text": "Ukrinform "
+          },
+          {
+            "text": "https://t.me/s/ukrinform_news",
+            "url": "https://t.me/s/ukrinform_news"
+          },
+          {
+            "text": " and relay "
+          },
+          {
+            "text": "https://ua4.news/en/news/2027/01/ukraine-blackouts-seven-regions-kyiv-emergency-outages/",
+            "url": "https://ua4.news/en/news/2027/01/ukraine-blackouts-seven-regions-kyiv-emergency-outages/"
+          },
+          {
+            "text": " and Suspilne Dnipro "
+          },
+          {
+            "text": "https://t.me/s/suspilnednipro",
+            "url": "https://t.me/s/suspilnednipro"
+          }
+        ],
+        "notes": "Energy campaign storyline, distinct from Jan 1 scheduled restrictions",
+        "source_type": "Grid operator, distributors and city councils",
+        "original_source": {
+          "name": "Ukrenergo via Censor.net",
+          "url": "https://t.me/censor_net/113589"
         }
       },
       {
@@ -896,54 +819,149 @@
         }
       },
       {
-        "id": "EVT-2019",
-        "title": "Khartia Corps Announced Operation Stikhia Had Liberated Three Border",
-        "description": "Khartia Corps announced Operation Stikhia had liberated three border villages and reached the state border, though the villages were taken in November and December and not on Dec 30. ISW assessed a Ukrainian advance in northern Kharkiv Oblast with enemy-admission signals, while Rybar claimed only partial Ukrainian presence and disputed full control.",
+        "id": "EVT-2153",
+        "title": "Monitoring Footage And Ukrainian Relays Claimed A Multi-hour Drone",
+        "description": "Monitoring footage and Ukrainian relays claimed a multi-hour drone attack on the Azot plant, a repeat target, while the Tula governor reported 24 drones downed and no infrastructure damage. No independent damage assessment or production halt was established and no FIRMS detection report was retrieved.",
         "significance_score": 8,
-        "significance_note": "Confirmed border counterattack with enemy admission signals, villages taken earlier in November and December.",
-        "grade": "Confirmed",
-        "event_date": "Announced Dec 30, 2026, villages taken Nov 14, Nov 19 and Dec 18, 2026 per relay chronology",
-        "event_date_short": "Dec 30, 2026",
-        "reported_date": "Dec 30, 2026",
-        "date_pulled": "Dec 30, 2026",
-        "date_pulled_iso": "2026-12-30",
-        "location": "Hoptivka, Alisivka and Vysoka Yaruha, Derhachi community, north Kharkiv Oblast",
-        "country": "Ukraine",
-        "category": "Ground Operations",
-        "subcategory": "Ukrainian counterattack / liberation",
-        "event_type": "Ukrainian counterattack and liberation claim",
-        "target": "Russian border positions per 2nd NGU Corps Khartia",
-        "perpetrator": "Ukraine, 23rd Assault Regiment and 58th Motorised Infantry Brigade per Khartia",
-        "weapon": "Assault infantry and drone units per Khartia",
+        "significance_note": "Contested repeat strike claim on a strategic chemical plant, effect unproven against governor denial..",
+        "grade": "Contested",
+        "event_date": "Night Jan 1 to 2, 2027, several hours per relays, missile danger 00:53 and 04:11 Moscow time in local relays",
+        "event_date_short": "Jan 1-2, 2027",
+        "reported_date": "Jan 2, 2027",
+        "date_pulled": "Jan 2, 2027",
+        "date_pulled_iso": "2027-01-02",
+        "location": "Azot chemical combine, Novomoskovsk, Tula Oblast",
+        "country": "Russia",
+        "category": "Deep Strike & Strategic Infrastructure",
+        "subcategory": "Defence industry",
+        "event_type": "Deep strike claim on chemical plant",
+        "target": "Azot nitrogen-fertiliser and nitric-acid plant, output linked by relays to explosives supply chains",
+        "perpetrator": "Ukraine attributed by Exilenova plus and Ukrainian relays, no Ukrainian official claim retrieved",
+        "weapon": "Strike UAVs per relays",
         "casualties_killed": "Not reported",
-        "casualties_injured": "Not reported, Russian losses not disclosed per Khartia",
-        "military_vs_civilian": "Military",
-        "damage": "Over 7 square kilometres of borderland claimed under full Ukrainian control, operation ongoing per Khartia",
-        "verification_evidence": "ISW trusted assessment of Ukrainian advance with milblogger acknowledgement, area claimed by Khartia, Rybar dispute noted",
-        "conflicting_claims": "Full liberation claimed by Khartia versus partial presence claimed by Rybar, DeepState and ISW maps differed",
-        "confidence": "Medium",
-        "additional_sources": "ASTRA https://t.me/s/astrapress and relay https://www.ukr.net/news/details/kharkiv/121225589.html",
+        "casualties_injured": "Not reported, governor said no one hurt in Tula Oblast",
+        "military_vs_civilian": "Not reported",
+        "damage": "Unknown, glow and flashes on local video relayed by Exilenova plus, ammonia smell and Novomoskovsk GRES fire in one relay unconfirmed, Governor Milyaev said 24 UAVs destroyed and preliminarily no building or infrastructure damage",
+        "verification_evidence": "Footage of glow against governor no-damage claim, plant hit and damage scale not independently established, FIRMS map not directly queried",
+        "conflicting_claims": "Hit against no damage, GRES fire and ammonia claims single-relay",
+        "confidence": "Medium for attack activity, low for damage",
+        "additional_sources": "Militarnyi relay https://www.ukr.net/news/details/russianaggression/121264280.html and Tula MK https://tula.mk.ru/incident/2027/01/02/milyaev-soobshhil-o-24-sbitykh-nochyu-2-yanvarya-ukrainskikh-bpla.html",
         "additional_source_segments": [
           {
-            "text": "ASTRA "
+            "text": "Militarnyi relay "
           },
           {
-            "text": "https://t.me/s/astrapress",
-            "url": "https://t.me/s/astrapress"
+            "text": "https://www.ukr.net/news/details/russianaggression/121264280.html",
+            "url": "https://www.ukr.net/news/details/russianaggression/121264280.html"
           },
           {
-            "text": " and relay "
+            "text": " and Tula MK "
           },
           {
-            "text": "https://www.ukr.net/news/details/kharkiv/121225589.html",
-            "url": "https://www.ukr.net/news/details/kharkiv/121225589.html"
+            "text": "https://tula.mk.ru/incident/2027/01/02/milyaev-soobshhil-o-24-sbitykh-nochyu-2-yanvarya-ukrainskikh-bpla.html",
+            "url": "https://tula.mk.ru/incident/2027/01/02/milyaev-soobshhil-o-24-sbitykh-nochyu-2-yanvarya-ukrainskikh-bpla.html"
           }
         ],
-        "notes": "Foreign-volunteer regiment role claimed by Khartia",
-        "source_type": "Unit announcement with map relay",
+        "notes": "Deep-strike storyline, repeat target, heat check gap noted",
+        "source_type": "Visual monitoring channel footage relayed by media against governor statement",
         "original_source": {
-          "name": "2nd NGU Corps Khartia via media",
-          "url": "https://www.ukr.net/news/details/kharkiv/121224322.html"
+          "name": "Exilenova plus footage via relays",
+          "url": "https://t.me/s/exilenova_plus"
+        }
+      },
+      {
+        "id": "EVT-2150",
+        "title": "Ukraine Reported Its First Overnight Long-range Wave After",
+        "description": "Ukraine reported its first overnight long-range wave after the ceasefire expired, with jet Shaheds making up 43 percent of the drone count and hits at nine locations. The counting window opens about five hours before the 23:01 expiry, so launch timing per drone is not established.",
+        "significance_score": 8,
+        "significance_note": "Storyline linkage plus two, first post-ceasefire wave with 46 jet drones and nine impact locations, single Air Force tally..",
+        "grade": "Single-source",
+        "event_date": "Night Jan 1 to 2, 2027, Air Force counting window from 18:00 Kyiv time Jan 1 to 08:00 Jan 2, attack still continuing at 08:00",
+        "event_date_short": "Jan 1-2, 2027",
+        "reported_date": "Jan 2, 2027",
+        "date_pulled": "Jan 2, 2027",
+        "date_pulled_iso": "2027-01-02",
+        "location": "Ukraine nationwide, nine impact locations not named by Air Force",
+        "country": "Ukraine",
+        "category": "Air & Missile Warfare",
+        "subcategory": "Mass strike wave / air defence",
+        "event_type": "Mass strike wave, first long-range wave after ceasefire expiry",
+        "target": "Not named in tally, local impacts logged separately",
+        "perpetrator": "Russia attributed by Ukrainian Air Force",
+        "weapon": "Kh-59/69 guided air-launched missiles, number not disclosed, and 107 strike UAVs including 46 jet-powered Shahed, Gerbera and Parodiya decoys per Air Force",
+        "casualties_killed": "Not reported in tally",
+        "casualties_injured": "Not reported in tally",
+        "military_vs_civilian": "Not reported in tally",
+        "damage": "Impacts at nine locations per Air Force, 92 UAVs shot down or suppressed including 34 jet-powered per Air Force",
+        "verification_evidence": "One Air Force origin, local impact reports separate and not a tally confirmation",
+        "conflicting_claims": "Window starts before expiry, ballistic warning over Chernihiv Oblast at 22:59 Jan 1 but no ballistic missile in final tally",
+        "confidence": "Medium",
+        "additional_sources": "Relays https://kyiv24.com/en/russia-attacked-ukraine-with-107/ and https://ua4.news/en/news/2027/01/russia-attacks-ukraine-missiles-107-drones/",
+        "additional_source_segments": [
+          {
+            "text": "Relays "
+          },
+          {
+            "text": "https://kyiv24.com/en/russia-attacked-ukraine-with-107/",
+            "url": "https://kyiv24.com/en/russia-attacked-ukraine-with-107/"
+          },
+          {
+            "text": " and "
+          },
+          {
+            "text": "https://ua4.news/en/news/2027/01/russia-attacks-ukraine-missiles-107-drones/",
+            "url": "https://ua4.news/en/news/2027/01/russia-attacks-ukraine-missiles-107-drones/"
+          }
+        ],
+        "notes": "Storyline linkage, ceasefire expiry wave, distinct from expiry alerts event",
+        "source_type": "Official military tally via relays, kpszsu preview returned header only",
+        "original_source": {
+          "name": "Ukrainian Air Force via Suspilne",
+          "url": "https://t.me/s/suspilnenews"
+        }
+      },
+      {
+        "id": "EVT-2070",
+        "title": "Three Named Ukrainian Unit Accounts Describe Continued Russian",
+        "description": "Three named Ukrainian unit accounts describe continued Russian tactical fire, movement and infiltration attempts during the ceasefire. No consolidated General Staff violation total had been published in sources checked.",
+        "significance_score": 8,
+        "significance_note": "Direct named-unit evidence on ceasefire compliance is central storyline material despite single-source counts..",
+        "grade": "Single-source",
+        "event_date": "Dec 31, 2026 daytime Kyiv time, Oleksandrivka data as of 12:00",
+        "event_date_short": "Dec 31, 2026",
+        "reported_date": "Dec 31, 2026",
+        "date_pulled": "Dec 31, 2026",
+        "date_pulled_iso": "2026-12-31",
+        "location": "Oleksandrivka direction, Kupiansk direction and Achilles brigade sector in Kharkiv Oblast",
+        "country": "Ukraine",
+        "category": "Frontline & Situation Reporting",
+        "subcategory": "Aggregate / daily summary",
+        "event_type": "Ceasefire violations, frontline fire and infiltration",
+        "target": "Ukrainian unit positions",
+        "perpetrator": "Russia attributed by Ukrainian unit spokespeople via Suspilne",
+        "weapon": "Oleksandrivka 13 FPV drones and 4 artillery attacks per 20th Army Corps, Kupiansk several FPV strikes per 10th Army Corps, Achilles sector tactical UAVs and other fire means per commander Fedorenko",
+        "casualties_killed": "Not reported",
+        "casualties_injured": "Not reported",
+        "military_vs_civilian": "Military",
+        "damage": "Damage not reported, assault actions ongoing in one Oleksandrivka brigade sector per Voitenkov",
+        "verification_evidence": "Named spokespeople with specific Oleksandrivka count to noon",
+        "conflicting_claims": "Russian MoD claims Ukraine violated 420 times and Russia strictly observes, both sides claims unverified independently",
+        "confidence": "Medium",
+        "additional_sources": "Suspilne Kharkiv https://t.me/s/suspilne_kharkiv",
+        "additional_source_segments": [
+          {
+            "text": "Suspilne Kharkiv "
+          },
+          {
+            "text": "https://t.me/s/suspilne_kharkiv",
+            "url": "https://t.me/s/suspilne_kharkiv"
+          }
+        ],
+        "notes": "Named-unit compliance evidence",
+        "source_type": "Unit spokespeople via regional public broadcaster",
+        "original_source": {
+          "name": "Suspilne Dnipro and Suspilne Kharkiv",
+          "url": "https://t.me/s/suspilnednipro"
         }
       }
     ]
@@ -1050,7 +1068,7 @@
     {
       "id": "EVT-2068",
       "title": "Both Kyiv And Moscow Confirmed A Second 350-for-350 Exchange On Dec 31",
-      "description": "Both Kyiv and Moscow confirmed a second 350-for-350 exchange on Dec 31, completing 700-for-700 over two days. AP called the December series the largest exchange since the full-scale invasion, and a further January stage is preliminarily agreed on the Ukrainian account.",
+      "description": "Both Kyiv and Moscow confirmed a second 350-for-350 exchange on Dec 31, completing 700-for-700 over two days. AP called the December series the largest exchange since the full-scale invasion, and a further January stage is preliminarily agreed on the Ukrainian account. Jan 2 note: next stage preliminarily expected about Jan 7 at 500-for-500 per Arakhamia and Lubinets relays, date and number preliminary and Russian confirmation of date not retrieved, December stages returned 1,702 Ukrainians in four stages per relays.",
       "significance_score": 9,
       "significance_note": "Confirmed completion of the largest exchange series, advancing the Abu Dhabi storyline with a January stage preliminarily agreed..",
       "grade": "Confirmed",
