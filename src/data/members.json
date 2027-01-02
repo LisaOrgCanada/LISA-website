@@ -1,64 +1,64 @@
 {
-  "generated_at": "2027-01-01T13:36:36.468128+00:00",
+  "generated_at": "2027-01-02T02:10:21.343640+00:00",
   "source_master": "/home/hatch/workspace/goals/daily-ukraine-war-osint-monitoring/files/Ukraine_War_OSINT_Master_Log.xlsx",
   "sweep": {
-    "label": "January 1, 2027 morning",
-    "label_title": "January 1, 2027 Morning",
-    "last_updated_label": "January 1, 2027, morning sweep",
-    "new_count": 17,
-    "updated_count": 5,
-    "new_high_count": 2,
-    "coverage_gaps": "Telegram timestamps and permalinks incomplete; ASTRA, SOTA, Exilenova+, Pepel Belgorod, Mash, Crimean Wind and several OSINT 2.0 channels not opened directly; Belgorod, Kursk and Bryansk originals in MAX reached via relays; Tier 4 X and Reddit not directly checked; NASA FIRMS not queried as no score 7+ deep-strike fire claim emerged",
+    "label": "January 1, 2027 evening",
+    "label_title": "January 1, 2027 Evening",
+    "last_updated_label": "January 1, 2027, evening sweep",
+    "new_count": 26,
+    "updated_count": 8,
+    "new_high_count": 7,
+    "coverage_gaps": "429 rate limits left several Telegram channels unchecked, X, Reddit and VK not directly checked, no Jan 1 ISW assessment found",
     "latest_pulled_date": "2027-01-01"
   },
   "workbook_version": "1.5",
-  "total_events": 2123,
+  "total_events": 2149,
   "grades": [
     {
       "grade": "Confirmed",
-      "count": 486,
-      "pct": 22.9
+      "count": 491,
+      "pct": 22.8
     },
     {
       "grade": "Single-source",
-      "count": 1466,
-      "pct": 69.1
+      "count": 1482,
+      "pct": 69.0
     },
     {
       "grade": "Contested",
-      "count": 73,
+      "count": 74,
       "pct": 3.4
     },
     {
       "grade": "Unverified",
-      "count": 98,
-      "pct": 4.6
+      "count": 102,
+      "pct": 4.7
     }
   ],
   "categories": [
     {
       "name": "Civilian Impact",
-      "count": 651
+      "count": 658
     },
     {
       "name": "Deep Strike & Strategic Infrastructure",
-      "count": 417
+      "count": 420
     },
     {
       "name": "Air & Missile Warfare",
-      "count": 368
+      "count": 374
     },
     {
       "name": "Frontline & Situation Reporting",
-      "count": 307
+      "count": 314
     },
     {
       "name": "Ground Operations",
-      "count": 150
+      "count": 151
     },
     {
       "name": "Special Operations & Sabotage",
-      "count": 107
+      "count": 109
     },
     {
       "name": "Naval & Maritime",
@@ -72,31 +72,31 @@
   "top_subcategories": [
     {
       "name": "Aggregate / daily summary",
-      "count": 301
+      "count": 308
     },
     {
       "name": "Attack on civilians / civilian site",
-      "count": 281
+      "count": 285
     },
     {
       "name": "Strike on residential area",
-      "count": 225
+      "count": 228
     },
     {
       "name": "Energy infrastructure",
-      "count": 154
+      "count": 156
     },
     {
       "name": "Drone / air strike",
-      "count": 138
+      "count": 139
     },
     {
       "name": "Air defence activity",
-      "count": 135
+      "count": 138
     },
     {
       "name": "Assault / territorial claim",
-      "count": 121
+      "count": 122
     },
     {
       "name": "Casualty aggregate",
@@ -110,31 +110,31 @@
     },
     {
       "score": 2,
-      "count": 39
+      "count": 41
     },
     {
       "score": 3,
-      "count": 283
+      "count": 284
     },
     {
       "score": 4,
-      "count": 442
+      "count": 447
     },
     {
       "score": 5,
-      "count": 510
+      "count": 513
     },
     {
       "score": 6,
-      "count": 452
+      "count": 462
     },
     {
       "score": 7,
-      "count": 258
+      "count": 262
     },
     {
       "score": 8,
-      "count": 105
+      "count": 106
     },
     {
       "score": 9,
@@ -146,9 +146,9 @@
     }
   ],
   "score_bands": {
-    "7_to_10": 397,
-    "5_to_6": 962,
-    "1_to_4": 764
+    "7_to_10": 402,
+    "5_to_6": 975,
+    "1_to_4": 772
   },
   "events_by_date_pulled": [
     {
@@ -233,15 +233,15 @@
       "date": "2027-01-01",
       "label": "Jan 1",
       "label_full": "January 1",
-      "count": 17
+      "count": 43
     }
   ],
   "casualty_coverage": {
     "definition": "Events whose killed and/or injured field carries a numeric figure above zero and does not state none, unknown, not reported, or not applicable. Counts events, never a summed toll.",
-    "events_with_numeric_casualty_figure": 770,
-    "with_numeric_killed_figure": 414,
-    "with_numeric_injured_figure": 629,
-    "no_numeric_casualty_figure": 1353
+    "events_with_numeric_casualty_figure": 775,
+    "with_numeric_killed_figure": 417,
+    "with_numeric_injured_figure": 632,
+    "no_numeric_casualty_figure": 1374
   },
   "last_24_hours": {
     "pulled_dates": [
@@ -250,12 +250,12 @@
     ],
     "pulled_range_label": "December 31, 2026 to January 1, 2027",
     "event_dates_mentioned_label": "December 31, 2026 or January 1, 2027",
-    "total": 46,
+    "total": 66,
     "grades": {
-      "Confirmed": 8,
-      "Single-source": 34,
+      "Confirmed": 13,
+      "Single-source": 48,
       "Contested": 0,
-      "Unverified": 4
+      "Unverified": 5
     },
     "top_events": [
       {
@@ -300,8 +300,8 @@
       },
       {
         "id": "EVT-2071",
-        "title": "Molniya Drone Hit A Family Car In Kharkiv During The Ceasefire",
-        "description": "A Molniya drone hit a family car in Kharkiv during the ceasefire, killing a child and wounding the father and a second child per the mayor. Initial driver-killed reports were corrected by Terekhov himself.",
+        "title": "Molniya Drone Hit A Civilian Car In Kharkiv During The Ceasefire",
+        "description": "A Molniya drone hit a civilian car in Kharkiv during the ceasefire about 13:40 Kyiv time Dec 31, killing 16-year-old Ihor Hadyatskyi and wounding his 24-year-old older brother seriously and a 17-year-old friend moderately per Suspilne Kharkiv. His father serves in the AFU and was not in the car, correcting the mayor initial family version, and a repeat strike at the same place was reported.",
         "significance_score": 9,
         "significance_note": "Named 16-year-old killed in a civilian car during the ceasefire is a major compliance and civilian-impact story, now confirmed.",
         "grade": "Confirmed",
@@ -314,12 +314,12 @@
         "country": "Ukraine",
         "category": "Civilian Impact",
         "subcategory": "Attack on civilians / civilian site",
-        "event_type": "Private car carrying 16-year-old Ihor Hadyatskyi, his 24-year-old older brother and a 17-year-old friend per Suspilne Kharkiv",
-        "target": "Private car carrying a family",
+        "event_type": "Molniya drone strike on civilian car during ceasefire",
+        "target": "Private car carrying 16-year-old Ihor Hadyatskyi, his 24-year-old older brother and a 17-year-old friend per Suspilne Kharkiv",
         "perpetrator": "Russia attributed by Mayor Ihor Terekhov",
-        "weapon": "Killed 1, 16-year-old Ihor Hadyatskyi per Suspilne Kharkiv citing community",
-        "casualties_killed": "Injured 2, 24-year-old older brother serious and 17-year-old friend moderate per Suspilne Kharkiv and prosecutor relays",
-        "casualties_injured": "Injured 2, the father driving and another child, per Terekhov",
+        "weapon": "Molniya drone per Terekhov",
+        "casualties_killed": "Killed 1, 16-year-old Ihor Hadyatskyi per Suspilne Kharkiv",
+        "casualties_injured": "Injured 2, 24-year-old older brother serious and 17-year-old friend moderate per Suspilne Kharkiv",
         "military_vs_civilian": "Civilian",
         "damage": "A Molniya drone hit a civilian car in Kharkiv during the ceasefire about 13:40 Kyiv time Dec 31, killing 16-year-old Ihor Hadyatskyi and wounding his 24-year-old older brother seriously and a 17-year-old friend moderately per Suspilne Kharkiv. His father serves in the AFU and was not in the car, correcting the mayor initial family version, and a repeat strike at the same place was reported.",
         "verification_evidence": "Mayor, regional prosecutor and Suspilne community sourcing converge on death, injuries and identities, weapon type Molniya preliminary",
@@ -381,7 +381,7 @@
         "military_vs_civilian": "Military, soldiers, sergeants and sailors per Coordination Headquarters, ages 21 to 59 per Lubinets",
         "damage": "No damage, December total 1,702 Ukrainians returned per DIUkraine and Lubinets, 3,404 people in December swaps per Moscow figures via relays, further 500-for-500 stage preliminarily agreed about Jan 7 per Arakhamia Azov said only one Azov special-purpose fighter, three from 1st Azov Corps, returned Dec 31, with over 500 Azov fighters remaining captive and over 130 critical per Azov command.",
         "verification_evidence": "Ukrainian president, Coordination Headquarters and Russian MoD independently report identical numbers",
-        "conflicting_claims": "Cumulative totals vary in relays at 11,698 versus 11,745, January stage not confirmed by Moscow",
+        "conflicting_claims": "Cumulative totals vary in relays at 11,698 versus 11,745, January stage not confirmed by Moscow Returned in 2026 figures differ, 3,738 per DIUkraine and Coordination Headquarters against 3,681 per MoD, and next 500-for-500 stage tentatively Jan 7 per Arakhamia relays, not confirmed by Moscow.",
         "confidence": "High",
         "additional_sources": "DIUkraine https://t.me/s/DIUkraine/10336 and Russian MoD via Reuters relay https://wtbx.com/2026/12/31/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged/ and AP relay https://apprise.news/article/russia-and-ukraine-enter-2-day-new-year-ceasefire-and-swap-hundreds-more-c6bbdb4670d3",
         "additional_source_segments": [
@@ -461,8 +461,8 @@
       },
       {
         "id": "EVT-2071",
-        "title": "Molniya Drone Hit A Family Car In Kharkiv During The Ceasefire",
-        "description": "A Molniya drone hit a family car in Kharkiv during the ceasefire, killing a child and wounding the father and a second child per the mayor. Initial driver-killed reports were corrected by Terekhov himself.",
+        "title": "Molniya Drone Hit A Civilian Car In Kharkiv During The Ceasefire",
+        "description": "A Molniya drone hit a civilian car in Kharkiv during the ceasefire about 13:40 Kyiv time Dec 31, killing 16-year-old Ihor Hadyatskyi and wounding his 24-year-old older brother seriously and a 17-year-old friend moderately per Suspilne Kharkiv. His father serves in the AFU and was not in the car, correcting the mayor initial family version, and a repeat strike at the same place was reported.",
         "significance_score": 9,
         "significance_note": "Named 16-year-old killed in a civilian car during the ceasefire is a major compliance and civilian-impact story, now confirmed.",
         "grade": "Confirmed",
@@ -475,12 +475,12 @@
         "country": "Ukraine",
         "category": "Civilian Impact",
         "subcategory": "Attack on civilians / civilian site",
-        "event_type": "Private car carrying 16-year-old Ihor Hadyatskyi, his 24-year-old older brother and a 17-year-old friend per Suspilne Kharkiv",
-        "target": "Private car carrying a family",
+        "event_type": "Molniya drone strike on civilian car during ceasefire",
+        "target": "Private car carrying 16-year-old Ihor Hadyatskyi, his 24-year-old older brother and a 17-year-old friend per Suspilne Kharkiv",
         "perpetrator": "Russia attributed by Mayor Ihor Terekhov",
-        "weapon": "Killed 1, 16-year-old Ihor Hadyatskyi per Suspilne Kharkiv citing community",
-        "casualties_killed": "Injured 2, 24-year-old older brother serious and 17-year-old friend moderate per Suspilne Kharkiv and prosecutor relays",
-        "casualties_injured": "Injured 2, the father driving and another child, per Terekhov",
+        "weapon": "Molniya drone per Terekhov",
+        "casualties_killed": "Killed 1, 16-year-old Ihor Hadyatskyi per Suspilne Kharkiv",
+        "casualties_injured": "Injured 2, 24-year-old older brother serious and 17-year-old friend moderate per Suspilne Kharkiv",
         "military_vs_civilian": "Civilian",
         "damage": "A Molniya drone hit a civilian car in Kharkiv during the ceasefire about 13:40 Kyiv time Dec 31, killing 16-year-old Ihor Hadyatskyi and wounding his 24-year-old older brother seriously and a 17-year-old friend moderately per Suspilne Kharkiv. His father serves in the AFU and was not in the car, correcting the mayor initial family version, and a repeat strike at the same place was reported.",
         "verification_evidence": "Mayor, regional prosecutor and Suspilne community sourcing converge on death, injuries and identities, weapon type Molniya preliminary",
@@ -542,7 +542,7 @@
         "military_vs_civilian": "Military, soldiers, sergeants and sailors per Coordination Headquarters, ages 21 to 59 per Lubinets",
         "damage": "No damage, December total 1,702 Ukrainians returned per DIUkraine and Lubinets, 3,404 people in December swaps per Moscow figures via relays, further 500-for-500 stage preliminarily agreed about Jan 7 per Arakhamia Azov said only one Azov special-purpose fighter, three from 1st Azov Corps, returned Dec 31, with over 500 Azov fighters remaining captive and over 130 critical per Azov command.",
         "verification_evidence": "Ukrainian president, Coordination Headquarters and Russian MoD independently report identical numbers",
-        "conflicting_claims": "Cumulative totals vary in relays at 11,698 versus 11,745, January stage not confirmed by Moscow",
+        "conflicting_claims": "Cumulative totals vary in relays at 11,698 versus 11,745, January stage not confirmed by Moscow Returned in 2026 figures differ, 3,738 per DIUkraine and Coordination Headquarters against 3,681 per MoD, and next 500-for-500 stage tentatively Jan 7 per Arakhamia relays, not confirmed by Moscow.",
         "confidence": "High",
         "additional_sources": "DIUkraine https://t.me/s/DIUkraine/10336 and Russian MoD via Reuters relay https://wtbx.com/2026/12/31/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged/ and AP relay https://apprise.news/article/russia-and-ukraine-enter-2-day-new-year-ceasefire-and-swap-hundreds-more-c6bbdb4670d3",
         "additional_source_segments": [
@@ -731,7 +731,7 @@
       {
         "id": "EVT-2092",
         "title": "Ukraine Raised Its Cumulative Ceasefire Count To 5",
-        "description": "Ukraine raised its cumulative ceasefire count to 5,726 violations by 08:00 Jan 1 with six civilians killed, up from 3,940 and three killed at Dec 31 20:00. Tactical fire continued while USEUCOM still reported no long-range strikes, and neither side tally is independently verified.",
+        "description": "Ukraine raised its cumulative ceasefire count to 5,726 violations by 08:00 Jan 1 with six civilians killed, up from 3,940 and three killed at Dec 31 20:00. Tactical fire continued while USEUCOM still reported no long-range strikes, and neither side tally is independently verified. Ceasefire expired 23:01 Kyiv Jan 1 with alerts within minutes, logged as a new expiry event, and Jan 1 daytime tally logged separately, neither summed with this cumulative count.",
         "significance_score": 9,
         "significance_note": "Cumulative ceasefire count with six civilians killed is the central compliance story, single-source.",
         "grade": "Single-source",
@@ -831,6 +831,71 @@
         }
       },
       {
+        "id": "EVT-2124",
+        "title": "Within Minutes Of The 23:01 Jan 1 Ceasefire Expiry Ukraine Reported",
+        "description": "Within minutes of the 23:01 Jan 1 ceasefire expiry Ukraine reported ballistic threats and strike-drone tracks across six oblasts, with KAB and cruise-missile warnings and a Belgorod drone alert. This ended the long-range pause noted during the ceasefire, and no nationwide interception tally was retrieved.",
+        "significance_score": 8,
+        "significance_note": "Storyline linkage plus two, first long-range wave within minutes of ceasefire expiry is the night defining development..",
+        "grade": "Confirmed",
+        "event_date": "Jan 1, 2027 23:01 Kyiv time expiry, alerts and tracks 23:02 to 23:24 Kyiv time and continuing into night Jan 1 to 2",
+        "event_date_short": "Jan 1, 2027",
+        "reported_date": "Jan 1 to 2, 2027",
+        "date_pulled": "Jan 1, 2027",
+        "date_pulled_iso": "2027-01-01",
+        "location": "Kyiv, Chernihiv, Sumy, Kharkiv, Zaporizhzhia, Odesa and Mykolaiv oblasts, Belgorod alert in Russia",
+        "country": "Ukraine and Russia",
+        "category": "Air & Missile Warfare",
+        "subcategory": "Mass strike wave / air defence",
+        "event_type": "Ceasefire expiry and resumption of long-range air tracks",
+        "target": "Targets not established from tracks, impacts logged separately",
+        "perpetrator": "Russia attributed by Ukrainian Air Force, Ukrainian drones implied by Belgorod alert with no attribution retrieved",
+        "weapon": "Ballistic threat, Shahed and jet UAVs, guided aviation missile, KAB glide bombs and cruise missiles as tracked by Air Force",
+        "casualties_killed": "Not reported for tracks",
+        "casualties_injured": "Not reported for tracks",
+        "military_vs_civilian": "Not reported",
+        "damage": "No damage established from tracks, tracks are not hits",
+        "verification_evidence": "Expiry time matches announced schedule in Kyiv and Moscow framing and alerts reported by Reuters relay and Ukrainian relays, impacts not confirmed by tracks",
+        "conflicting_claims": "Next Orthodox Christmas pause dates differ only by timezone framing, Kyiv Jan 5 to 7 against Moscow Jan 6 to 8",
+        "confidence": "High for expiry and alerts, medium for track identifications, low on targets",
+        "additional_sources": "Censor.net https://t.me/censor_net/113562 and operativnoZSU https://t.me/s/operativnoZSU and Reuters relay https://cpanel.mwcradio.com/news/articles/2027/jan/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/1565151/?refer-section=world and milinfolive https://t.me/s/milinfolive",
+        "additional_source_segments": [
+          {
+            "text": "Censor.net "
+          },
+          {
+            "text": "https://t.me/censor_net/113562",
+            "url": "https://t.me/censor_net/113562"
+          },
+          {
+            "text": " and operativnoZSU "
+          },
+          {
+            "text": "https://t.me/s/operativnoZSU",
+            "url": "https://t.me/s/operativnoZSU"
+          },
+          {
+            "text": " and Reuters relay "
+          },
+          {
+            "text": "https://cpanel.mwcradio.com/news/articles/2027/jan/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/1565151/?refer-section=world",
+            "url": "https://cpanel.mwcradio.com/news/articles/2027/jan/01/russia-kills-six-in-violation-of-ceasefire-ukraine-says/1565151/?refer-section=world"
+          },
+          {
+            "text": " and milinfolive "
+          },
+          {
+            "text": "https://t.me/s/milinfolive",
+            "url": "https://t.me/s/milinfolive"
+          }
+        ],
+        "notes": "Storyline linkage, do not publish precise air-defence positions",
+        "source_type": "Official air-threat tracks and wire relay",
+        "original_source": {
+          "name": "Ukrainian Air Force kpszsu and Reuters relay",
+          "url": "https://t.me/s/kpszsu"
+        }
+      },
+      {
         "id": "EVT-2019",
         "title": "Khartia Corps Announced Operation Stikhia Had Liberated Three Border",
         "description": "Khartia Corps announced Operation Stikhia had liberated three border villages and reached the state border, though the villages were taken in November and December and not on Dec 30. ISW assessed a Ukrainian advance in northern Kharkiv Oblast with enemy-admission signals, while Rybar claimed only partial Ukrainian presence and disputed full control.",
@@ -880,57 +945,6 @@
           "name": "2nd NGU Corps Khartia via media",
           "url": "https://www.ukr.net/news/details/kharkiv/121224322.html"
         }
-      },
-      {
-        "id": "EVT-2016",
-        "title": "Overnight Strikes Caused A Systemic Grid Emergency",
-        "description": "Overnight strikes caused a systemic grid emergency, forcing nuclear plants to cut output and leaving over 420,000 families without electricity at midday. A second wider evening blackout hit eight oblasts and seven Kyiv districts before DTEK reported Kyiv stabilised to scheduled outages late on Dec 30. Dec 31 update: supply moved from emergency cuts toward scheduled outages during the first ceasefire night, with restrictions still widespread and no new nationwide strike reported.",
-        "significance_score": 8,
-        "significance_note": "Systemic grid emergency after mass strike with nationwide New Year outages still scheduled Dec 31, confirmed operator reporting.",
-        "grade": "Confirmed",
-        "event_date": "Night and morning Dec 30, 2026, evening second blackout and Kyiv stabilisation late evening",
-        "event_date_short": "Dec 30, 2026",
-        "reported_date": "Dec 30, 2026",
-        "date_pulled": "Dec 30, 2026",
-        "date_pulled_iso": "2026-12-30",
-        "location": "Twelve regions including Kyiv and Dnipropetrovsk, Donetsk, Zhytomyr, Zaporizhzhia, Kirovohrad, Mykolaiv, Odesa, Sumy, Kharkiv, Kherson and Poltava oblasts",
-        "country": "Ukraine",
-        "category": "Deep Strike & Strategic Infrastructure",
-        "subcategory": "Energy infrastructure",
-        "event_type": "Strikes on power system",
-        "target": "Power plants, substations and overhead lines per Energy Ministry",
-        "perpetrator": "Russia attributed by Energy Ministry and President Zelensky",
-        "weapon": "Missiles and drones in the overnight mass wave",
-        "casualties_killed": "Not reported for energy sites",
-        "casualties_injured": "Not reported for energy sites",
-        "military_vs_civilian": "Civilian infrastructure impact",
-        "damage": "Nuclear plants forced to reduce generation per Energy Ministry, over 420,000 families without power at midday per Zelensky, evening large-scale outages in eight oblasts per Ukrenergo with seven of ten Kyiv districts out per DTEK, Kyiv stabilised to scheduled outages late evening per DTEK Dec 31 status: hourly outage schedules up to four queues in most regions per Ukrenergo, Kyiv water supply fully restored per KMDA, Zaporizhzhia right-bank restoration planned by end of Dec 31 per Zaporizhzhiaoblenergo.",
-        "verification_evidence": "Energy Ministry, Ukrenergo relays, Zelensky and Moldova ministry align on outages and nuclear output cut",
-        "conflicting_claims": "Region lists vary by time and scope, Odesa restored then under emergency cuts again in evening",
-        "confidence": "High",
-        "additional_sources": "Suspilne https://t.me/s/suspilnenews and Explainer https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/",
-        "additional_source_segments": [
-          {
-            "text": "Suspilne "
-          },
-          {
-            "text": "https://t.me/s/suspilnenews",
-            "url": "https://t.me/s/suspilnenews"
-          },
-          {
-            "text": " and Explainer "
-          },
-          {
-            "text": "https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/",
-            "url": "https://explainer.ua/masovanyj-obstril-ukrayiny-30-grudnya-2026/"
-          }
-        ],
-        "notes": "Which nuclear plants and output reduction not stated",
-        "source_type": "Official ministry and presidential statements with media reporting",
-        "original_source": {
-          "name": "Energy Ministry via Kyiv Info",
-          "url": "https://kyiv-info.com.ua/en/news/masovana-ataka-30-hrudnya-enerhetyka-aes-znyzyly-potuzhnist"
-        }
       }
     ]
   },
@@ -977,8 +991,8 @@
     },
     {
       "id": "EVT-2071",
-      "title": "Molniya Drone Hit A Family Car In Kharkiv During The Ceasefire",
-      "description": "A Molniya drone hit a family car in Kharkiv during the ceasefire, killing a child and wounding the father and a second child per the mayor. Initial driver-killed reports were corrected by Terekhov himself.",
+      "title": "Molniya Drone Hit A Civilian Car In Kharkiv During The Ceasefire",
+      "description": "A Molniya drone hit a civilian car in Kharkiv during the ceasefire about 13:40 Kyiv time Dec 31, killing 16-year-old Ihor Hadyatskyi and wounding his 24-year-old older brother seriously and a 17-year-old friend moderately per Suspilne Kharkiv. His father serves in the AFU and was not in the car, correcting the mayor initial family version, and a repeat strike at the same place was reported.",
       "significance_score": 9,
       "significance_note": "Named 16-year-old killed in a civilian car during the ceasefire is a major compliance and civilian-impact story, now confirmed.",
       "grade": "Confirmed",
@@ -991,12 +1005,12 @@
       "country": "Ukraine",
       "category": "Civilian Impact",
       "subcategory": "Attack on civilians / civilian site",
-      "event_type": "Private car carrying 16-year-old Ihor Hadyatskyi, his 24-year-old older brother and a 17-year-old friend per Suspilne Kharkiv",
-      "target": "Private car carrying a family",
+      "event_type": "Molniya drone strike on civilian car during ceasefire",
+      "target": "Private car carrying 16-year-old Ihor Hadyatskyi, his 24-year-old older brother and a 17-year-old friend per Suspilne Kharkiv",
       "perpetrator": "Russia attributed by Mayor Ihor Terekhov",
-      "weapon": "Killed 1, 16-year-old Ihor Hadyatskyi per Suspilne Kharkiv citing community",
-      "casualties_killed": "Injured 2, 24-year-old older brother serious and 17-year-old friend moderate per Suspilne Kharkiv and prosecutor relays",
-      "casualties_injured": "Injured 2, the father driving and another child, per Terekhov",
+      "weapon": "Molniya drone per Terekhov",
+      "casualties_killed": "Killed 1, 16-year-old Ihor Hadyatskyi per Suspilne Kharkiv",
+      "casualties_injured": "Injured 2, 24-year-old older brother serious and 17-year-old friend moderate per Suspilne Kharkiv",
       "military_vs_civilian": "Civilian",
       "damage": "A Molniya drone hit a civilian car in Kharkiv during the ceasefire about 13:40 Kyiv time Dec 31, killing 16-year-old Ihor Hadyatskyi and wounding his 24-year-old older brother seriously and a 17-year-old friend moderately per Suspilne Kharkiv. His father serves in the AFU and was not in the car, correcting the mayor initial family version, and a repeat strike at the same place was reported.",
       "verification_evidence": "Mayor, regional prosecutor and Suspilne community sourcing converge on death, injuries and identities, weapon type Molniya preliminary",
@@ -1058,7 +1072,7 @@
       "military_vs_civilian": "Military, soldiers, sergeants and sailors per Coordination Headquarters, ages 21 to 59 per Lubinets",
       "damage": "No damage, December total 1,702 Ukrainians returned per DIUkraine and Lubinets, 3,404 people in December swaps per Moscow figures via relays, further 500-for-500 stage preliminarily agreed about Jan 7 per Arakhamia Azov said only one Azov special-purpose fighter, three from 1st Azov Corps, returned Dec 31, with over 500 Azov fighters remaining captive and over 130 critical per Azov command.",
       "verification_evidence": "Ukrainian president, Coordination Headquarters and Russian MoD independently report identical numbers",
-      "conflicting_claims": "Cumulative totals vary in relays at 11,698 versus 11,745, January stage not confirmed by Moscow",
+      "conflicting_claims": "Cumulative totals vary in relays at 11,698 versus 11,745, January stage not confirmed by Moscow Returned in 2026 figures differ, 3,738 per DIUkraine and Coordination Headquarters against 3,681 per MoD, and next 500-for-500 stage tentatively Jan 7 per Arakhamia relays, not confirmed by Moscow.",
       "confidence": "High",
       "additional_sources": "DIUkraine https://t.me/s/DIUkraine/10336 and Russian MoD via Reuters relay https://wtbx.com/2026/12/31/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged/ and AP relay https://apprise.news/article/russia-and-ukraine-enter-2-day-new-year-ceasefire-and-swap-hundreds-more-c6bbdb4670d3",
       "additional_source_segments": [
